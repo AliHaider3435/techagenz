@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://techagenz.com/blogs</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -85,8 +85,20 @@
   </url>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       Blog Posts (38 articles)
+       Blog Posts (40 articles)
   ══════════════════════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://techagenz.com/blogs/ai-chatbot-for-advocates-checklist</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/blogs/business-ai-assistant-scoping-guide</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://techagenz.com/blogs/software-house-in-pakistan-guide</loc>
     <lastmod>2026-11-23</lastmod>

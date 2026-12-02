@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import heroFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import logo from "@/assets/logo.webp?no-inline";
 
 import appCss from "../styles.css?url";
@@ -199,14 +198,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // Preload hero font
-      {
-        rel: "preload",
-        href: heroFont,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
       {
         rel: "preload",
         href: bodyFont,

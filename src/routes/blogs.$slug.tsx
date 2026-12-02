@@ -136,6 +136,11 @@ function BlogPostDetail() {
 
   const postUrl =
     typeof window !== "undefined" ? window.location.href : `https://techagenz.com/blogs/${post.id}`;
+  const shareHashtags = post.hashtags?.map((hashtag) => `#${hashtag}`).join(" ") ?? "";
+  const shareText = [post.title, shareHashtags, postUrl].filter(Boolean).join(" ");
+  const xHashtags = post.hashtags?.length
+    ? `&hashtags=${encodeURIComponent(post.hashtags.join(","))}`
+    : "";
 
   const copyToClipboard = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -219,7 +224,7 @@ function BlogPostDetail() {
                 <Share2 className="h-3.5 w-3.5 text-brand" /> Share article:
               </span>
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`${post.title} - https://techagenz.com/blogs/${post.id}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-400 hover:bg-emerald-500/20 transition-colors"
@@ -235,7 +240,7 @@ function BlogPostDetail() {
                 LinkedIn
               </a>
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://techagenz.com/blogs/${post.id}`)}`}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://techagenz.com/blogs/${post.id}`)}${xHashtags}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-card/60 px-3 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
@@ -374,10 +379,10 @@ function BlogPostDetail() {
               </div>
             </div>
 
-            {/* Topics / Keywords */}
+            {/* Search topics */}
             <div className="border-t border-border/70 pt-6">
               <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-3">
-                <Tag className="h-3.5 w-3.5 text-brand" /> Related Topics & Keywords:
+                <Tag className="h-3.5 w-3.5 text-brand" /> Related search topics:
               </div>
               <div className="flex flex-wrap gap-2">
                 {post.keywords.map((kw) => (
@@ -385,11 +390,29 @@ function BlogPostDetail() {
                     key={kw}
                     className="rounded-full border border-border/80 bg-card/60 px-3 py-1 text-xs text-muted-foreground hover:text-brand transition-colors"
                   >
-                    #{kw}
+                    {kw}
                   </span>
                 ))}
               </div>
             </div>
+
+            {post.hashtags && post.hashtags.length > 0 && (
+              <div className="mt-5">
+                <div className="text-xs font-medium text-muted-foreground mb-3">
+                  Share hashtags:
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {post.hashtags.map((hashtag) => (
+                    <span
+                      key={hashtag}
+                      className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-xs text-brand"
+                    >
+                      #{hashtag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </article>
 

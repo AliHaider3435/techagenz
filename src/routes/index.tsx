@@ -1,64 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { submitEnquiry } from "@/api/send-enquiry";
 import type { EnquiryEmailNotificationStatus } from "@/api/send-enquiry";
-import Footer from "@/components/Footer";
-import BouncyButton from "@/components/BouncyButton";
-import RevealSection from "@/components/RevealSection";
-import { useEffect, useRef, useState, lazy, Suspense } from "react";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import {
-  useTransform,
-  useMotionValue,
-  useInView,
-  animate,
-  MotionValue,
-  motion,
-} from "framer-motion";
-import { ChevronRight } from "lucide-react";
-import {
-  Brain,
-  Cpu,
-  Code2,
-  Database,
-  ArrowUpRight,
-  Sparkles,
-  Shield,
-  Zap,
-  Rocket,
-  Mail,
-  Phone,
-  MapPin,
-  Star,
-  Instagram,
-  Linkedin,
-  Github,
-  Twitter,
-  MessageSquare,
-} from "lucide-react";
-import { TechCursor } from "@/components/TechCursor";
-const TeamSection = lazy(() => import("@/components/TeamSection"));
-const AnimatedTestimonialsDemo = lazy(() =>
-  import("@/components/ui/animated-testimonials").then((m) => ({
-    default: m.AnimatedTestimonialsDemo,
-  })),
-);
-const SplineScene = lazy(() =>
-  import("@/components/ui/spline-scene").then((m) => ({ default: m.SplineScene })),
-);
-import WorkSocialProof from "@/components/WorkSocialProof";
-import robotHero from "@/assets/robot-hero.webp";
-import workDev from "@/assets/work-dev.webp";
-import workDevMedium from "@/assets/work-dev-720.webp";
-import { homepageBlogPosts } from "@/content/blogs/homepage";
-import { getFeaturedHomepageProjects, homeServices, projects, teamMembers } from "@/content";
+import { getFeaturedHomepageProjects, homeServices, projects } from "@/content";
 import type { CaseStudy } from "@/content";
+import { homepageBlogPosts } from "@/content/blogs/homepage";
 import type { HomepageBlogCard } from "@/content/blogs/homepage";
+import robotHero from "@/assets/robot-hero.webp";
+
+const SplineScene = lazy(() =>
+  import("@/components/ui/spline-scene").then((module) => ({ default: module.SplineScene })),
+);
+const robotScene = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 export const Route = createFileRoute("/")({
   loader: () => ({
-    team: teamMembers,
     projects: getFeaturedHomepageProjects(projects),
     blogs: homepageBlogPosts,
   }),
@@ -68,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Tech Agenz is an AI-powered software house helping businesses simplify complex operations, automate repetitive tasks, and build smarter digital experiences. Smart business automation, custom software, ERPNext, WhatsApp & AI chatbot development.",
+          "Tech Agenz is a software house in Pakistan building custom software, AI automation, WhatsApp solutions, and digital platforms that simplify operations and support business growth.",
       },
       {
         name: "keywords",
@@ -109,53 +69,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { team, projects, blogs } = Route.useLoaderData();
+  const { projects: featuredProjects, blogs } = Route.useLoaderData();
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
-      <WhatsAppButton />
+    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Nav />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <Marquee />
-        <AIVision />
-        <RevealSection>
-          <Services />
-        </RevealSection>
-        <RevealSection>
-          <WhyChooseUs />
-        </RevealSection>
-        <RevealSection>
-          <About />
-        </RevealSection>
-        <RevealSection>
-          <Impact />
-        </RevealSection>
-        <RevealSection>
-          <div id="team"></div>
-          <Suspense
-            fallback={
-              <div className="py-20 text-center text-sm text-muted-foreground animate-pulse">
-                Loading team...
-              </div>
-            }
-          >
-            <TeamSection members={team} />
-          </Suspense>
-        </RevealSection>
-        <RevealSection>
-          <Portfolio projects={projects} />
-        </RevealSection>
-        <RevealSection>
-          <Testimonials />
-        </RevealSection>
-        <RevealSection>
-          <BlogsTeaser posts={blogs} />
-        </RevealSection>
-        <RevealSection>
-          <CTA />
-        </RevealSection>
+        <Services />
+        <Process />
+        <Portfolio projects={featuredProjects} />
+        <BlogsTeaser posts={blogs} />
+        <ContactSection />
       </main>
       <Footer />
     </div>
@@ -163,958 +88,247 @@ function Index() {
 }
 
 function Hero() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const orbitRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const splineAppRef = useRef<unknown>(null);
-  const [isRobotActive, setIsRobotActive] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [robotLoaded, setRobotLoaded] = useState(false);
 
   useEffect(() => {
-    const el = wrapRef.current;
-    const scene = sceneRef.current;
-    if (!el || !scene) return;
-    if (
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-
-    const onMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / rect.width;
-      const dy = (e.clientY - cy) / rect.height;
-      scene.style.transform = `perspective(1000px) rotateX(${dy * -6}deg) rotateY(${dx * 8}deg) translate3d(${dx * 12}px, ${dy * 12}px, 0)`;
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate(calc(-50% + ${dx * 18}px), calc(-30% + ${dy * 18}px))`;
-      }
-      orbitRefs.current.forEach((orbit, index) => {
-        if (orbit) {
-          const factor = index === 0 ? 24 : 36;
-          orbit.style.transform = `translate3d(${dx * factor}px, ${dy * factor}px, 0)`;
-        }
-      });
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    setMotionAllowed(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const handleSplineLoad = (app: unknown) => {
-    splineAppRef.current = app;
-    // SplineScene is only mounted after user clicks — let animation play immediately
-  };
-
-  const handleStartRobot = () => {
-    setIsRobotActive(true);
-    // splineAppRef will be set via handleSplineLoad after the lazy component loads
-  };
-
   return (
-    <section id="home" ref={wrapRef} className="relative min-h-screen pt-32 pb-16">
-      {/* animated grid backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.15]"
-        style={{
-          backgroundImage:
-            "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-        }}
-      />
-      <div
-        ref={glowRef}
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background: "radial-gradient(circle, oklch(0.7 0.19 240 / 0.35), transparent 60%)",
-          transform: "translate(-50%, -30%)",
-        }}
-      />
-
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:px-16">
-        {/* Left: eyebrow + title + content */}
-        <div className="min-w-0 space-y-7 lg:max-w-2xl lg:pl-8">
-          <div className="font-display inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs uppercase tracking-[0.25em] text-brand">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse-glow" />
-            AI-Powered Software House in Pakistan
-          </div>
-
-          <div className="relative inline-block">
-            <div className="absolute -left-3 -top-3 h-4 w-4 border-l-2 border-t-2 border-brand" />
-            <div className="absolute -right-3 -top-3 h-4 w-4 border-r-2 border-t-2 border-brand" />
-            <div className="absolute -left-3 -bottom-3 h-4 w-4 border-b-2 border-l-2 border-brand" />
-            <div className="absolute -right-3 -bottom-3 h-4 w-4 border-b-2 border-r-2 border-brand" />
-            <h1 className="font-hero max-w-xl px-4 py-2 text-3xl font-bold uppercase leading-[1.18] tracking-wide sm:text-4xl lg:text-[2.65rem]">
-              Simplify Complex Operations.
-              <br />
-              Automate Repetitive Tasks.
-              <br />
-              <span className="text-gradient-brand">Build Smarter Digital Experiences.</span>
-              <span className="mt-3.5 block text-xs sm:text-sm font-semibold tracking-normal text-cyan-300 font-display normal-case">
-                AI Automation &amp; Software House in Pakistan &bull; WhatsApp Automation &bull;
-                ERPNext &bull; Custom Software
-              </span>
-            </h1>
-          </div>
-
-          <p className="font-display max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Tech Agenz is an AI-powered software house helping businesses simplify complex
-            operations, automate repetitive tasks, and build smarter digital experiences. As a
-            technology partner for growing businesses, we deliver practical solutions that connect
-            people, processes, and systems to improve operational efficiency and support long-term
-            growth.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              to="/contact"
-              className="font-display glow-brand inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
-              aria-label="Book a discovery call with Tech Agenz to discuss your project"
-            >
-              Book a Discovery Call <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="https://wa.me/923394555004?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Tech%20Agenz."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with Tech Agenz on WhatsApp (opens in new tab)"
-              className="font-display inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/20"
-            >
-              WhatsApp Us
-            </a>
-            <div
-              className="font-display glass-card flex items-center gap-2 rounded-full px-4 py-2 text-xs text-muted-foreground"
-              aria-label="Industries we serve"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-              Startups &bull; SMEs &bull; Healthcare &bull; Legal
-            </div>
-          </div>
+    <section
+      id="home"
+      className="hero-section relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pt-32"
+    >
+      <div aria-hidden className="hero-light pointer-events-none absolute inset-0 -z-10" />
+      <div className="mx-auto max-w-[1600px]">
+        <div className="flex items-start justify-between gap-6 text-xs font-medium text-muted-foreground sm:text-sm">
+          <span>Based in Pakistan</span>
+          <span className="text-right">Working worldwide</span>
         </div>
 
-        {/* Right: AI Robot - Framed strictly inside circular portal */}
-        <div
-          ref={sceneRef}
-          className="relative mx-auto flex items-center justify-center w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px]"
-          style={{
-            transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)",
-            transition: "transform 0.15s ease-out",
-          }}
-        >
-          {/* Main Circular Portal framing the robot: rounded-full overflow-hidden ensures it NEVER overrides or goes outside the circle */}
-          <div className="relative z-10 aspect-square w-full rounded-full border border-cyan-400/40 bg-gradient-to-b from-cyan-950/20 via-background/40 to-slate-950/70 p-4 shadow-[0_0_40px_-10px_rgba(34,211,238,0.25)] backdrop-blur-[2px] overflow-hidden flex items-center justify-center">
-            {isRobotActive ? (
-              /* Only mount Spline AFTER user click — defers the ~2MB bundle from initial load */
-              <Suspense
-                fallback={
-                  <div className="h-full w-full flex items-center justify-center text-xs text-cyan-400 animate-pulse">
-                    Loading 3D Engine...
-                  </div>
-                }
-              >
+        <div className="hero-stage relative mx-auto mt-8 flex min-h-[62svh] items-center justify-center sm:mt-5 sm:min-h-[70svh]">
+          <h1 className="hero-title absolute left-1/2 top-[6%] z-30 w-full -translate-x-1/2 text-center font-display text-[clamp(4rem,7.5vw,8rem)] font-black leading-[0.86] tracking-[-0.075em] text-foreground max-sm:top-[11%] max-sm:text-[clamp(2rem,9.5vw,3.75rem)]">
+            <span className="block max-sm:inline">Where Business Logic</span>{" "}
+            <span className="block max-sm:inline">Meets Technical Mastery.</span>
+          </h1>
+
+          <div
+            className="hero-robot pointer-events-none absolute left-1/2 top-[70%] z-20 aspect-[0.8] w-[min(74vw,450px)] -translate-x-1/2 -translate-y-1/2 max-sm:top-[74%] max-sm:w-[min(60vw,340px)] sm:w-[min(34vw,400px)] lg:w-[min(24vw,280px)]"
+            aria-hidden="true"
+          >
+            <img
+              src={robotHero}
+              alt=""
+              width={500}
+              height={625}
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                robotLoaded ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            {motionAllowed && (
+              <Suspense fallback={null}>
                 <SplineScene
-                  scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-                  className="h-full w-full"
-                  style={{ background: "transparent" }}
-                  onLoad={handleSplineLoad}
+                  scene={robotScene}
+                  className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${
+                    robotLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                  onLoad={() => setRobotLoaded(true)}
                 />
               </Suspense>
-            ) : (
-              /* Original 3D Robot preview — kept strictly inside the circle */
-              <div
-                onClick={handleStartRobot}
-                onTouchStart={handleStartRobot}
-                className="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center select-none p-3"
-                aria-label="Click to start interactive 3D robot animation"
-              >
-                {/* 3D Robot Image centered and scaled safely inside circle */}
-                <div className="relative flex h-full w-full items-center justify-center">
-                  <div className="absolute inset-0 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none" />
-                  <img
-                    src={robotHero}
-                    alt="Tech Agenz AI Robot"
-                    width={351}
-                    height={327}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="relative z-10 max-h-[82%] max-w-[88%] object-contain drop-shadow-[0_8px_24px_rgba(34,211,238,0.22)] animate-float-slow pointer-events-none"
-                  />
-                </div>
-
-                {/* Click / Tap to Animate Trigger Overlay */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
-                  <button
-                    type="button"
-                    className="glow-brand inline-flex items-center gap-2 rounded-full border border-cyan-400/60 bg-slate-950/90 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-cyan-300 shadow-xl backdrop-blur-md transition-transform hover:scale-105 active:scale-95 whitespace-nowrap"
-                  >
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
-                    </span>
-                    <span>Click to animate</span>
-                  </button>
-                </div>
-              </div>
             )}
-
-            {/* Active Status Badge */}
-            {isRobotActive && (
-              <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-slate-950/80 px-3 py-1 text-[11px] font-medium text-cyan-300 backdrop-blur-md whitespace-nowrap">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Robot Active</span>
-              </div>
-            )}
-
-            {/* Crisp outer border ring overlay to ensure clean boundary */}
-            <div className="pointer-events-none absolute inset-0 rounded-full border border-cyan-400/30 z-30 ring-1 ring-inset ring-cyan-400/20" />
           </div>
 
-          {/* Outer floating orbit rings */}
           <div
-            ref={(element) => {
-              orbitRefs.current[0] = element;
-            }}
-            className="pointer-events-none absolute inset-0 z-0 -m-5 rounded-full border border-brand/25 animate-float-slow"
-            style={{ transform: "translate3d(0, 0, 0)" }}
+            aria-hidden
+            className="hero-ground pointer-events-none absolute bottom-[7%] left-1/2"
           />
-          <div
-            ref={(element) => {
-              orbitRefs.current[1] = element;
-            }}
-            className="pointer-events-none absolute inset-0 z-0 -m-11 rounded-full border border-dashed border-brand/15"
-            style={{ transform: "translate3d(0, 0, 0)" }}
-          />
+          <span className="absolute bottom-1 left-0 text-xs text-muted-foreground sm:bottom-4">
+            AI systems
+          </span>
+          <span className="absolute bottom-1 right-0 text-xs text-muted-foreground sm:bottom-4">
+            Custom software
+          </span>
         </div>
-      </div>
-    </section>
-  );
-}
 
-function Marquee() {
-  const items = [
-    "Smart Business Automation",
-    "AI Automation Services",
-    "WhatsApp Automation for Business",
-    "AI Agent Development",
-    "n8n Workflow Automation",
-    "AI Chatbot Development",
-    "Custom Software Development",
-    "Web Application Development",
-    "ERPNext Implementation",
-    "Industry Solutions",
-  ];
-  return (
-    <div className="relative overflow-hidden border-y border-border/70 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 py-10 shadow-[0_0_60px_rgba(59,130,246,0.12)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.18),transparent_35%)] opacity-80" />
-      <div className="relative flex animate-marquee gap-14 whitespace-nowrap text-xl font-semibold text-slate-50 sm:text-2xl">
-        {[...items, ...items, ...items].map((item, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 rounded-full bg-white/5 px-4 py-2 text-slate-100 shadow-sm shadow-brand/10 transition-colors duration-300 hover:bg-white/10"
-          >
-            <Sparkles className="h-5 w-5 text-brand" />
-            {item}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-function AIVision() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const hasPlayedRef = useRef(false);
-  const unlockTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  const progress = useMotionValue(0);
-  const isInView = useInView(sectionRef, { amount: 0.6 });
-
-  const unlockScroll = () => {
-    document.body.style.overflow = "";
-    if (unlockTimeoutRef.current) clearTimeout(unlockTimeoutRef.current);
-  };
-
-  // Trigger once when the section comes into view:
-  // Run the 3s word-reveal animation with a matching scroll lock
-  useEffect(() => {
-    if (!isInView || hasPlayedRef.current) return;
-    hasPlayedRef.current = true;
-
-    document.body.style.overflow = "hidden";
-    unlockTimeoutRef.current = setTimeout(unlockScroll, 30);
-
-    animate(progress, 1, {
-      duration: 3,
-      ease: "easeInOut",
-      onComplete: unlockScroll,
-    });
-
-    return () => {
-      unlockScroll();
-    };
-  }, [isInView, progress]);
-
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = "";
-      if (unlockTimeoutRef.current) clearTimeout(unlockTimeoutRef.current);
-    };
-  }, []);
-
-  const headline = [
-    "Connecting",
-    "people,",
-    "processes,",
-    "and",
-    "systems",
-    "to",
-    "improve",
-    "operational",
-    "efficiency",
-    "and",
-    "support",
-    "sustainable",
-    "long-term",
-    "growth.",
-  ];
-
-  return (
-    <section ref={sectionRef} className="relative h-screen">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-background/30 to-background/65" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 40%, oklch(0.7 0.19 240 / 0.3), transparent 70%)",
-          }}
-        />
-        <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-center px-6 lg:px-16">
-          <div className="font-display inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-brand">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse-glow" />
-            AI Automation &amp; Solutions
-          </div>
-          <h2 className="font-hero mt-6 flex flex-wrap gap-x-3 gap-y-1 text-3xl font-bold uppercase leading-tight sm:text-4xl lg:text-5xl">
-            {headline.map((word, i) => {
-              const start = i / headline.length;
-              const end = start + 1 / headline.length;
-              return <RevealWord key={i} word={word} progress={progress} range={[start, end]} />;
-            })}
-          </h2>
-          <p className="font-display mt-8 max-w-2xl text-sm text-muted-foreground sm:text-base leading-relaxed">
-            Whether you need AI automation services, custom business applications, or integrated
-            software systems, our team focuses on understanding your challenges and developing
-            technology that aligns with your business goals.
+        <div className="mx-auto mt-7 flex max-w-3xl flex-col items-center text-center">
+          <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            Custom software and AI automation that help businesses run smarter and move forward.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <BouncyButton
-              href="/work"
-              className="font-display inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-6 py-3 text-sm text-foreground"
-            >
-              Explore Our Portfolio <ArrowUpRight className="h-4 w-4" />
-            </BouncyButton>
+          <div className="mt-6 flex items-center gap-6">
             <Link
               to="/contact"
-              className="font-display inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              Book a Discovery Call
+              Talk to our team
             </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RevealWord({
-  word,
-  progress,
-  range,
-}: {
-  word: string;
-  progress: MotionValue<number>;
-  range: [number, number];
-}) {
-  const color = useTransform(progress, range, ["rgb(115,115,115)", "rgb(255,255,255)"]);
-  const opacity = useTransform(progress, range, [0.3, 1]);
-
-  return (
-    <motion.span style={{ color, opacity }} className="inline-block">
-      {word}
-    </motion.span>
-  );
-}
-function Services() {
-  const services = homeServices;
-  return (
-    <section id="services" className="relative pt-16 pb-20">
-      <div className="mx-auto max-w-6xl px-8 lg:px-16">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="font-display inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-brand">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse-glow" />
-            Our Services
-          </div>
-          <h2 className="font-cyber mt-4 text-4xl font-bold sm:text-5xl">
-            Systems We <span className="text-gradient-brand">Engineer</span>
-          </h2>
-          <p className="font-display mt-4 text-muted-foreground">
-            From smart business automation and WhatsApp workflows to custom web apps and ERPNext, we
-            build solutions that eliminate routine workloads and drive growth.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: Icon, tag, title, desc, img, imgMedium, imgWidth, cardImg }) => (
-            <div
-              key={title}
-              className="group relative overflow-hidden rounded-2xl"
-              data-cursor="hover"
-            >
-              {/* neon rotating edge light, masked to a true thin ring */}
-              <div
-                className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  padding: "1.5px",
-                  WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                  WebkitMaskComposite: "xor",
-                  maskComposite: "exclude",
-                }}
-              >
-                <div
-                  className="absolute inset-[-60%] animate-spin"
-                  style={{
-                    animationDuration: "3s",
-                    background:
-                      "conic-gradient(from 0deg, transparent 0%, oklch(0.7 0.19 240) 8%, oklch(0.85 0.15 240) 12%, transparent 24%, transparent 100%)",
-                  }}
-                />
-              </div>
-
-              <div className="glass-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-transform duration-500 group-hover:-translate-y-1">
-                {/* image block */}
-                <div>
-                  <div className="relative h-36 overflow-hidden">
-                    <img
-                      src={img}
-                      srcSet={`${cardImg} 480w, ${imgMedium} 720w, ${img} ${imgWidth}w`}
-                      sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 28vw"
-                      alt={title}
-                      className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/10" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="glass-card flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-brand/30">
-                        <Icon className="h-5 w-5 text-brand" strokeWidth={1.75} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* label block */}
-                  <div className="p-5">
-                    <div className="font-display text-[11px] uppercase tracking-widest text-brand">
-                      {tag}
-                    </div>
-                    <h3 className="font-cyber mt-1 text-base font-bold text-foreground">{title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{desc}</p>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5">
-                  <Link
-                    to="/services"
-                    className="font-display inline-flex items-center gap-1 text-xs text-brand transition-colors hover:underline"
-                  >
-                    Explore capability <ArrowUpRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-6 py-3 text-sm font-medium text-foreground transition-transform hover:bg-brand/20 hover:scale-105"
-          >
-            Explore all capabilities & services <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhyChooseUs() {
-  const points = [
-    {
-      icon: Shield,
-      title: "Practical Implementation",
-      desc: "We emphasize practical execution over hype, architecting systems that integrate smoothly into existing workflows and deliver reliable ROI.",
-    },
-    {
-      icon: Zap,
-      title: "Workflow Improvement",
-      desc: "Our approach starts with identifying high-friction manual tasks and turning them into efficient, error-free automated processes.",
-    },
-    {
-      icon: Database,
-      title: "System Integration",
-      desc: "Bridging the gap between disconnected software, CRMs, ERPs, and databases into a unified, transparent digital ecosystem.",
-    },
-    {
-      icon: Rocket,
-      title: "Scalable Digital Solutions",
-      desc: "Engineered with modern cloud foundations that adapt as your organization grows, supporting sustainable long-term business scale.",
-    },
-  ];
-
-  return (
-    <section className="relative py-20 border-y border-border/60 bg-gradient-to-b from-slate-950/40 via-background to-slate-950/40">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <SectionPill>Why Partner With Us</SectionPill>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Why Choose <span className="text-gradient-brand">Tech Agenz?</span>
-          </h2>
-          <p className="mt-4 text-sm text-muted-foreground sm:text-base leading-relaxed">
-            Choosing the right technology partner means finding a team that understands both
-            software and the business problems it needs to solve. Tech Agenz emphasizes practical
-            implementation, workflow improvement, system integration, and scalable digital
-            solutions.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {points.map((p) => {
-            const Icon = p.icon;
-            return (
-              <div
-                key={p.title}
-                className="glass-card group relative rounded-2xl p-6 transition-transform duration-300 hover:border-brand/40 hover:-translate-y-1"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 ring-1 ring-brand/30 text-brand">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 font-display text-base font-bold text-foreground">{p.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SectionPill({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-brand">
-      {children}
-    </div>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="relative py-20">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
-        <div className="relative">
-          <div className="glass-card overflow-hidden rounded-3xl p-2">
-            <img
-              src={workDev}
-              srcSet={`${workDevMedium} 720w, ${workDev} 900w`}
-              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 45vw"
-              alt="Tech Agenz engineering team at work"
-              width={900}
-              height={700}
-              className="rounded-2xl"
-              loading="lazy"
-            />
-          </div>
-          <div className="glass-card absolute -bottom-6 -right-6 hidden rounded-2xl px-5 py-4 sm:block">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/20 ring-1 ring-brand/40">
-                <Rocket className="h-5 w-5 text-brand" />
-              </div>
-              <div>
-                <div className="text-sm font-semibold">Specialized Solutions</div>
-                <div className="text-xs text-muted-foreground">
-                  Clinics, Law Firms & Growing Businesses
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <SectionPill>About Tech Agenz</SectionPill>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Smart Business Automation and <span className="text-gradient-brand">AI Solutions</span>
-          </h2>
-          <p className="mt-5 text-muted-foreground leading-relaxed">
-            Modern businesses need more than traditional software to remain competitive. Tech Agenz
-            helps organizations streamline everyday operations through business process automation,
-            intelligent workflows, and AI-powered applications. From automating customer
-            communication to connecting business tools, we help reduce manual workloads and create
-            more efficient processes.
-          </p>
-          <p className="mt-3 text-muted-foreground leading-relaxed">
-            Our solutions support clinics managing patient appointments, law firms organizing client
-            inquiries, and growing businesses looking to improve their internal workflows.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
-            >
-              Learn more about Tech Agenz <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-6 py-3 text-sm font-medium hover:bg-card"
-            >
-              Contact our team
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-function Impact() {
-  const stats = [
-    {
-      value: "50+",
-      label: "Projects Delivered",
-      desc: "Custom AI systems, production web apps, and automation platforms shipped for ambitious teams.",
-    },
-    {
-      value: "6+",
-      label: "Years Building",
-      desc: "Years spent architecting reliable systems — from first prototype to global-scale production.",
-    },
-    {
-      value: "98%",
-      label: "Client Satisfaction",
-      desc: "A track record clients return to, measured in long-term partnerships, not one-off scopes.",
-    },
-  ];
-
-  return (
-    <section id="impact" className="relative py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-border/60 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 px-8 py-16 sm:px-14 sm:py-20">
-          <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand/20 blur-[100px]" />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
-
-          <div className="relative grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-            <div className="flex flex-col gap-8">
-              <SectionPill>/ Our Impact</SectionPill>
-
-              <div>
-                <h2 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-                  Numbers that reflect <span className="text-gradient-brand">how we build</span>
-                </h2>
-                <p className="mt-5 max-w-md text-sm text-slate-400 sm:text-base">
-                  Every metric here is earned across real production systems — not vanity figures.
-                  It's what happens when engineering discipline meets applied AI.
-                </p>
-                <Link
-                  to="/about"
-                  className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-5 py-2.5 text-sm text-white transition-colors hover:bg-brand/20"
-                >
-                  Meet the team <ChevronRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex items-end justify-center gap-4 sm:gap-5">
-              {stats.map((s, i) => (
-                <StatCard key={s.label} {...s} offset={i} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatCard({
-  value,
-  label,
-  desc,
-  offset,
-}: {
-  value: string;
-  label: string;
-  desc: string;
-  offset: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.6, delay: offset * 0.15, ease: "easeOut" }}
-      whileHover={{ y: -10 }}
-      className="group relative w-full max-w-[190px]"
-      style={{ marginTop: `${offset * 56}px` }}
-    >
-      <div
-        className="relative flex h-full flex-col justify-between gap-6 border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-5 pb-9 backdrop-blur-sm transition-colors duration-300 group-hover:border-brand/50"
-        style={{
-          clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
-        }}
-      >
-        <div>
-          <div className="font-display text-3xl font-bold text-white sm:text-4xl">{value}</div>
-          <div className="mt-1 text-sm text-slate-300">{label}</div>
-        </div>
-        <p className="text-xs leading-relaxed text-slate-400">{desc}</p>
-
-        <div
-          className="pointer-events-none absolute bottom-0 right-0 h-7 w-7 bg-brand/0 transition-colors duration-300 group-hover:bg-brand/60"
-          style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
-        />
-      </div>
-    </motion.div>
-  );
-}
-
-export { About, StatCard };
-
-function Portfolio({ projects }: { projects: CaseStudy[] }) {
-  return (
-    <section id="portfolio" className="relative py-24">
-      {/* Anchor for backward compatibility */}
-      <span id="work" className="sr-only" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Header */}
-        <div className="mx-auto max-w-2xl text-center mb-12">
-          <SectionPill>Portfolio</SectionPill>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Real Systems with <span className="text-gradient-brand">Verifiable Numbers</span>
-          </h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            Every project below represents a live production system in active daily use. Built with
-            transparent architectures, countable metrics, and rapid 3-to-5-week delivery timelines.
-          </p>
-        </div>
-
-        {/* Card Container */}
-        <div className="rounded-2xl border border-white/10 bg-slate-950/70 backdrop-blur-xl p-5 sm:p-8 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left Area: PORTFOLIO Projects */}
-            <div className="lg:col-span-8 flex flex-col">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-4 pb-2 border-b border-white/5">
-                Portfolio
-              </h3>
-              <div className="divide-y divide-white/5 flex-1 flex flex-col justify-around">
-                {projects.map((project) => (
-                  <Link
-                    key={project.slug}
-                    to="/work/$slug"
-                    params={{ slug: project.slug }}
-                    data-cursor="hover"
-                    className="group flex items-start gap-4 py-4 transition-colors hover:bg-white/[0.03] rounded-xl px-3 -mx-3"
-                  >
-                    <div className="shrink-0 w-16 h-14 sm:w-20 sm:h-16 rounded-lg overflow-hidden bg-slate-900 border border-white/10 group-hover:border-cyan-400/50 transition-colors">
-                      <img
-                        src={project.coverImage}
-                        alt={project.shortTitle}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-sm sm:text-base font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors truncate">
-                          {project.shortTitle}
-                        </h4>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-medium shrink-0">
-                          {project.category}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mt-1">
-                        {project.formulaSummary}
-                      </p>
-                      <div className="mt-2 flex items-center gap-3 text-[11px]">
-                        <span className="text-emerald-400 font-semibold">
-                          ✓ {project.results.stats[0]?.metric} {project.results.stats[0]?.label}
-                        </span>
-                        <span className="text-slate-600">•</span>
-                        <span className="text-slate-500">{project.clientType}</span>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="shrink-0 h-4 w-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all hidden sm:block mt-1" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Area: TESTIMONIAL */}
-            <div className="lg:col-span-4 flex flex-col">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-4 pb-2 border-b border-white/5">
-                Testimonial
-              </h3>
-              <div className="relative rounded-xl overflow-hidden border border-white/10 bg-slate-900 flex-1 min-h-[380px] flex flex-col justify-end p-6 group">
-                <img
-                  src="/project-images/team6.jpg"
-                  alt="Client Testimonial"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    const t = e.currentTarget;
-                    if (!t.src.endsWith("/team6.jpg")) {
-                      t.src = "/team6.jpg";
-                    }
-                  }}
-                  className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 brightness-75 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/20" />
-
-                <div className="relative z-10 space-y-4">
-                  <p className="text-sm sm:text-base font-medium leading-relaxed text-slate-100">
-                    &ldquo;Out of everyone who I got quotes from, they were the first ones to go,
-                    &lsquo;Hey, let&apos;s develop a proof of concept for you.&rsquo; ... They are
-                    very, very professional. I&apos;ll go for them again.&rdquo;
-                  </p>
-
-                  <Link
-                    to="/work"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-cyan-400 transition-colors shadow-lg"
-                  >
-                    <span>Watch Testimonial</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Footer note */}
-          <div className="mt-6 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-            <span className="text-slate-400">
-              Production-grade delivery in 3 to 5 weeks. No upfront lock-in.
-            </span>
             <Link
               to="/work"
-              className="text-cyan-400 hover:text-cyan-300 font-medium inline-flex items-center gap-1"
+              className="text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
             >
-              Explore full case studies &amp; architectures <ArrowUpRight className="h-3.5 w-3.5" />
+              See our work
             </Link>
           </div>
         </div>
-
-        {/* Social Proof Strip & Counter Around Grid */}
-        <WorkSocialProof />
       </div>
     </section>
   );
 }
 
-function Testimonials() {
+function SectionHeading({ title, description }: { title: string; description: string }) {
   return (
-    <section className="relative py-15">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <SectionPill>Testimonials</SectionPill>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            What our <span className="text-gradient-brand">clients</span> say
-          </h2>
-        </div>
-        <div className="mt-14">
-          <Suspense
-            fallback={
-              <div className="py-20 text-center text-sm text-muted-foreground animate-pulse">
-                Loading testimonials...
-              </div>
-            }
-          >
-            <AnimatedTestimonialsDemo />
-          </Suspense>
+    <div className="max-w-3xl">
+      <h2 className="font-display text-4xl font-black leading-[0.98] tracking-[-0.07em] sm:text-6xl">
+        {title}
+      </h2>
+      <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          title="Less busywork. More meaningful progress."
+          description="We build practical systems around the way your business works, from connected workflows to custom platforms."
+        />
+        <div className="mt-14 grid gap-x-16 md:grid-cols-2">
+          {homeServices.map((service) => (
+            <Link
+              key={service.title}
+              to="/services"
+              className="group border-t border-border py-6 transition-colors hover:border-brand"
+            >
+              <h3 className="font-display text-xl font-bold tracking-tight transition-colors group-hover:text-brand sm:text-2xl">
+                {service.title}
+              </h3>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+                {service.desc}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Process() {
+  return (
+    <section className="border-y border-border px-5 py-20 sm:px-8 sm:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+        <SectionHeading
+          title="Clear thinking. Careful execution."
+          description="Good technology starts with understanding the people and process it needs to serve."
+        />
+        <div className="grid gap-8 sm:grid-cols-3">
+          <ProcessPoint
+            title="Understand"
+            description="Map the real problem, the constraints and what a better outcome means."
+          />
+          <ProcessPoint
+            title="Build"
+            description="Shape a focused solution and deliver it in clear, reviewable steps."
+          />
+          <ProcessPoint
+            title="Improve"
+            description="Learn from real use and keep making the system more useful."
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProcessPoint({ title, description }: { title: string; description: string }) {
+  return (
+    <div>
+      <h3 className="font-display text-xl font-bold tracking-tight">{title}</h3>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+function Portfolio({ projects: featuredProjects }: { projects: CaseStudy[] }) {
+  return (
+    <section id="portfolio" className="px-5 py-24 sm:px-8 sm:py-32">
+      <span id="work" className="sr-only" />
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeading
+            title="Work shaped around real needs."
+            description="A selection of platforms and workflows built with the people who use them."
+          />
+          <Link
+            to="/work"
+            className="w-fit shrink-0 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
+          >
+            All case studies
+          </Link>
+        </div>
+        <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <ProjectItem key={project.slug} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectItem({ project }: { project: CaseStudy }) {
+  return (
+    <Link to="/work/$slug" params={{ slug: project.slug }} className="group block">
+      <div className="aspect-[1.35] overflow-hidden bg-muted">
+        <img
+          src={project.coverImage}
+          alt={project.coverImageAlt ?? project.shortTitle}
+          width={900}
+          height={580}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+        />
+      </div>
+      <p className="mt-5 text-xs text-muted-foreground">{project.clientType}</p>
+      <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight transition-colors group-hover:text-brand">
+        {project.shortTitle}
+      </h3>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.solution.heading}</p>
+    </Link>
   );
 }
 
 function BlogsTeaser({ posts }: { posts: HomepageBlogCard[] }) {
   return (
-    <section id="blogs" className="relative py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <SectionPill>Insights & Articles</SectionPill>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              Latest from our <span className="text-gradient-brand">engineering blog</span>
-            </h2>
-          </div>
+    <section id="blogs" className="border-y border-border px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+        <div>
+          <SectionHeading
+            title="Ideas for better systems."
+            description="Practical notes on automation, AI and software for growing teams."
+          />
           <Link
             to="/blogs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="mt-7 inline-block text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
           >
-            View all articles <ArrowUpRight className="h-4 w-4" />
+            Read all articles
           </Link>
         </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {posts.map((p) => (
+        <div>
+          {posts.map((post) => (
             <Link
-              key={p.id}
+              key={post.id}
               to="/blogs/$slug"
-              params={{ slug: p.id }}
-              className="glass-card group flex flex-col justify-between overflow-hidden rounded-3xl p-5 sm:p-6 transition-transform duration-300 hover:border-brand/40 hover:-translate-y-1 shadow-lg"
+              params={{ slug: post.id }}
+              className="block border-b border-border py-5 first:border-t transition-colors hover:text-brand"
             >
-              <div>
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl mb-4 bg-slate-950">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    width={600}
-                    height={340}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src = "/blog-images/ai-software-house-pakistan.webp";
-                    }}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent" />
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    <span className="rounded-full bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 border border-cyan-500/20 backdrop-blur-sm">
-                      {p.category}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{p.date}</span>
-                  <span>{p.readTime}</span>
-                </div>
-
-                <h3 className="mt-3 font-display text-base font-semibold leading-snug transition-colors group-hover:text-brand line-clamp-2">
-                  {p.title}
-                </h3>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-3.5 text-xs text-muted-foreground">
-                <span className="text-brand font-medium">Read article</span>
-                <span className="inline-flex items-center gap-1 font-medium text-brand">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
+              <p className="text-xs text-muted-foreground">{post.category}</p>
+              <h3 className="mt-2 font-display text-lg font-bold leading-snug tracking-tight sm:text-xl">
+                {post.title}
+              </h3>
+              <p className="mt-2 text-xs text-muted-foreground">{post.readTime}</p>
             </Link>
           ))}
         </div>
@@ -1123,7 +337,7 @@ function BlogsTeaser({ posts }: { posts: HomepageBlogCard[] }) {
   );
 }
 
-function CTA() {
+function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -1138,13 +352,13 @@ function CTA() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setStatus("sending");
     setErrorMessage("");
     setEmailNotification(null);
@@ -1168,141 +382,114 @@ function CTA() {
   };
 
   return (
-    <section id="contact" className="relative py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="glass-card relative overflow-hidden rounded-3xl px-8 py-14 sm:px-14 sm:py-20">
-          <div className="absolute -top-24 left-1/2 h-64 w-[700px] -translate-x-1/2 rounded-full bg-brand/30 blur-3xl" />
-          <div className="relative grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <SectionPill>
-                <Zap className="h-3 w-3" /> Get Started Today
-              </SectionPill>
-              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-                Transform Your Business with <br />
-                <span className="text-gradient-brand">Smarter Technology.</span>
-              </h2>
-              <p className="mt-4 max-w-lg text-sm text-muted-foreground sm:text-base leading-relaxed">
-                Ready to improve your workflows, simplify customer communication, or modernize your
-                business systems? Tech Agenz can help you explore AI automation, custom software,
-                intelligent chatbots, web applications, and ERPNext solutions aligned with your
-                needs.
-              </p>
-              <p className="mt-2 text-xs text-brand font-medium">
-                Contact Tech Agenz to discuss your business challenges and discover the right
-                technology solution for your next stage of growth.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="mailto:info@techagenz.com"
-                  className="glow-brand inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
-                >
-                  Email us <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="tel:03394555004"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-6 py-3 text-sm hover:bg-card"
-                >
-                  Schedule a call
-                </a>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-3 rounded-2xl border border-border/60 bg-background/60 p-4 sm:p-5"
-              >
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="text-sm text-muted-foreground">
-                    <span className="mb-1 block">Name</span>
-                    <input
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      minLength={2}
-                      maxLength={100}
-                      className="w-full rounded-xl border border-border/60 bg-card/70 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                      placeholder="Your name"
-                    />
-                  </label>
-                  <label className="text-sm text-muted-foreground">
-                    <span className="mb-1 block">Email</span>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      maxLength={254}
-                      className="w-full rounded-xl border border-border/60 bg-card/70 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                      placeholder="you@company.com"
-                    />
-                  </label>
-                </div>
-                <label className="block text-sm text-muted-foreground">
-                  <span className="mb-1 block">Company</span>
-                  <input
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    maxLength={100}
-                    className="w-full rounded-xl border border-border/60 bg-card/70 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                    placeholder="Your company"
-                  />
-                </label>
-                <label className="block text-sm text-muted-foreground">
-                  <span className="mb-1 block">Project details</span>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    minLength={10}
-                    maxLength={3000}
-                    rows={4}
-                    className="w-full rounded-xl border border-border/60 bg-card/70 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                    placeholder="Tell us about your idea, timeline, or goals..."
-                  />
-                </label>
-                <TurnstileWidget
-                  onToken={setTurnstileToken}
-                  onError={() =>
-                    setErrorMessage("Secure verification could not be loaded. Please try again.")
-                  }
-                  resetSignal={turnstileResetSignal}
-                />
-
-                <div className="pt-1">
-                  <button
-                    type="submit"
-                    disabled={status === "sending" || !turnstileToken}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
-                  >
-                    {status === "sending" ? "Sending..." : "Send enquiry"}{" "}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                {status === "sent" && (
-                  <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-400">
-                    {emailNotification === "accepted"
-                      ? "✓ Your enquiry was saved, and the team notification was accepted by our email provider. We’ll follow up within 24 hours."
-                      : "✓ Your enquiry was saved, but the team notification email could not be sent. Please also contact info@techagenz.com or WhatsApp us to ensure we see your request."}
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
-                    ✕{" "}
-                    {errorMessage ||
-                      "Something went wrong — please try again or email info@techagenz.com directly."}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
+    <section id="contact" className="px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+        <div>
+          <SectionHeading
+            title="Let’s make the next step clear."
+            description="Tell us what’s slowing your team down or what you’d like to build. We’ll take it from there."
+          />
+          <a
+            href="mailto:info@techagenz.com"
+            className="mt-7 inline-block text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
+          >
+            info@techagenz.com
+          </a>
         </div>
+
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <FormField label="Name">
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                minLength={2}
+                maxLength={100}
+                autoComplete="name"
+                className="form-input border-x-0 border-t-0 border-b border-border bg-transparent px-0"
+                placeholder="Your name"
+              />
+            </FormField>
+            <FormField label="Work email">
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                maxLength={254}
+                autoComplete="email"
+                className="form-input border-x-0 border-t-0 border-b border-border bg-transparent px-0"
+                placeholder="you@company.com"
+              />
+            </FormField>
+          </div>
+          <FormField label="Company">
+            <input
+              name="company"
+              value={formData.company}
+              onChange={handleChange}
+              maxLength={100}
+              autoComplete="organization"
+              className="form-input border-x-0 border-t-0 border-b border-border bg-transparent px-0"
+              placeholder="Your company"
+            />
+          </FormField>
+          <FormField label="Project details">
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              minLength={10}
+              maxLength={3000}
+              rows={4}
+              className="form-input resize-y border-x-0 border-t-0 border-b border-border bg-transparent px-0"
+              placeholder="What are you hoping to improve?"
+            />
+          </FormField>
+          <TurnstileWidget
+            onToken={setTurnstileToken}
+            onError={() =>
+              setErrorMessage("Secure verification could not be loaded. Please try again.")
+            }
+            resetSignal={turnstileResetSignal}
+          />
+          <div className="space-y-3">
+            <button
+              type="submit"
+              disabled={status === "sending" || !turnstileToken}
+              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {status === "sending" ? "Sending..." : "Send enquiry"}
+            </button>
+            {status === "sent" && (
+              <p className="text-sm text-emerald-700" role="status">
+                {emailNotification === "accepted"
+                  ? "Your enquiry was saved and the team notification was accepted by our email provider. We’ll follow up within 24 hours."
+                  : "Your enquiry was saved, but the team notification email could not be sent. Please also contact info@techagenz.com or WhatsApp us to ensure we see your request."}
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-red-700" role="alert">
+                {errorMessage ||
+                  "Something went wrong — please try again or email info@techagenz.com directly."}
+              </p>
+            )}
+          </div>
+        </form>
       </div>
     </section>
+  );
+}
+
+function FormField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block text-sm font-medium text-foreground">
+      <span className="mb-1.5 block">{label}</span>
+      {children}
+    </label>
   );
 }

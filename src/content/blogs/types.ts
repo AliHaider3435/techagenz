@@ -16,6 +16,7 @@ export interface BlogPost {
   image: string;
   imageAlt?: string;
   keywords: string[];
+  hashtags?: string[];
   keyTakeaways: string[];
   content: string[];
   featured?: boolean;

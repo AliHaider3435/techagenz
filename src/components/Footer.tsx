@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Github, Mail, Phone, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.webp?no-inline";
 import { siteConfig } from "@/content";
 
@@ -10,252 +9,113 @@ function Footer() {
 
   return (
     <footer
-      className="relative border-t border-border/50 py-14"
+      className="border-t border-border px-5 py-12 sm:px-8 sm:py-16"
       role="contentinfo"
       aria-label="Site footer"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-4">
-        {/* Brand column */}
-        <div className="md:col-span-2">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
-            aria-label="Tech Agenz — Home"
-          >
+      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="inline-flex items-center gap-2" aria-label="Tech Agenz home">
             <img
               src={logo}
-              alt="Tech Agenz logo"
-              width={48}
-              height={48}
+              alt=""
+              width={40}
+              height={40}
               loading="lazy"
               decoding="async"
-              className="h-12 w-12 object-contain"
+              className="h-10 w-10 object-contain"
             />
-            <span className="font-display text-lg font-semibold">Tech Agenz</span>
+            <span className="font-display font-bold tracking-tight">Tech Agenz</span>
           </Link>
-
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
-            AI-powered software house building intelligent automation, WhatsApp business solutions,
-            custom software, and enterprise platforms for ambitious teams worldwide.
+          <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
+            AI, automation and custom software for teams ready to work smarter.
           </p>
-
-          <div className="mt-2 text-xs text-brand font-medium">
-            Pakistan-based · Serving clients in US, UK, UAE, Canada &amp; beyond
-          </div>
-
-          {/* Trust badges */}
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <div className="flex flex-col items-center gap-1 rounded-lg border border-border/50 bg-white p-2">
-              <img
-                src="/PSEB.png"
-                alt="PSEB — Pakistan Software Export Board registered company"
-                width={112}
-                height={56}
-                loading="lazy"
-                decoding="async"
-                className="h-14 w-28 object-contain"
-              />
-              <span className="text-[10px] font-medium text-slate-700">PSEB Registered</span>
-            </div>
-            <div className="flex flex-col items-center gap-1 rounded-lg border border-border/50 bg-white p-2">
-              <img
-                src="/aws-logo.png"
-                alt="AWS — Amazon Web Services cloud infrastructure partner"
-                width={112}
-                height={56}
-                loading="lazy"
-                decoding="async"
-                className="h-14 w-28 object-contain"
-              />
-              <span className="text-[10px] font-medium text-slate-700">AWS Cloud</span>
-            </div>
-          </div>
-
-          {/* Social links */}
-          <div className="mt-6 flex gap-3" aria-label="Social media links">
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Connect with Tech Agenz on LinkedIn (opens in new tab)"
-              className="glass-card flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            >
-              <Linkedin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          <p className="mt-3 text-sm text-muted-foreground">
+            Based in Pakistan. Working worldwide.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
             </a>
-            <a
-              href={siteConfig.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Tech Agenz on GitHub (opens in new tab)"
-              className="glass-card flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            >
-              <Github className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">
+              GitHub
             </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with Tech Agenz on WhatsApp (opens in new tab)"
-              className="glass-card flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            >
-              <MessageCircle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              WhatsApp
             </a>
           </div>
         </div>
 
-        {/* Services column */}
-        <nav aria-label="Services navigation">
-          <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Our Services
-          </div>
-          <ul className="mt-4 space-y-2.5 text-sm" role="list">
+        <nav aria-label="Services">
+          <h2 className="font-display text-sm font-bold">Services</h2>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
-              <Link
-                to="/services"
-                hash="business-automation"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                AI Business Automation
+              <Link to="/services" hash="business-automation">
+                Business automation
               </Link>
             </li>
             <li>
-              <Link
-                to="/services"
-                hash="whatsapp-automation"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                WhatsApp AI Agents
+              <Link to="/services" hash="whatsapp-automation">
+                WhatsApp automation
               </Link>
             </li>
             <li>
-              <Link
-                to="/services"
-                hash="ai-chatbots"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                AI Chatbot Development
+              <Link to="/services" hash="ai-chatbots">
+                AI chatbots
               </Link>
             </li>
             <li>
-              <Link
-                to="/services"
-                hash="custom-software"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Custom Software Development
+              <Link to="/services" hash="custom-software">
+                Custom software
               </Link>
             </li>
             <li>
-              <Link
-                to="/services"
-                hash="web-dev"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Web Application Development
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/services"
-                hash="erpnext"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                ERPNext Implementation
+              <Link to="/services" hash="erpnext">
+                ERPNext
               </Link>
             </li>
           </ul>
         </nav>
 
-        {/* Navigation column */}
-        <nav aria-label="Site navigation">
-          <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Company
-          </div>
-          <ul className="mt-4 space-y-2.5 text-sm" role="list">
+        <nav aria-label="Company">
+          <h2 className="font-display text-sm font-bold">Company</h2>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
-              <Link
-                to="/about"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                About Us
-              </Link>
+              <Link to="/about">About</Link>
             </li>
             <li>
-              <Link
-                to="/industries"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Industries
-              </Link>
+              <Link to="/industries">Industries</Link>
             </li>
             <li>
-              <Link
-                to="/work"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Case Studies
-              </Link>
+              <Link to="/work">Case studies</Link>
             </li>
             <li>
-              <Link
-                to="/blogs"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Engineering Blog
-              </Link>
+              <Link to="/blogs">Articles</Link>
             </li>
             <li>
-              <Link
-                to="/contact"
-                className="text-muted-foreground hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-              >
-                Contact &amp; Discovery
-              </Link>
+              <Link to="/contact">Contact</Link>
             </li>
           </ul>
+        </nav>
 
-          {/* Contact info */}
-          <div className="mt-6 space-y-2">
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="flex items-center gap-2 text-xs text-muted-foreground hover:text-brand transition-colors"
-              aria-label={`Email Tech Agenz at ${siteConfig.contact.email}`}
-            >
-              <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{siteConfig.contact.email}</span>
+        <div>
+          <h2 className="font-display text-sm font-bold">Get in touch</h2>
+          <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <a href={`mailto:${siteConfig.contact.email}`} className="block">
+              {siteConfig.contact.email}
             </a>
-            <a
-              href={`tel:${siteConfig.contact.phone}`}
-              className="flex items-center gap-2 text-xs text-muted-foreground hover:text-brand transition-colors"
-              aria-label={`Call Tech Agenz at ${siteConfig.contact.displayPhone}`}
-            >
-              <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{siteConfig.contact.displayPhone}</span>
+            <a href={`tel:${siteConfig.contact.phone}`} className="block">
+              {siteConfig.contact.displayPhone}
             </a>
           </div>
-        </nav>
+        </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col items-start justify-between gap-3 border-t border-border/50 px-6 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-        <div>
-          &copy; {year} Tech Agenz. All rights reserved. &bull;{" "}
-          <Link
-            to="/privacy"
-            className="hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-          >
-            Privacy Policy
-          </Link>{" "}
-          &bull;{" "}
-          <Link
-            to="/terms"
-            className="hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded"
-          >
-            Terms of Service
-          </Link>
-        </div>
-        <div className="text-muted-foreground/70">
-          Engineered in Pakistan &mdash; Delivered Globally
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-4 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <span>© {year} Tech Agenz. All rights reserved.</span>
+        <div className="flex gap-5">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
         </div>
       </div>
     </footer>

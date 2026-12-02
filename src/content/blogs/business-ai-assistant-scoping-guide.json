@@ -1,0 +1,62 @@
+{
+  "id": "business-ai-assistant-scoping-guide",
+  "title": "Business AI Assistant: How to Scope Tasks, Tools, and Human Review",
+  "category": "AI & ML",
+  "readTime": "8 min read",
+  "date": "December 1, 2026",
+  "publishDateIso": "2026-12-01T11:00:00+05:00",
+  "author": "Tech Agenz Engineering Team",
+  "image": "/blog-images/autonomous-agentic-workflows-temporal.webp",
+  "imageAlt": "Planning tasks, permissions, and human review for a business AI assistant",
+  "excerpt": "A practical guide to choosing a useful first task for a business AI assistant, limiting its access to company tools, and testing its work before rollout.",
+  "keywords": [
+    "AI assistant for business",
+    "business AI assistant",
+    "AI assistant development",
+    "AI workflow automation",
+    "AI assistant vs chatbot",
+    "AI assistant Pakistan"
+  ],
+  "hashtags": [
+    "BusinessAI",
+    "AIAssistant",
+    "WorkflowAutomation",
+    "ResponsibleAI",
+    "PakistanTech"
+  ],
+  "keyTakeaways": [
+    "Start from a repetitive business task with a clear owner and measurable completion criteria.",
+    "Use ordinary automation when a fixed rule is safer and simpler than a language model.",
+    "Give the assistant the minimum tool access it needs; require confirmation for consequential actions.",
+    "Test realistic failures and keep a human responsible for reviewing exceptions."
+  ],
+  "content": [
+    "A business AI assistant is useful when it helps a person complete a defined task, not simply when it can hold a conversation. Before choosing a model, map the work, the systems involved, and the decisions that must remain with an employee. Tech Agenz is currently designing an AI assistant; the project is in progress, so this guide shares a planning method rather than claiming a finished product or measured business results.",
+    "## Decide whether you need an assistant",
+    "A FAQ chatbot retrieves answers to common questions. A workflow automation follows known rules, such as copying a form field into a record. An AI assistant can interpret less structured requests and help prepare an action, but it can also misunderstand a request. If the steps and rules are stable, a conventional workflow may be easier to test and operate. Use a language model where interpreting text or preparing a draft adds real value.",
+    "Describe the user, the task, and the output in one sentence. For example: 'A support agent asks the assistant to summarize a ticket and draft a reply for review.' Keep the first use case small enough that a person can compare the assistant's output with the original request and decide whether it is correct.",
+    "## Map the workflow before connecting tools",
+    "Write down what starts the task, what information is needed, which system is the source of truth, and what a successful result looks like. Note common exceptions such as missing fields, conflicting records, duplicate requests, and unavailable services. Identify the employee who owns the process and who can approve a change to it.",
+    "Set a measurable acceptance rule before development. Examples include whether a summary preserves required facts, whether a draft follows an approved format, or whether the assistant asks for clarification when key information is missing. Avoid vague goals such as 'make the business smarter'; they are difficult to test and easy to overstate.",
+    "## Give the assistant limited permissions",
+    "Separate access into three levels: read information, prepare a draft, and make a change in another system. Begin with the least powerful level that can provide value. A model's answer should never be treated as proof that a user is authorized to access a record; enforce permissions in the connected application and API.",
+    "Require a person to review actions that send messages, change records, approve requests, or create financial or customer commitments. Show the proposed action and its key inputs before confirmation. For background tasks that can safely run without approval, define explicit limits and an audit trail. Provide a way to stop or reverse an action where the connected system supports it.",
+    "Design for technical failure as well as model error. A tool call can time out, return stale data, or succeed even when a response is lost. Use request identifiers or other duplicate protection for write operations, report tool errors clearly, and do not tell a user an action succeeded unless the system confirms it.",
+    "## Keep answers grounded in company information",
+    "Choose which documents and records are allowed sources, who owns them, and how updates reach the assistant. If the assistant summarizes internal policy, identify the relevant source so a user can verify it. Decide how to handle documents with different versions and what to do when the available sources disagree.",
+    "Do not give every user or model access to every company record. Apply the same access boundaries as the source system, limit the data included in a prompt to what is needed for the task, and define retention and logging rules before using real customer or employee data. These decisions should be reviewed against the organization's security and privacy requirements.",
+    "## Test real requests and risky cases",
+    "Build a small evaluation set from representative tasks, with expected results reviewed by the people who do the work today. Include ordinary requests, unclear wording, missing information, conflicting source data, and attempts to request information outside the user's role. Check whether the assistant completes the task, asks a useful follow-up, or declines and routes to a person.",
+    "Measure task quality using criteria relevant to the process: factual accuracy, required fields preserved, correct source selected, appropriate clarification, and correct permission handling. Also measure how often a human must correct or discard an output. A polished answer is not a successful result if it changes the meaning or causes an unauthorized action.",
+    "## Roll out with a feedback loop",
+    "Start with a limited group and a reversible workflow. Tell users what the assistant can and cannot do, collect reports of wrong or confusing responses, and review them with the process owner. Keep track of prompt, model, and source changes so regressions can be reproduced. Expand only when the team can explain how the system performs on the tasks it was designed to handle.",
+    "A useful first-release checklist is simple: one task, one accountable owner, approved data sources, limited permissions, human review for consequential actions, tests for failures, and a clear way to report problems. Tech Agenz's AI-assistant project is still being designed; this article does not claim that a particular workflow has shipped or achieved a specific result.",
+    "## When not to automate",
+    "Do not automate a process whose rules are unclear, whose owner cannot review exceptions, or whose errors would be difficult to detect and correct. First improve the process and decide how success should be measured. An assistant should support accountable people and systems, not obscure who made a decision."
+  ],
+  "seo": {
+    "title": "Business AI Assistant: Scoping & Testing Guide | Tech Agenz",
+    "description": "Learn how to scope a business AI assistant, choose the right tasks, limit tool permissions, protect company data, and test human review workflows.",
+    "keywords": "AI assistant for business, business AI assistant, AI assistant development, AI workflow automation, AI assistant vs chatbot, AI assistant Pakistan"
+  }
+}
