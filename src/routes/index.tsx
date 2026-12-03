@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
+import { CalendarDays, Check, MessageCircle, Workflow } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
@@ -10,12 +11,6 @@ import { getFeaturedHomepageProjects, homeServices, projects } from "@/content";
 import type { CaseStudy } from "@/content";
 import { homepageBlogPosts } from "@/content/blogs/homepage";
 import type { HomepageBlogCard } from "@/content/blogs/homepage";
-import robotHero from "@/assets/robot-hero.webp";
-
-const SplineScene = lazy(() =>
-  import("@/components/ui/spline-scene").then((module) => ({ default: module.SplineScene })),
-);
-const robotScene = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 export const Route = createFileRoute("/")({
   loader: () => ({
@@ -88,87 +83,83 @@ function Index() {
 }
 
 function Hero() {
-  const [motionAllowed, setMotionAllowed] = useState(false);
-  const [robotLoaded, setRobotLoaded] = useState(false);
-
-  useEffect(() => {
-    setMotionAllowed(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
   return (
-    <section
-      id="home"
-      className="hero-section relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pt-32"
-    >
-      <div aria-hidden className="hero-light pointer-events-none absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-[1600px]">
-        <div className="flex items-start justify-between gap-6 text-xs font-medium text-muted-foreground sm:text-sm">
-          <span>Based in Pakistan</span>
-          <span className="text-right">Working worldwide</span>
-        </div>
-
-        <div className="hero-stage relative mx-auto mt-8 flex min-h-[62svh] items-center justify-center sm:mt-5 sm:min-h-[70svh]">
-          <h1 className="hero-title absolute left-1/2 top-[6%] z-30 w-full -translate-x-1/2 text-center font-display text-[clamp(4rem,7.5vw,8rem)] font-black leading-[0.86] tracking-[-0.075em] text-foreground max-sm:top-[11%] max-sm:text-[clamp(2rem,9.5vw,3.75rem)]">
-            <span className="block max-sm:inline">Where Business Logic</span>{" "}
-            <span className="block max-sm:inline">Meets Technical Mastery.</span>
+    <section id="home" className="px-5 pb-20 pt-28 sm:px-8 sm:pb-24 sm:pt-36">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-muted-foreground">Software house in Pakistan</p>
+          <h1 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[1.04]">
+            Where business logic meets technical mastery
           </h1>
-
-          <div
-            className="hero-robot pointer-events-none absolute left-1/2 top-[70%] z-20 aspect-[0.8] w-[min(74vw,450px)] -translate-x-1/2 -translate-y-1/2 max-sm:top-[74%] max-sm:w-[min(60vw,340px)] sm:w-[min(34vw,400px)] lg:w-[min(24vw,280px)]"
-            aria-hidden="true"
-          >
-            <img
-              src={robotHero}
-              alt=""
-              width={500}
-              height={625}
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
-                robotLoaded ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            {motionAllowed && (
-              <Suspense fallback={null}>
-                <SplineScene
-                  scene={robotScene}
-                  className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${
-                    robotLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                  onLoad={() => setRobotLoaded(true)}
-                />
-              </Suspense>
-            )}
-          </div>
-
-          <div
-            aria-hidden
-            className="hero-ground pointer-events-none absolute bottom-[7%] left-1/2"
-          />
-          <span className="absolute bottom-1 left-0 text-xs text-muted-foreground sm:bottom-4">
-            AI systems
-          </span>
-          <span className="absolute bottom-1 right-0 text-xs text-muted-foreground sm:bottom-4">
-            Custom software
-          </span>
-        </div>
-
-        <div className="mx-auto mt-7 flex max-w-3xl flex-col items-center text-center">
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Custom software and AI automation that help businesses run smarter and move forward.
+          <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+            Tech Agenz builds custom software, AI automation, WhatsApp solutions, and digital
+            platforms around the way businesses work.
           </p>
-          <div className="mt-6 flex items-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link
               to="/contact"
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="inline-flex min-h-12 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Talk to our team
             </Link>
             <Link
               to="/work"
-              className="text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
+              className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
             >
               See our work
             </Link>
           </div>
+        </div>
+
+        <div
+          className="workflow-preview rounded-2xl border border-border bg-card p-6 sm:p-8"
+          aria-label="Example appointment workflow"
+        >
+          <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
+            <div className="flex items-center gap-3">
+              <Workflow className="h-5 w-5 text-brand" aria-hidden="true" />
+              <div>
+                <h2 className="text-base font-medium">Appointment workflow</h2>
+                <p className="mt-1 text-xs text-muted-foreground">Example system</p>
+              </div>
+            </div>
+            <span className="text-xs text-muted-foreground">Booking flow</span>
+          </div>
+          <ol className="workflow-steps mt-6 space-y-0">
+            <li className="relative flex gap-4 pb-6">
+              <span className="workflow-step-icon">
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-sm font-medium">Appointment requested</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  A patient chooses an available time
+                </p>
+              </div>
+            </li>
+            <li className="relative flex gap-4 pb-6">
+              <span className="workflow-step-icon">
+                <Check className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-sm font-medium">Availability checked</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  The booking is checked against the schedule
+                </p>
+              </div>
+            </li>
+            <li className="relative flex gap-4">
+              <span className="workflow-step-icon">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-sm font-medium">Confirmation prepared</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Appointment details are ready to share
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -178,7 +169,7 @@ function Hero() {
 function SectionHeading({ title, description }: { title: string; description: string }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="font-display text-4xl font-black leading-[0.98] tracking-[-0.07em] sm:text-6xl">
+      <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.04em] sm:text-6xl">
         {title}
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">{description}</p>
@@ -288,7 +279,7 @@ function ProjectItem({ project }: { project: CaseStudy }) {
           width={900}
           height={580}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+          className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-90"
         />
       </div>
       <p className="mt-5 text-xs text-muted-foreground">{project.clientType}</p>
@@ -461,14 +452,14 @@ function ContactSection() {
             <button
               type="submit"
               disabled={status === "sending" || !turnstileToken}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "sending" ? "Sending..." : "Send enquiry"}
             </button>
             {status === "sent" && (
               <p className="text-sm text-emerald-700" role="status">
                 {emailNotification === "accepted"
-                  ? "Your enquiry was saved and the team notification was accepted by our email provider. We’ll follow up within 24 hours."
+                  ? "Your enquiry was saved and the team notification was accepted by our email provider."
                   : "Your enquiry was saved, but the team notification email could not be sent. Please also contact info@techagenz.com or WhatsApp us to ensure we see your request."}
               </p>
             )}

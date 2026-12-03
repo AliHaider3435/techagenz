@@ -18,8 +18,8 @@
   ],
   "keyTakeaways": [
     "Off-the-shelf software incurs rising recurring subscription costs as employee headcount and data volume scale.",
-    "Custom software maps 100% to your company\u0027s proprietary operational logic, eliminating awkward manual workarounds.",
-    "Full ownership of code, database architecture, and security protocols guarantees compliance and creates company valuation value."
+    "Custom software can be shaped around an organization's operational requirements and help address selected manual workarounds.",
+    "Code ownership, database architecture, and security responsibilities should be documented in the project agreement and reviewed against the organization's requirements."
   ],
   "content": [
     "Many growing businesses start by assembling a patchwork of monthly SaaS tools: one for CRM, one for inventory, another for appointments, and spreadsheets to bridge the gaps. Within two years, subscription costs balloon, data becomes siloed, and teams waste hours copying information across disconnected tabs.",

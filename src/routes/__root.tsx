@@ -27,7 +27,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
@@ -53,11 +53,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 py-20 text-center">
-      <div className="mx-auto max-w-md rounded-3xl border border-border/60 bg-card/60 p-8 shadow-xl backdrop-blur-xl">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 text-red-500 ring-1 ring-red-500/20">
-          <span className="text-2xl">!</span>
-        </div>
-        <h2 className="font-display text-2xl font-bold text-foreground">Something went wrong</h2>
+      <div className="mx-auto max-w-md">
+        <h2 className="text-2xl text-foreground">Something went wrong</h2>
         <p className="mt-3 text-sm text-muted-foreground">{errorMessage}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -65,13 +62,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-full border border-border bg-background/80 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-card"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
             Go home
           </a>
@@ -90,7 +87,7 @@ const localBusinessSchema = JSON.stringify({
   logo: "https://techagenz.com/logo.webp",
   image: "https://techagenz.com/og-image.jpg",
   description:
-    "Tech Agenz is an AI-powered software development and automation company helping businesses worldwide simplify operations, automate workflows, and build smarter digital platforms with custom software, WhatsApp AI agents, and intelligent automation.",
+    "Tech Agenz is a software development and automation company based in Pakistan, working on custom software, WhatsApp workflows, and business automation.",
   telephone: "+923394555004",
   email: "info@techagenz.com",
   address: {
@@ -100,16 +97,6 @@ const localBusinessSchema = JSON.stringify({
     addressRegion: "Punjab",
     addressCountry: "PK",
   },
-  areaServed: [
-    { "@type": "Country", name: "Pakistan" },
-    { "@type": "Country", name: "United States" },
-    { "@type": "Country", name: "United Kingdom" },
-    { "@type": "Country", name: "United Arab Emirates" },
-    { "@type": "Country", name: "Saudi Arabia" },
-    { "@type": "Country", name: "Canada" },
-    { "@type": "Country", name: "Australia" },
-    { "@type": "Country", name: "Germany" },
-  ],
   serviceType: [
     "Custom Software Development",
     "AI Development and Integration",
@@ -120,15 +107,6 @@ const localBusinessSchema = JSON.stringify({
     "API Integration",
     "Digital Transformation Consulting",
   ],
-  priceRange: "$$",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:00",
-      closes: "19:00",
-    },
-  ],
   sameAs: ["https://www.linkedin.com/in/haider5617/", "https://github.com/AliHaider3435"],
   founder: {
     "@type": "Person",
@@ -136,7 +114,6 @@ const localBusinessSchema = JSON.stringify({
     jobTitle: "Managing Director",
     url: "https://www.linkedin.com/in/haider5617/",
   },
-  foundingDate: "2026",
   knowsAbout: [
     "Artificial Intelligence",
     "Machine Learning",
@@ -188,7 +165,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "AI automation, WhatsApp business solutions, ERPNext systems, and custom software engineered for ambitious teams worldwide.",
+          "AI automation, WhatsApp business solutions, ERPNext systems, and custom software from Tech Agenz in Pakistan.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {

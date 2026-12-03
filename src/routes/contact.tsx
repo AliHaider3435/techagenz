@@ -1,26 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  ArrowUpRight,
-  Sparkles,
-  MessageSquare,
-  Clock,
-  ShieldCheck,
-  CheckCircle2,
-  Linkedin,
-  Github,
-  MapPin,
-  Building2,
-  Globe,
-  Briefcase,
-} from "lucide-react";
+import { Mail, Phone, ArrowUpRight, Linkedin, Github, MapPin } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { TechCursor } from "@/components/TechCursor";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { submitEnquiry } from "@/api/send-enquiry";
 import type { EnquiryEmailNotificationStatus } from "@/api/send-enquiry";
@@ -39,13 +22,6 @@ const contactPageSchema = {
     addressRegion: "Punjab",
     addressCountry: "PK",
   },
-  areaServed: [
-    "Pakistan",
-    "United States",
-    "United Kingdom",
-    "United Arab Emirates",
-    "Saudi Arabia",
-  ],
 };
 
 export const Route = createFileRoute("/contact")({
@@ -147,294 +123,216 @@ function ContactPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
       <WhatsAppButton />
       <Nav />
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero Header */}
-        <section className="relative pt-36 pb-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-              maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-4xl px-6 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand"
-            >
-              <Sparkles className="h-3.5 w-3.5" /> Start a Conversation
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-hero mt-5 text-4xl font-bold uppercase sm:text-6xl"
-            >
-              Transform Your Business with <br />
-              <span className="text-gradient-brand">Smarter Technology</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-display mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg"
-            >
-              Ready to improve your workflows, simplify customer communication, or modernize your
-              business systems? Contact Tech Agenz to discuss your business challenges and discover
-              the right technology solution for your next stage of growth.
-            </motion.p>
+        <section className="px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mt-5 text-4xl leading-tight sm:text-5xl">
+              Discuss your software or automation project
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Share what you are trying to improve or build. Tech Agenz can help explore custom
+              software, AI automation, WhatsApp workflows, and ERPNext.
+            </p>
           </div>
         </section>
 
         {/* Contact Grid: Details + Form */}
         <section className="relative pb-24">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-14">
-              <div className="absolute -top-24 left-1/2 h-64 w-[700px] -translate-x-1/2 rounded-full bg-brand/30 blur-3xl pointer-events-none" />
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
+              {/* Left Column: Direct Info */}
+              <div className="space-y-8">
+                <div>
+                  <h2 className="font-display text-2xl font-bold sm:text-3xl">
+                    Get in touch directly
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Contact us with a new project, a technical question, or a request for support.
+                  </p>
+                </div>
 
-              <div className="relative grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
-                {/* Left Column: Direct Info */}
-                <div className="space-y-8">
-                  <div>
-                    <h2 className="font-display text-2xl font-bold sm:text-3xl">
-                      Get in touch directly
-                    </h2>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Whether you have an immediate RFP, an architecture query, or want an expert
-                      evaluation, our lead engineers are here to assist.
-                    </p>
+                <div className="space-y-4">
+                  <a
+                    href="mailto:info@techagenz.com"
+                    className="flex items-center gap-4 border-t border-border py-4 transition-colors hover:text-brand"
+                  >
+                    <Mail className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs text-muted-foreground">Direct Email</div>
+                      <div className="font-medium text-foreground">info@techagenz.com</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://wa.me/923394555004?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Tech%20Agenz."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 border-t border-border py-4 transition-colors hover:text-brand"
+                  >
+                    <Phone className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs text-muted-foreground">WhatsApp & Phone</div>
+                      <div className="font-medium text-foreground">+92 339 4555004</div>
+                    </div>
+                  </a>
+
+                  <div className="flex items-center gap-4 border-t border-border py-4">
+                    <MapPin className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs text-muted-foreground">Location</div>
+                      <div className="font-medium text-foreground">Based in Pakistan</div>
+                    </div>
                   </div>
+                </div>
 
-                  <div className="space-y-4">
+                <div className="border-t border-border/60 pt-6">
+                  <div className="text-sm font-medium text-muted-foreground">
+                    Connect on Socials
+                  </div>
+                  <div className="mt-4 flex gap-3">
                     <a
-                      href="mailto:info@techagenz.com"
-                      className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/60 p-4 transition-colors hover:border-brand/50 hover:bg-card"
-                    >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <Mail className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted-foreground">Direct Email</div>
-                        <div className="font-medium text-foreground">info@techagenz.com</div>
-                      </div>
-                    </a>
-
-                    <a
-                      href="https://wa.me/923394555004?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Tech%20Agenz."
+                      href="https://www.linkedin.com/in/haider5617/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/60 p-4 transition-colors hover:border-brand/50 hover:bg-card"
+                      className="flex h-10 w-10 items-center justify-center rounded-md border border-border transition-colors hover:text-brand"
+                      aria-label="LinkedIn"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <Phone className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted-foreground">WhatsApp & Phone</div>
-                        <div className="font-medium text-foreground">+92 339 4555004</div>
-                      </div>
+                      <Linkedin className="h-5 w-5 text-muted-foreground" />
                     </a>
-
-                    <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/60 p-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <MapPin className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted-foreground">
-                          Engineering Headquarters
-                        </div>
-                        <div className="font-medium text-foreground">Based in Pakistan</div>
-                        <div className="text-[11px] text-muted-foreground">
-                          Serving Global Clients
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/60 p-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <Globe className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted-foreground">Areas Served</div>
-                        <div className="font-medium text-foreground">
-                          USA, UK, UAE, Saudi Arabia, Canada & More
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-card/60 p-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <Clock className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <div className="text-xs text-muted-foreground">Working Hours</div>
-                        <div className="font-medium text-foreground">
-                          Mon - Sat: 9:00 AM - 7:00 PM PKT
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-border/60 pt-6">
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                      Connect on Socials
-                    </div>
-                    <div className="mt-4 flex gap-3">
-                      <a
-                        href="https://www.linkedin.com/in/haider5617/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass-card flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-brand/10 hover:text-brand"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="h-5 w-5 text-muted-foreground transition-colors hover:text-brand" />
-                      </a>
-                      <a
-                        href="https://github.com/AliHaider3435"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass-card flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-brand/10 hover:text-brand"
-                        aria-label="GitHub"
-                      >
-                        <Github className="h-5 w-5 text-muted-foreground transition-colors hover:text-brand" />
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl border border-border/60 bg-background/50 p-5">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand">
-                      <Clock className="h-4 w-4" /> Response Guarantee
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                      We review all messages within 24 hours. Your information and project details
-                      are kept strictly confidential under NDA standards.
-                    </p>
+                    <a
+                      href="https://github.com/AliHaider3435"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-10 w-10 items-center justify-center rounded-md border border-border transition-colors hover:text-brand"
+                      aria-label="GitHub"
+                    >
+                      <Github className="h-5 w-5 text-muted-foreground" />
+                    </a>
                   </div>
                 </div>
 
-                {/* Right Column: Contact Form */}
-                <div>
-                  <form
-                    onSubmit={handleSubmit}
-                    className="space-y-4 rounded-3xl border border-border/60 bg-background/60 p-6 sm:p-8"
-                  >
-                    <h3 className="font-display text-xl font-semibold">Send an enquiry</h3>
-                    <p className="text-xs text-muted-foreground">
-                      Fill in your project details below and we'll reply directly to your email
-                      inbox.
-                    </p>
+                <div className="border-t border-border pt-5">
+                  <h3 className="text-sm font-medium">Before you send</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    Share only the project details you are comfortable including. Any
+                    confidentiality terms can be discussed during project scoping.
+                  </p>
+                </div>
+              </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <label className="text-sm text-muted-foreground">
-                        <span className="mb-1 block font-medium">Your Name *</span>
-                        <input
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          required
-                          minLength={2}
-                          maxLength={100}
-                          className="w-full rounded-xl border border-border/60 bg-card/70 px-3.5 py-2.5 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                          placeholder="e.g. Alex Johnson"
-                        />
-                      </label>
+              {/* Right Column: Contact Form */}
+              <div>
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-4 border-t border-border pt-6 sm:pt-0 sm:border-t-0 sm:border-l sm:pl-8"
+                >
+                  <h3 className="font-display text-xl font-semibold">Send an enquiry</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Share the details you are comfortable including. Avoid sending sensitive
+                    information.
+                  </p>
 
-                      <label className="text-sm text-muted-foreground">
-                        <span className="mb-1 block font-medium">Your Email *</span>
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          required
-                          maxLength={254}
-                          className="w-full rounded-xl border border-border/60 bg-card/70 px-3.5 py-2.5 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                          placeholder="you@company.com"
-                        />
-                      </label>
-                    </div>
-
-                    <label className="block text-sm text-muted-foreground">
-                      <span className="mb-1 block font-medium">Company or Organization</span>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="text-sm text-muted-foreground">
+                      <span className="mb-1 block font-medium">Your Name *</span>
                       <input
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        maxLength={100}
-                        className="w-full rounded-xl border border-border/60 bg-card/70 px-3.5 py-2.5 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                        placeholder="e.g. Acme Corp"
-                      />
-                    </label>
-
-                    <label className="block text-sm text-muted-foreground">
-                      <span className="mb-1 block font-medium">Project details & goals *</span>
-                      <textarea
-                        name="message"
-                        value={formData.message}
+                        name="name"
+                        value={formData.name}
                         onChange={handleChange}
                         required
-                        minLength={10}
-                        maxLength={3000}
-                        rows={5}
-                        className="w-full rounded-xl border border-border/60 bg-card/70 px-3.5 py-2.5 text-sm text-foreground outline-none ring-0 focus:border-brand"
-                        placeholder="Briefly describe what you're looking to engineer, target timeline, or specific requirements..."
+                        minLength={2}
+                        maxLength={100}
+                        className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="e.g. Alex Johnson"
                       />
                     </label>
 
-                    <TurnstileWidget
-                      onToken={setTurnstileToken}
-                      onError={() =>
-                        setErrorMessage(
-                          "Secure verification could not be loaded. Please try again.",
-                        )
-                      }
-                      resetSignal={turnstileResetSignal}
+                    <label className="text-sm text-muted-foreground">
+                      <span className="mb-1 block font-medium">Your Email *</span>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        maxLength={254}
+                        className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="you@company.com"
+                      />
+                    </label>
+                  </div>
+
+                  <label className="block text-sm text-muted-foreground">
+                    <span className="mb-1 block font-medium">Company or Organization</span>
+                    <input
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      maxLength={100}
+                      className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      placeholder="e.g. Acme Corp"
                     />
+                  </label>
 
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        disabled={status === "sending" || !turnstileToken}
-                        className="glow-brand inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
-                      >
-                        {status === "sending" ? "Sending enquiry..." : "Send enquiry"}{" "}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </button>
+                  <label className="block text-sm text-muted-foreground">
+                    <span className="mb-1 block font-medium">Project details & goals *</span>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      minLength={10}
+                      maxLength={3000}
+                      rows={5}
+                      className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      placeholder="Briefly describe what you're looking to engineer, target timeline, or specific requirements..."
+                    />
+                  </label>
+
+                  <TurnstileWidget
+                    onToken={setTurnstileToken}
+                    onError={() =>
+                      setErrorMessage("Secure verification could not be loaded. Please try again.")
+                    }
+                    resetSignal={turnstileResetSignal}
+                  />
+
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={status === "sending" || !turnstileToken}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {status === "sending" ? "Sending enquiry..." : "Send enquiry"}{" "}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {status === "sent" && (
+                    <div
+                      className="border-l-2 border-emerald-700 pl-4 text-sm text-emerald-800"
+                      role="status"
+                    >
+                      {emailNotification === "accepted"
+                        ? "Your enquiry was saved, and the team notification was accepted by our email provider."
+                        : "Your enquiry was saved, but the team notification email could not be sent. Please also contact info@techagenz.com or WhatsApp us to ensure we see your request."}
                     </div>
+                  )}
 
-                    {status === "sent" && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-400"
-                      >
-                        {emailNotification === "accepted"
-                          ? "✓ Your enquiry was saved, and the team notification was accepted by our email provider. We’ll review your project and follow up within 24 hours."
-                          : "✓ Your enquiry was saved, but the team notification email could not be sent. Please also contact info@techagenz.com or WhatsApp us to ensure we see your request."}
-                      </motion.div>
-                    )}
-
-                    {status === "error" && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400"
-                      >
-                        ✕{" "}
-                        {errorMessage ||
-                          "Something went wrong — please try again or email info@techagenz.com directly."}
-                      </motion.div>
-                    )}
-                  </form>
-                </div>
+                  {status === "error" && (
+                    <div
+                      className="border-l-2 border-red-700 pl-4 text-sm text-red-800"
+                      role="alert"
+                    >
+                      {errorMessage ||
+                        "Something went wrong — please try again or email info@techagenz.com directly."}
+                    </div>
+                  )}
+                </form>
               </div>
             </div>
           </div>
@@ -445,41 +343,33 @@ function ContactPage() {
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="font-display text-2xl font-bold sm:text-3xl">What happens next?</h2>
-              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-                Our straightforward onboarding sequence takes you from initial conversation to
-                active engineering.
+              <p className="mt-2 text-sm text-muted-foreground">
+                These are common next steps when discussing a project.
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  step: "01",
                   title: "Enquiry Review",
-                  desc: "We analyze your requirements and assemble relevant architecture notes within 24 hours.",
+                  desc: "We review the information you share and clarify any open questions.",
                 },
                 {
-                  step: "02",
                   title: "Discovery Call",
-                  desc: "A focused 30-minute technical session to define constraints, stack, and milestones.",
+                  desc: "Discuss the current process, technical needs, and project goals.",
                 },
                 {
-                  step: "03",
-                  title: "Detailed Proposal",
-                  desc: "You receive a clear proposal with deliverables, technical architecture, and sprint timelines.",
+                  title: "Project Proposal",
+                  desc: "Review a proposed scope, approach, and delivery plan.",
                 },
                 {
-                  step: "04",
-                  title: "Sprint Zero Kickoff",
-                  desc: "We initialize repository, CI/CD, and begin building the core production system.",
+                  title: "Project Planning",
+                  desc: "Agree on responsibilities, tools, and the next steps before work begins.",
                 },
-              ].map((item, idx) => (
-                <div key={item.step} className="glass-card rounded-2xl p-6">
-                  <span className="font-display text-2xl font-extrabold text-brand/80">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 font-display text-base font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.desc}</p>
+              ].map((item) => (
+                <div key={item.title} className="border-t border-border py-5">
+                  <h3 className="font-display text-base font-medium">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -490,109 +380,84 @@ function ContactPage() {
         <section className="relative pb-24 border-t border-border/60 pt-16">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs uppercase tracking-widest text-brand">
-                <Briefcase className="h-3.5 w-3.5" /> Flexible Collaboration
-              </div>
-              <h2 className="mt-4 font-display text-2xl font-bold sm:text-4xl">
-                Engagement Models Tailored to Your Growth
+              <p className="text-sm font-medium text-muted-foreground">Ways to work together</p>
+              <h2 className="mt-4 font-display text-2xl sm:text-4xl">
+                Choose an approach that fits the project
               </h2>
               <p className="mt-3 text-xs text-muted-foreground sm:text-base leading-relaxed">
-                Whether you need a full turnkey application or dedicated senior engineers to augment
-                your team, Tech Agenz offers flexible, transparent collaboration models.
+                Project scope, team structure, and collaboration terms are discussed for each
+                engagement.
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-3">
-              <div className="glass-card rounded-3xl p-8 border border-border/70 flex flex-col justify-between">
+              <div className="border-t border-border py-6">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Turnkey Fixed-Price
-                  </span>
+                  <p className="text-sm text-muted-foreground">Project delivery</p>
                   <h3 className="font-display text-xl font-bold mt-2 text-foreground">
-                    Bespoke Project Delivery
+                    Custom software projects
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    Ideal for clinics needing an appointment system, law firms wanting a secure
-                    client portal, or businesses implementing ERPNext. Fixed timeline, defined
-                    milestones, and guaranteed delivery.
+                    A defined scope and delivery plan can be prepared around your requirements and
+                    agreed in a project proposal.
                   </p>
                   <ul className="mt-5 space-y-2 text-xs text-foreground/90">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Fixed budget & clear deliverables</span>
+                    <li>
+                      <span>Scope and deliverables</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Weekly interactive sprint demos</span>
+                    <li>
+                      <span>Milestones and review points</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Complimentary post-launch warranty</span>
+                    <li>
+                      <span>Support needs discussed in advance</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="glass-card rounded-3xl p-8 border border-brand/40 shadow-xl flex flex-col justify-between relative">
-                <div className="absolute top-4 right-4">
-                  <span className="rounded-full bg-brand/20 border border-brand/40 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
-                    Most Popular
-                  </span>
-                </div>
+              <div className="border-t border-border py-6">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Offshore Squads
-                  </span>
+                  <p className="text-sm text-muted-foreground">Team extension</p>
                   <h3 className="font-display text-xl font-bold mt-2 text-foreground">
-                    Dedicated Engineering Squads
+                    Additional engineering support
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    Hire senior full-stack AI, React, Python, or ERPNext engineers working
-                    exclusively as an extension of your internal product team. High English fluency
-                    and overlapping timezones.
+                    Discuss the roles, collaboration style, technology, and availability needed to
+                    support your existing team.
                   </p>
                   <ul className="mt-5 space-y-2 text-xs text-foreground/90">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Daily synchronous agile standups</span>
+                    <li>
+                      <span>Role and skill requirements</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Direct Slack / Teams communication</span>
+                    <li>
+                      <span>Communication and review process</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Flexible monthly retainers</span>
+                    <li>
+                      <span>Engagement terms</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="glass-card rounded-3xl p-8 border border-border/70 flex flex-col justify-between">
+              <div className="border-t border-border py-6">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Advisory & Review
-                  </span>
+                  <p className="text-sm text-muted-foreground">Technical advisory</p>
                   <h3 className="font-display text-xl font-bold mt-2 text-foreground">
-                    Architecture & Code Audit
+                    Architecture and code review
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    Bring in Tech Agenz lead architects to review your legacy codebase, optimize
-                    database query latency, eliminate AI hallucination risks, or plan an ERP
-                    migration.
+                    Review an existing system, discuss architecture choices, or plan a migration
+                    based on your goals and constraints.
                   </p>
                   <ul className="mt-5 space-y-2 text-xs text-foreground/90">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Comprehensive architectural report</span>
+                      <span>Architecture findings</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Security & performance benchmarks</span>
+                      <span>Security and performance considerations</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                      <span>Actionable step-by-step roadmap</span>
+                      <span>Recommended next steps</span>
                     </li>
                   </ul>
                 </div>

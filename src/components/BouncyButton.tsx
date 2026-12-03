@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface BouncyButtonProps {
@@ -12,8 +11,6 @@ interface BouncyButtonProps {
   rel?: string;
 }
 
-const MotionLink = motion.create(Link);
-
 function BouncyButton({
   children,
   className = "",
@@ -23,34 +20,41 @@ function BouncyButton({
   target,
   rel,
 }: BouncyButtonProps) {
-  const motionProps = {
-    whileHover: { scale: 1.05 },
-    whileTap: { scale: 0.92 },
-    transition: { type: "spring" as const, stiffness: 400, damping: 15 },
-    className,
-  };
-
   if (href) {
     const isInternal = href.startsWith("/") && !href.startsWith("//");
     if (isInternal) {
       return (
-        <MotionLink to={href} target={target} rel={rel} {...motionProps}>
+        <Link
+          to={href}
+          target={target}
+          rel={rel}
+          className={`${className} transition-colors active:scale-[0.98]`}
+        >
           {children}
-        </MotionLink>
+        </Link>
       );
     }
 
     return (
-      <motion.a href={href} target={target} rel={rel} {...motionProps}>
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        className={`${className} transition-colors active:scale-[0.98]`}
+      >
         {children}
-      </motion.a>
+      </a>
     );
   }
 
   return (
-    <motion.button type={type} onClick={onClick} {...motionProps}>
+    <button
+      type={type}
+      onClick={onClick}
+      className={`${className} transition-colors active:scale-[0.98]`}
+    >
       {children}
-    </motion.button>
+    </button>
   );
 }
 

@@ -1,24 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowUpRight,
-  Sparkles,
-  CheckCircle2,
-  Layers,
-  ShieldCheck,
-  Zap,
-  Activity,
-  Terminal,
-  ChevronDown,
-  HelpCircle,
-} from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import BouncyButton from "@/components/BouncyButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { TechCursor } from "@/components/TechCursor";
 import { serviceDetails as serviceList } from "@/content";
 
 const servicesFaqSchema = {
@@ -34,14 +21,7 @@ const servicesFaqSchema = {
       },
       serviceType: "Business Process Automation",
       description:
-        "Automated WhatsApp appointment booking, patient confirmations, order updates, and 24/7 lead qualification pipelines powered by official Meta Cloud API.",
-      areaServed: [
-        "Pakistan",
-        "United States",
-        "United Kingdom",
-        "United Arab Emirates",
-        "Saudi Arabia",
-      ],
+        "WhatsApp workflows for appointment requests, patient confirmations, order updates, and lead inquiries using the official Meta Cloud API.",
     },
     {
       "@type": "Service",
@@ -53,14 +33,7 @@ const servicesFaqSchema = {
       },
       serviceType: "Enterprise Resource Planning",
       description:
-        "Complete open-source ERPNext implementation in Pakistan covering general ledger, inventory, supply chain, and custom Frappe doctypes with zero licensing fees.",
-      areaServed: [
-        "Pakistan",
-        "United States",
-        "United Kingdom",
-        "United Arab Emirates",
-        "Saudi Arabia",
-      ],
+        "ERPNext implementation and customization for accounting, inventory, supply chain, and Frappe applications.",
     },
     {
       "@type": "Service",
@@ -73,13 +46,6 @@ const servicesFaqSchema = {
       serviceType: "Custom Software Engineering",
       description:
         "Bespoke web platforms, clinic management systems, legal portals, and executive management dashboards built on React 19, TypeScript, and modern backend architectures.",
-      areaServed: [
-        "Pakistan",
-        "United States",
-        "United Kingdom",
-        "United Arab Emirates",
-        "Saudi Arabia",
-      ],
     },
     {
       "@type": "Service",
@@ -91,14 +57,7 @@ const servicesFaqSchema = {
       },
       serviceType: "Artificial Intelligence Development",
       description:
-        "Enterprise conversational agents, knowledge-base retrieval-augmented generation (RAG), and autonomous agentic workflows designed with zero hallucination guardrails.",
-      areaServed: [
-        "Pakistan",
-        "United States",
-        "United Kingdom",
-        "United Arab Emirates",
-        "Saudi Arabia",
-      ],
+        "Conversational agents, knowledge-base retrieval-augmented generation (RAG), and workflow automation designed around business requirements.",
     },
     {
       "@type": "FAQPage",
@@ -108,7 +67,7 @@ const servicesFaqSchema = {
           name: "How does WhatsApp Automation work for clinics and businesses in Pakistan?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Tech Agenz connects your business directly to the official Meta WhatsApp Cloud API. We configure intelligent backend webhooks that handle appointment reservations, send calendar confirmation alerts, manage patient queue positions, and provide 24/7 automated replies to common inquiries.",
+            text: "Tech Agenz can connect a business workflow to the WhatsApp Cloud API for appointment requests, booking details, and configured replies to common inquiries.",
           },
         },
         {
@@ -116,7 +75,7 @@ const servicesFaqSchema = {
           name: "Why should companies choose ERPNext over proprietary systems like SAP or Oracle?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "ERPNext is 100% open-source with no per-user license fees. It unifies accounting, multi-warehouse inventory, procurement, and HR payroll into a modern web platform. Tech Agenz customizes ERPNext to your exact workflow and delivers full source code ownership.",
+            text: "ERPNext is open-source software that includes accounting, inventory, procurement, and HR features. Implementation, hosting, support, and custom development needs depend on each project.",
           },
         },
         {
@@ -124,7 +83,7 @@ const servicesFaqSchema = {
           name: "How long does a custom software development project take?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Specialized platforms and MVPs (such as clinic scheduling portals or law chamber websites) are delivered within 3 to 6 weeks. Larger enterprise architectures follow an agile sprint structure with weekly reviews and transparent milestone deliverables.",
+            text: "Timelines depend on the project scope, integrations, and review process. We discuss milestones and an estimate after understanding the requirements.",
           },
         },
         {
@@ -132,7 +91,7 @@ const servicesFaqSchema = {
           name: "Can Tech Agenz build AI chatbots that strictly use our private business documents?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. We engineer production-grade Retrieval-Augmented Generation (RAG) systems that vector-index your private manuals, catalogs, and documentation. The AI adheres strictly to your verified knowledge base with zero hallucinations.",
+            text: "Retrieval-Augmented Generation systems can retrieve from approved documents. Their design should include evaluation, clear source references, and a way to handle questions the system cannot answer.",
           },
         },
         {
@@ -140,7 +99,7 @@ const servicesFaqSchema = {
           name: "Does Tech Agenz provide ongoing maintenance and dedicated engineering support?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Every project includes comprehensive post-launch warranty support, automated uptime monitoring, security patching, and optional dedicated monthly retainers for feature expansion.",
+            text: "Support and maintenance can be discussed as part of the project scope, including the systems, response process, and ongoing work required.",
           },
         },
       ],
@@ -155,7 +114,7 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Explore Tech Agenz services: WhatsApp Automation for Business, ERPNext Implementation, Custom Software Development in Pakistan, AI Chatbot Development, and High-Performance Web Apps.",
+          "Explore Tech Agenz services: WhatsApp automation, ERPNext implementation, custom software development in Pakistan, AI chatbot development, and web application development.",
       },
       {
         property: "og:title",
@@ -164,7 +123,7 @@ export const Route = createFileRoute("/services")({
       {
         property: "og:description",
         content:
-          "Explore Tech Agenz services: WhatsApp Automation for Business, ERPNext Implementation, Custom Software Development in Pakistan, AI Chatbot Development, and High-Performance Web Apps.",
+          "Explore Tech Agenz services: WhatsApp automation, ERPNext implementation, custom software development in Pakistan, AI chatbot development, and web application development.",
       },
       { property: "og:url", content: "https://techagenz.com/services" },
       { property: "og:type", content: "website" },
@@ -183,7 +142,7 @@ export const Route = createFileRoute("/services")({
       {
         name: "twitter:description",
         content:
-          "WhatsApp Automation, ERPNext Implementation, Custom Software Development & AI Chatbots engineered for businesses worldwide.",
+          "WhatsApp Automation, ERPNext Implementation, Custom Software Development, and AI Chatbots from Tech Agenz in Pakistan.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -204,47 +163,43 @@ export const Route = createFileRoute("/services")({
 
 const processSteps = [
   {
-    step: "01",
     title: "Discovery & System Architecture",
-    desc: "We dive deep into your workflow, pain points, and requirements to blueprint the exact data flow, AI models, and infrastructure stack.",
+    desc: "We map your workflow, requirements, data flow, and infrastructure needs.",
   },
   {
-    step: "02",
-    title: "Rapid Interactive Prototyping",
-    desc: "We build a working PoC in days, validating feasibility, response times, model accuracy, and user interaction before full rollout.",
+    title: "Prototyping",
+    desc: "We can create a prototype to explore feasibility, model behavior, and user interaction.",
   },
   {
-    step: "03",
-    title: "Production Engineering & Hardening",
-    desc: "We write clean, modular, typed code with edge-case handling, automated rate limiting, security compliance, and robust error recovery.",
+    title: "Implementation and testing",
+    desc: "We implement the agreed solution, with attention to edge cases, security requirements, and error handling.",
   },
   {
-    step: "04",
-    title: "Deployment & Continuous Evolution",
-    desc: "We deploy to high-availability cloud infrastructure with CI/CD automation, real-time observability, and ongoing performance tuning.",
+    title: "Deployment and support",
+    desc: "We plan deployment and ongoing maintenance around the selected infrastructure and project scope.",
   },
 ];
 
 const faqs = [
   {
     q: "How does WhatsApp Automation work for clinics and businesses in Pakistan?",
-    a: "Tech Agenz connects your business directly to the official Meta WhatsApp Cloud API. We configure intelligent backend webhooks that handle appointment reservations, send calendar confirmation alerts, manage patient queue positions, and provide 24/7 automated replies to common inquiries.",
+    a: "Tech Agenz can connect a business workflow to the WhatsApp Cloud API for appointment requests, booking details, and configured replies to common inquiries.",
   },
   {
     q: "Why should companies choose ERPNext over proprietary systems like SAP or Oracle?",
-    a: "ERPNext is 100% open-source with no per-user license fees. It unifies accounting, multi-warehouse inventory, procurement, and HR payroll into a modern web platform. Tech Agenz customizes ERPNext to your exact workflow and delivers full source code ownership.",
+    a: "ERPNext is open-source software that includes accounting, inventory, procurement, and HR features. Implementation, hosting, support, and custom development needs depend on each project.",
   },
   {
     q: "How long does a custom software development project take?",
-    a: "Specialized platforms and MVPs (such as clinic scheduling portals or law chamber websites) are delivered within 3 to 6 weeks. Larger enterprise architectures follow an agile sprint structure with weekly reviews and transparent milestone deliverables.",
+    a: "Timelines depend on the project scope, integrations, and review process. We discuss milestones and an estimate after understanding the requirements.",
   },
   {
     q: "Can Tech Agenz build AI chatbots that strictly use our private business documents?",
-    a: "Yes. We engineer production-grade Retrieval-Augmented Generation (RAG) systems that vector-index your private manuals, catalogs, and documentation. The AI adheres strictly to your verified knowledge base with zero hallucinations.",
+    a: "Retrieval-Augmented Generation systems can retrieve from approved documents. Their design should include evaluation, clear source references, and a way to handle questions the system cannot answer.",
   },
   {
     q: "Does Tech Agenz provide ongoing maintenance and dedicated engineering support?",
-    a: "Yes. Every project includes comprehensive post-launch warranty support, automated uptime monitoring, security patching, and optional dedicated monthly retainers for feature expansion.",
+    a: "Support and maintenance can be discussed as part of the project scope, including the systems, response process, and ongoing work required.",
   },
 ];
 
@@ -253,139 +208,92 @@ function ServicesPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
       <WhatsAppButton />
       <Nav />
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero Header */}
-        <section className="relative pt-36 pb-16">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-              maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-5xl px-6 text-center">
+        <section className="px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="mx-auto max-w-5xl text-center">
             <Breadcrumbs
               items={[{ label: "Services", to: "/services" }]}
               className="mb-6 justify-center"
             />
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand"
-            >
-              <Sparkles className="h-3.5 w-3.5" /> Capabilities & Solutions
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-hero mt-5 text-4xl font-bold uppercase sm:text-6xl"
-            >
-              Simplify Operations. Automate Tasks. <br />
-              <span className="text-gradient-brand">Build Smarter Experiences.</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-display mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg"
-            >
-              Tech Agenz helps businesses streamline everyday operations through business process
-              automation, intelligent workflows, and AI-powered applications that connect people,
-              processes, and systems to support long-term growth.
-            </motion.p>
+            <h1 className="mx-auto mt-5 max-w-4xl text-4xl leading-tight sm:text-5xl">
+              Custom software and automation for business operations
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Explore custom software, WhatsApp automation, ERPNext implementation, and AI
+              applications shaped around the way your business works.
+            </p>
           </div>
         </section>
 
         {/* Services Breakdown */}
         <section className="relative py-12">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="space-y-16">
+            <div className="space-y-12">
               {serviceList.map((service, index) => {
                 const Icon = service.icon;
                 const isEven = index % 2 === 0;
 
                 return (
-                  <motion.div
+                  <article
                     key={service.id}
                     id={service.id}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.6 }}
-                    className={`scroll-mt-28 grid items-center gap-10 rounded-3xl border border-border/60 bg-card/40 p-8 backdrop-blur-xl lg:grid-cols-2 lg:p-12 ${
+                    className={`scroll-mt-24 grid items-center gap-8 border-t border-border py-10 lg:grid-cols-2 lg:gap-16 ${
                       isEven ? "" : "lg:grid-flow-dense"
                     }`}
                   >
                     {/* Text Details */}
                     <div className={isEven ? "" : "lg:col-start-2"}>
-                      <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand ring-1 ring-brand/30">
-                        <Icon className="h-3.5 w-3.5" />
-                        {service.tag}
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                        <span>{service.tag}</span>
                       </div>
                       <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl lg:text-4xl">
                         {service.title}
                       </h2>
                       <p className="mt-3 text-muted-foreground">{service.lead}</p>
 
-                      <div className="mt-6 space-y-2.5">
+                      <div className="mt-6 space-y-3">
                         {service.capabilities.map((cap, i) => (
                           <div key={i} className="flex items-start gap-2.5 text-sm">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                             <span className="text-foreground/90">{cap}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="mt-6 flex flex-wrap gap-2 pt-2">
-                        {service.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs text-muted-foreground"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="mt-6 text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">Technology: </span>
+                        {service.techStack.join(", ")}
+                      </p>
 
                       <div className="mt-8">
                         <Link
                           to="/contact"
-                          className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                         >
-                          Consult on {service.tag} <ArrowUpRight className="h-4 w-4" />
+                          Discuss {service.tag} <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </div>
 
                     {/* Visual Image */}
                     <div className={isEven ? "" : "lg:col-start-1"}>
-                      <div className="group relative overflow-hidden rounded-2xl border border-border/60">
+                      <div className="overflow-hidden rounded-xl border border-border bg-muted">
                         <img
                           src={service.img}
                           srcSet={`${service.cardImg} 480w, ${service.img} ${service.imgWidth}w`}
                           sizes="(max-width: 768px) 100vw, 50vw"
                           alt={service.title}
                           loading="lazy"
-                          className="h-80 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-96"
+                          className="h-72 w-full object-cover sm:h-80"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-                        <div className="absolute bottom-6 left-6 right-6">
-                          <div className="glass-card inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-brand backdrop-blur-md">
-                            <Zap className="h-3.5 w-3.5" /> Production-Ready Architecture
-                          </div>
-                        </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </article>
                 );
               })}
             </div>
@@ -396,38 +304,25 @@ function ServicesPage() {
         <section className="relative py-20">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs uppercase tracking-widest text-brand">
-                <Layers className="h-3 w-3" /> How We Build
-              </div>
+              <p className="text-sm font-medium text-muted-foreground">How we build</p>
               <h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">
-                From Concept to <span className="text-gradient-brand">Production</span>
+                From concept to delivery
               </h2>
               <p className="mt-4 text-muted-foreground">
-                A disciplined, transparent engineering methodology designed for high-velocity
-                execution and zero regressions.
+                We agree on reviewable milestones and clear handoffs as part of the project scope.
               </p>
             </div>
 
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step, idx) => (
-                <motion.div
-                  key={step.step}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="glass-card relative flex flex-col justify-between rounded-2xl p-6"
-                >
+              {processSteps.map((step) => (
+                <div key={step.title} className="border-t border-border py-5">
                   <div>
-                    <span className="font-display text-3xl font-extrabold text-brand/80">
-                      {step.step}
-                    </span>
-                    <h3 className="mt-3 font-display text-lg font-semibold">{step.title}</h3>
+                    <h3 className="font-display text-lg font-medium">{step.title}</h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                       {step.desc}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -437,36 +332,27 @@ function ServicesPage() {
         <section className="relative py-20 border-t border-border/60">
           <div className="mx-auto max-w-4xl px-6">
             <div className="text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand">
-                <HelpCircle className="h-3.5 w-3.5" /> Common Questions
-              </div>
-              <h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl">
-                Frequently Asked Questions
-              </h2>
+              <h2 className="font-display text-3xl sm:text-5xl">Common questions</h2>
               <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-                Clear answers on WhatsApp automation, ERPNext pricing and implementation, custom
-                software delivery, and enterprise AI engineering.
+                Answers about WhatsApp automation, ERPNext, custom software, and AI applications.
               </p>
             </div>
 
-            <div className="mt-12 space-y-4">
+            <div className="mt-12">
               {faqs.map((faq, index) => {
                 const isOpen = openFaq === index;
                 return (
-                  <div
-                    key={index}
-                    className="glass-card overflow-hidden rounded-2xl border border-border/70 transition-colors hover:border-brand/40"
-                  >
+                  <div key={index} className="border-t border-border">
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="flex w-full items-center justify-between p-6 text-left"
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="font-display text-base sm:text-lg font-semibold text-foreground pr-4">
+                      <span className="text-base font-medium text-foreground sm:text-lg">
                         {faq.q}
                       </span>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-brand transition-transform duration-300 ${
+                        className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -478,7 +364,7 @@ function ServicesPage() {
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="px-6 pb-6 text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-4"
+                          className="pb-5 text-sm leading-6 text-muted-foreground"
                         >
                           {faq.a}
                         </motion.div>
@@ -493,29 +379,24 @@ function ServicesPage() {
 
         {/* Bottom CTA */}
         <section className="relative py-20">
-          <div className="mx-auto max-w-5xl px-6 text-center">
-            <div className="glass-card relative overflow-hidden rounded-3xl p-10 sm:p-16">
-              <h2 className="font-display text-3xl font-bold sm:text-5xl">
-                Have a technical challenge in mind?
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Schedule a technical discovery session with our lead engineers to assess
-                feasibility, architecture, and timeline.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <BouncyButton
-                  href="/contact"
-                  className="glow-brand inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-primary-foreground"
-                >
-                  Start a project <ArrowUpRight className="h-4 w-4" />
-                </BouncyButton>
-                <Link
-                  to="/work"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-6 py-3 text-sm hover:bg-card"
-                >
-                  View our work
-                </Link>
-              </div>
+          <div className="mx-auto max-w-5xl border-t border-border px-5 py-10 text-center sm:px-8 sm:py-16">
+            <h2 className="text-3xl sm:text-5xl">Have a technical challenge in mind?</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Share what you are trying to solve and discuss the project scope with our team.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Start a project <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/work"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-5 text-sm hover:bg-muted"
+              >
+                View our work
+              </Link>
             </div>
           </div>
         </section>

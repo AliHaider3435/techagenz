@@ -20,7 +20,7 @@
   "keyTakeaways": [
     "HL7 FHIR R4 APIs enable plug-and-play interoperability between EHR systems, lab platforms, and patient-facing portals.",
     "HIPAA\u0027s technical safeguards require encryption at rest and in transit, automatic session timeouts, and comprehensive audit trails for all PHI access.",
-    "Telemedicine platforms with WebRTC-based video and real-time vitals monitoring reduced no-show rates by 38% for our clinic clients."
+    "Telemedicine platforms can include WebRTC-based video and integrations for selected clinical data. Effects on attendance depend on clinic operations and patient use."
   ],
   "content": [
     "Healthcare digitization is no longer optional. From small clinics to multi-facility hospital networks, providers need software that streamlines patient intake, automates clinical workflows, and maintains airtight data privacy compliance.",

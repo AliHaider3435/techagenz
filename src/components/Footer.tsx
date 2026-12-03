@@ -28,11 +28,9 @@ function Footer() {
             <span className="font-display font-bold tracking-tight">Tech Agenz</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
-            AI, automation and custom software for teams ready to work smarter.
+            Custom software, automation, and AI applications for business workflows.
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Based in Pakistan. Working worldwide.
-          </p>
+          <p className="mt-3 text-sm text-muted-foreground">Based in Pakistan.</p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn

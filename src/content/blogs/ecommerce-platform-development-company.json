@@ -19,12 +19,12 @@
   ],
   "keyTakeaways": [
     "Headless commerce architectures with a React storefront and composable backend APIs deliver 2-3x faster page loads than monolithic platforms.",
-    "Personalized product recommendations powered by collaborative filtering can increase average order value by 15-25%.",
-    "Server-side rendering (SSR) and edge caching ensure sub-second Time to First Byte (TTFB) even during flash sale traffic spikes."
+    "Personalized product recommendations can be tested as part of a storefront; their effect depends on the catalog, audience, and implementation.",
+    "Server-side rendering (SSR) and edge caching can reduce response times, but actual results depend on the application, infrastructure, and traffic."
   ],
   "content": [
     "The ecommerce landscape has shifted dramatically. Brands that once relied on Shopify or WooCommerce templates are discovering that customization limitations, transaction fees, and performance bottlenecks are costing them revenue as they scale past seven figures.",
-    "Tech Agenz builds headless commerce platforms where a blazing-fast React or Next.js storefront communicates with a composable backend through GraphQL APIs. This decoupled architecture allows marketing teams to update content instantly while engineering teams iterate on checkout flows independently.",
+    "A headless commerce platform can connect a React or Next.js storefront with a composable backend through GraphQL APIs. This architecture can let marketing and engineering teams work on content and checkout flows separately, depending on the selected tools.",
     "Our ecommerce stack includes real-time inventory sync across warehouses, dynamic pricing engines, AI-powered product recommendations, and multi-currency checkout with localized tax calculation. Every component is independently scalable to handle Black Friday-level traffic without over-provisioning.",
     "Post-launch, we instrument every funnel step with analytics to identify drop-off points. A/B testing infrastructure built into the platform allows continuous conversion rate optimization without developer involvement for each experiment."
   ],

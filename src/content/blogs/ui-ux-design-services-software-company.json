@@ -18,15 +18,15 @@
     "interface design software house"
   ],
   "keyTakeaways": [
-    "User research and usability testing before writing code reduces post-launch feature rework by up to 50%, saving both time and budget.",
-    "A shared design system with tokenized components ensures visual consistency and cuts UI development time by 30-40% across projects.",
-    "Accessibility compliance (WCAG 2.2 AA) is not just ethical — it expands your addressable market by 15-20% and mitigates legal risk."
+    "User research and usability testing can help teams find usability issues before implementation.",
+    "A shared design system can document common components and visual tokens across a product.",
+    "Accessibility requirements should be considered during design and tested with relevant tools and assistive technologies."
   ],
   "content": [
     "Beautiful interfaces that are unusable, or usable interfaces that are ugly — neither wins in today's competitive software market. The best products nail both form and function, and that requires a design process deeply integrated with engineering.",
     "At Tech Agenz, design starts with research, not pixels. We conduct user interviews, competitive audits, and task-flow analysis before opening Figma. This evidence-based approach ensures that every screen solves a validated user problem rather than reflecting internal assumptions.",
-    "Our design system library, built as a shared Figma component library mirrored in Tailwind CSS and React components, eliminates the designer-developer handoff gap. Tokens for color, spacing, typography, and motion are defined once and consumed everywhere, guaranteeing visual consistency across web and mobile.",
-    "Every interface we ship meets WCAG 2.2 AA accessibility standards: proper color contrast ratios, keyboard navigation support, screen reader compatibility, and focus indicators. Inclusive design is not an add-on — it is part of our quality baseline."
+    "A design system can document shared components and tokens for color, spacing, typography, and motion across Figma and the application code. The team still needs to maintain and review those implementations.",
+    "Accessibility can include color contrast, keyboard navigation, screen reader support, and visible focus indicators. Requirements and testing should be considered for each product."
   ],
   "seo": {
     "title": "UI/UX Design Services: How Software Companies Create Products Users Actually Love — Tech Agenz",

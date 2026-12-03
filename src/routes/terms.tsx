@@ -4,7 +4,6 @@ import {
   Shield,
   CheckCircle2,
   AlertCircle,
-  Scale,
   Mail,
   Phone,
   MapPin,
@@ -13,7 +12,6 @@ import {
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { TechCursor } from "@/components/TechCursor";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -42,30 +40,14 @@ function TermsOfServicePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
       <WhatsAppButton />
       <Nav />
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero Header */}
-        <section className="relative pt-36 pb-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-              maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-4xl px-6 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand">
-              <Scale className="h-3.5 w-3.5" /> Legal Agreement
-            </div>
-            <h1 className="font-hero mt-5 text-4xl font-bold uppercase sm:text-5xl">
-              Terms of <span className="text-gradient-brand">Service</span>
-            </h1>
+        <section className="px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="mx-auto max-w-4xl">
+            <h1 className="text-4xl sm:text-5xl">Terms of Service</h1>
             <p className="mt-4 text-sm text-muted-foreground">
               Effective & Last Updated: <strong>{lastUpdated}</strong>
             </p>
@@ -74,8 +56,8 @@ function TermsOfServicePage() {
 
         {/* Main Content */}
         <section className="relative pb-24">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="glass-card rounded-3xl border border-border/70 p-8 sm:p-12 space-y-10 text-foreground/90 leading-relaxed text-sm sm:text-base">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <div className="space-y-12 text-sm leading-6 text-foreground/90 sm:text-base">
               {/* 1. Acceptance */}
               <div>
                 <h2 className="font-display text-2xl font-bold text-foreground">
@@ -147,7 +129,7 @@ function TermsOfServicePage() {
               </div>
 
               {/* 4. Intellectual Property Rights */}
-              <div className="rounded-2xl border border-border/80 bg-card/40 p-6">
+              <div className="border-t border-border pt-6">
                 <h2 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                   <Shield className="h-5 w-5 text-brand" /> 4. Intellectual Property & Code
                   Ownership
@@ -204,7 +186,7 @@ function TermsOfServicePage() {
               </div>
 
               {/* 7. Limitation of Liability */}
-              <div className="rounded-2xl border border-border/80 bg-card/40 p-6">
+              <div className="border-t border-border pt-6">
                 <h2 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                   <AlertCircle className="h-5 w-5 text-amber-400" /> 7. Limitation of Liability
                 </h2>
@@ -233,7 +215,7 @@ function TermsOfServicePage() {
               </div>
 
               {/* 9. Contact Details */}
-              <div className="rounded-2xl border border-border/80 bg-card/60 p-6">
+              <div className="border-t border-border pt-6">
                 <h2 className="font-display text-xl font-bold text-foreground">
                   9. Inquiries Regarding Terms
                 </h2>

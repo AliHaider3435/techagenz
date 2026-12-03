@@ -24,7 +24,7 @@
   "content": [
     "Most software systems still rely on fragile cron jobs and stateless webhook listeners. When a third-party payment gateway or CRM API experiences temporary downtime, background sync jobs fail silently, causing corrupted records and angry customers.",
     "Tech Agenz engineers self-healing, event-driven autonomous workflows. By utilizing orchestrators such as Temporal and LangGraph, each pipeline step is deterministically checkpointed.",
-    "If an external service is unavailable, our pipelines automatically queue exponential backoff retries without restarting the transaction, ensuring 99.99% operational continuity for business-critical processes.",
+    "If an external service is unavailable, a workflow can queue retries with backoff and preserve its state. Retry behavior and service availability depend on the system design and its dependencies.",
     "The result is resilient operational infrastructure that lets human teams focus on strategy rather than firefighting broken cron jobs."
   ],
   "seo": {

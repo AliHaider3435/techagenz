@@ -1,19 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Shield,
-  Lock,
-  Eye,
-  FileText,
-  CheckCircle2,
-  Mail,
-  Phone,
-  MapPin,
-  ArrowRight,
-} from "lucide-react";
+import { Lock, Eye, FileText, CheckCircle2, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { TechCursor } from "@/components/TechCursor";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -42,30 +31,14 @@ function PrivacyPolicyPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
       <WhatsAppButton />
       <Nav />
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero Header */}
-        <section className="relative pt-36 pb-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-              maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-4xl px-6 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand">
-              <Shield className="h-3.5 w-3.5" /> Legal & Transparency
-            </div>
-            <h1 className="font-hero mt-5 text-4xl font-bold uppercase sm:text-5xl">
-              Privacy <span className="text-gradient-brand">Policy</span>
-            </h1>
+        <section className="px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="mx-auto max-w-4xl">
+            <h1 className="text-4xl sm:text-5xl">Privacy Policy</h1>
             <p className="mt-4 text-sm text-muted-foreground">
               Effective & Last Updated: <strong>{lastUpdated}</strong>
             </p>
@@ -74,8 +47,8 @@ function PrivacyPolicyPage() {
 
         {/* Main Content */}
         <section className="relative pb-24">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="glass-card rounded-3xl border border-border/70 p-8 sm:p-12 space-y-10 text-foreground/90 leading-relaxed text-sm sm:text-base">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <div className="space-y-12 text-sm leading-6 text-foreground/90 sm:text-base">
               {/* Introduction */}
               <div>
                 <h2 className="font-display text-2xl font-bold text-foreground">
@@ -107,7 +80,7 @@ function PrivacyPolicyPage() {
                 </p>
 
                 <div className="mt-4 space-y-4">
-                  <div className="rounded-2xl border border-border/60 bg-card/40 p-5">
+                  <div className="border-t border-border pt-5">
                     <h3 className="font-semibold text-foreground flex items-center gap-2">
                       <FileText className="h-4 w-4 text-brand" /> A. Information You Voluntarily
                       Provide
@@ -130,7 +103,7 @@ function PrivacyPolicyPage() {
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-border/60 bg-card/40 p-5">
+                  <div className="border-t border-border pt-5">
                     <h3 className="font-semibold text-foreground flex items-center gap-2">
                       <Eye className="h-4 w-4 text-brand" /> B. Information Automatically Collected
                     </h3>
@@ -154,7 +127,7 @@ function PrivacyPolicyPage() {
               </div>
 
               {/* Google AdSense & Cookies */}
-              <div className="rounded-3xl border border-brand/30 bg-brand/5 p-6 sm:p-8">
+              <div className="border-y border-border py-6 sm:py-8">
                 <h2 className="font-display text-2xl font-bold text-foreground flex items-center gap-2">
                   <Lock className="h-5 w-5 text-brand" /> 3. Google AdSense & Third-Party
                   Advertising
@@ -220,27 +193,27 @@ function PrivacyPolicyPage() {
                   and assist with system analytics. We categorize cookies into:
                 </p>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-border/60 bg-card/30 p-4">
+                  <div className="border-t border-border pt-4">
                     <h4 className="font-semibold text-foreground text-sm">Essential Cookies</h4>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Required for core system navigation and dark/light UI theme persistence.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-border/60 bg-card/30 p-4">
+                  <div className="border-t border-border pt-4">
                     <h4 className="font-semibold text-foreground text-sm">Analytics Cookies</h4>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Aggregated, non-personally identifiable metrics managed via Vercel Web
                       Analytics and Speed Insights.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-border/60 bg-card/30 p-4">
+                  <div className="border-t border-border pt-4">
                     <h4 className="font-semibold text-foreground text-sm">Advertising Cookies</h4>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Deployed by Google AdSense to prevent repetitive ad displays and ensure
                       advertising relevance.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-border/60 bg-card/30 p-4">
+                  <div className="border-t border-border pt-4">
                     <h4 className="font-semibold text-foreground text-sm">Session Storage</h4>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Used on our team portal and client lead forms to preserve draft inputs across
@@ -365,7 +338,7 @@ function PrivacyPolicyPage() {
               </div>
 
               {/* Contact Information */}
-              <div className="rounded-2xl border border-border/80 bg-card/60 p-6">
+              <div className="border-t border-border pt-6">
                 <h2 className="font-display text-xl font-bold text-foreground">
                   9. Contact Us Regarding Privacy
                 </h2>

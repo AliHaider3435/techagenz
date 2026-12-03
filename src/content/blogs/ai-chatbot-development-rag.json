@@ -19,13 +19,13 @@
   "keyTakeaways": [
     "Naive vector search RAG setups frequently fail when enterprise knowledge bases exceed thousands of documents.",
     "Hybrid search (BM25 sparse keywords + dense embeddings) captures both exact technical terminology and semantic intent.",
-    "Cross-encoder re-ranking and prompt guardrails deliver 99%+ factual accuracy with deterministic business logic."
+    "Re-ranking, source references, and response rules can help improve retrieval quality; chatbot accuracy should be evaluated against representative questions."
   ],
   "content": [
     "Deploying a chatbot powered by standard large language models is simple, but ensuring it never provides incorrect product details, hallucinated pricing, or sensitive internal data is a serious engineering challenge.",
     "At Tech Agenz, we architect production-grade Retrieval-Augmented Generation (RAG) pipelines. By chunking internal PDFs, manuals, and customer FAQs into vector databases (like Qdrant or pgvector) and applying reciprocal rank fusion, we ensure the language model only responds based on your verified knowledge base.",
     "Furthermore, our chatbots include seamless fallback escalation to human operators whenever a query requires nuanced personal assistance.",
-    "This architecture guarantees enterprise compliance while saving support personnel dozens of hours every week."
+    "This architecture can support compliance requirements when it is designed and reviewed against the rules that apply to the organization. Any time savings depend on the questions, source material, and support workflow."
   ],
   "seo": {
     "title": "Enterprise AI Chatbot Development: Building RAG Pipelines That Don't Hallucinate — Tech Agenz",

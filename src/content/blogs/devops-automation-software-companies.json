@@ -20,13 +20,13 @@
   "keyTakeaways": [
     "Teams practicing continuous deployment ship 208x more frequently than low-performing organizations, according to the DORA metrics research.",
     "Infrastructure as Code (IaC) with Terraform or Pulumi eliminates configuration drift and makes environment provisioning repeatable and auditable.",
-    "Automated canary deployments with traffic shifting catch production regressions before they impact more than 5% of users."
+    "Canary deployments can expose a change to a limited share of traffic before wider rollout, with monitoring and rollback rules set for the application."
   ],
   "content": [
     "The days of monthly release trains and manual server configurations are over. Elite software companies deploy to production dozens of times per day, with each change automatically tested, scanned, and rolled out through a fully automated pipeline.",
     "At Tech Agenz, every project starts with a CI/CD blueprint. We configure GitHub Actions workflows that trigger on pull request creation: linting, unit tests, integration tests, security scanning (Trivy, Snyk), and preview deployments all run in parallel to provide feedback within minutes.",
     "Our infrastructure layer is defined entirely in Terraform. Every environment — development, staging, production — is provisioned from the same HCL modules, ensuring parity and eliminating the 'works on my machine' problem at the infrastructure level.",
-    "For production rollouts, we implement canary deployments that route 5% of traffic to the new version, monitor error rates and latency percentiles for 15 minutes, and then gradually shift traffic. If anomaly detection flags a regression, an automatic rollback executes in under 60 seconds."
+    "A production rollout can route a limited share of traffic to a new version, monitor errors and latency, then expand gradually. Monitoring thresholds and rollback behavior should be agreed for the application."
   ],
   "seo": {
     "title": "DevOps Automation for Software Companies: CI/CD Pipelines That Ship Faster — Tech Agenz",

@@ -19,7 +19,7 @@
   ],
   "keyTakeaways": [
     "An API gateway with rate limiting, request validation, and circuit breaker patterns prevents cascading failures across integrated systems.",
-    "Event-driven architectures using webhooks and message queues reduce point-to-point integration complexity by up to 70%.",
+    "Event-driven architectures using webhooks and message queues can help connect systems; the right design depends on the number of integrations and their requirements.",
     "Comprehensive API documentation with OpenAPI 3.1 specs and interactive Swagger playgrounds accelerates partner onboarding from weeks to days."
   ],
   "content": [

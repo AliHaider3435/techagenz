@@ -22,8 +22,6 @@ export interface CaseStudy {
   tags: string[];
   featuredOnHome: boolean;
   order: number;
-  timeline: string;
-  status: string;
   problem: {
     heading: string;
     description: string;
@@ -39,20 +37,10 @@ export interface CaseStudy {
     overview: string;
     flowSteps: CaseStudyArchitectureStep[];
   };
-  results: {
-    stats: Array<{ metric: string; label: string; context: string }>;
-    bullets: string[];
-  };
   keyFeatures: Array<{
     title: string;
     description: string;
     tag: string | null;
   }>;
-  testimonial: {
-    quote: string;
-    author: string | null;
-    role: string | null;
-    organization: string | null;
-  } | null;
   seo?: CaseStudySeo;
 }

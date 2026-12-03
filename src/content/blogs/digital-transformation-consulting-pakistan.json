@@ -18,15 +18,15 @@
     "digital strategy"
   ],
   "keyTakeaways": [
-    "70% of digital transformation initiatives fail due to organizational resistance, not technology — change management is the single biggest success factor.",
-    "Process mining tools like Celonis or UiPath Process Mining reveal hidden inefficiencies that manual audits miss, reducing operational costs by 20-35%.",
+    "Organizational change can affect digital transformation projects, so roles, training, and adoption should be considered alongside technology.",
+    "Process mining tools can help teams inspect operational data and identify areas for further review.",
     "A phased transformation roadmap with 90-day value milestones maintains executive buy-in and demonstrates ROI before the full rollout completes."
   ],
   "content": [
     "Digital transformation is not about replacing spreadsheets with software. It is a fundamental rethinking of how an organization creates value, engages customers, and empowers employees through technology. Done right, it transforms cost centers into competitive advantages.",
     "Tech Agenz\u0027s consulting practice begins with a process discovery phase where we shadow operational teams, map existing workflows, and quantify inefficiencies. We use process mining tools to analyze event logs from existing systems, revealing bottlenecks and redundancies that stakeholders often cannot see from within.",
     "Technology selection follows strategy, never the reverse. Based on the discovered pain points, we recommend a tailored stack: ERP modernization for supply chain inefficiencies, CRM implementation for customer experience gaps, RPA for repetitive manual tasks, or custom application development for unique competitive workflows.",
-    "The most critical element of our engagements is change management. We embed training programs, create internal champion networks, and establish feedback loops that ensure adoption rates exceed 85% within the first six months of deployment. Technology without adoption is just expensive shelfware."
+    "Change management may include training, internal advocates, and feedback loops. The approach and adoption measures should be defined for the organization and project."
   ],
   "seo": {
     "title": "Digital Transformation Consulting: How Pakistani Software Houses Modernize Enterprises — Tech Agenz",

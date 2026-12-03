@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import {
   Stethoscope,
   Scale,
@@ -8,15 +7,10 @@ import {
   Briefcase,
   Rocket,
   ArrowUpRight,
-  CheckCircle2,
-  Sparkles,
-  Zap,
-  Globe,
 } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { TechCursor } from "@/components/TechCursor";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import BouncyButton from "@/components/BouncyButton";
 
@@ -56,14 +50,14 @@ const industries: IndustryItem[] = [
     tag: "Healthcare & Clinics",
     title: "Patient Scheduling, Clinic Portals & WhatsApp Care",
     challenge:
-      "Clinics and healthcare providers lose hours daily to manual phone bookings, missed appointment follow-ups, and fragmented patient intake records.",
+      "Clinic teams may need to coordinate appointment requests, patient intake, and follow-up across different tools.",
     solution:
-      "We engineer real-time doctor appointment booking platforms, automated WhatsApp confirmation & reminder workflows, and clinical queue management systems.",
+      "Software can connect appointment requests, intake forms, and configured WhatsApp notifications.",
     capabilities: [
-      "Real-time slot booking with automated conflict prevention",
-      "WhatsApp AI agents for appointment reminders and FAQs",
-      "Digital patient intake and consultation history tracking",
-      "Multi-clinic and multi-physician schedule coordination",
+      "Appointment requests with schedule availability checks",
+      "WhatsApp reminders and configured replies to common questions",
+      "Digital patient intake and consultation history",
+      "Schedule coordination for multiple clinicians or locations",
     ],
     stack: ["React 19", "TypeScript", "WhatsApp Cloud API", "PostgreSQL", "n8n"],
     caseStudyLink: {
@@ -77,14 +71,14 @@ const industries: IndustryItem[] = [
     tag: "Legal & Law Chambers",
     title: "Structured Case Intake & Advocate Consultation Portals",
     challenge:
-      "Law firms receive unstructured inquiries via phone and messaging, wasting senior attorney hours on unvetted consultations and manual calendar coordination.",
+      "Law chambers may handle new inquiries, consultation scheduling, and document intake across separate channels.",
     solution:
-      "We build authoritative legal practice portals with structured digital case intake, confidential brief submissions, and advocate-synced consultation scheduling.",
+      "A legal practice portal can organize service information, structured intake, and consultation requests.",
     capabilities: [
       "Structured intake forms capturing jurisdiction and case facts upfront",
-      "Automated consultation booking synced to advocate availability",
-      "Authoritative practice-area directories and credential showcases",
-      "Confidential document handling with role-based access control",
+      "Consultation requests coordinated with availability",
+      "Practice-area directories and professional profiles",
+      "Document intake with access rules agreed for the project",
     ],
     stack: ["React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "Cloudflare"],
     caseStudyLink: {
@@ -98,14 +92,14 @@ const industries: IndustryItem[] = [
     tag: "Education & Training",
     title: "Admissions Automation, Student Portals & Academic ERP",
     challenge:
-      "Educational institutions struggle with disconnected admissions spreadsheets, manual fee tracking, and slow responses to prospective student inquiries.",
+      "Education teams may need to coordinate admissions, fee tracking, student records, and inquiries.",
     solution:
-      "We deploy integrated student portals, AI-assisted admissions support on web and WhatsApp, and customized ERPNext academic & finance modules.",
+      "Student portals and ERPNext modules can support admissions, academic, and finance workflows.",
     capabilities: [
-      "24/7 AI admissions assistant for program and fee inquiries",
-      "Automated application intake, document checks, and status updates",
-      "Unified fee management, attendance, and academic reporting",
-      "Custom learning portals and faculty administration dashboards",
+      "Admissions information and inquiry workflows",
+      "Application intake, document collection, and status updates",
+      "Fee management, attendance, and academic reporting",
+      "Learning portals and faculty administration dashboards",
     ],
     stack: ["ERPNext", "Python", "TypeScript", "WhatsApp Cloud API", "n8n"],
   },
@@ -115,14 +109,14 @@ const industries: IndustryItem[] = [
     tag: "E-commerce & Retail",
     title: "High-Conversion Storefronts, Order Automation & Inventory Sync",
     challenge:
-      "Growing retail brands face inventory mismatches across warehouses, high cart abandonment, and overwhelmed support teams answering order-status tickets.",
+      "Retail teams may need to coordinate product catalogs, inventory, order updates, and customer inquiries.",
     solution:
-      "We build fast custom web storefronts connected to ERPNext inventory, automated n8n order pipelines, and proactive WhatsApp order & delivery notifications.",
+      "Storefronts and integrations can connect ordering, inventory, and configured customer notifications.",
     capabilities: [
-      "Sub-second custom storefronts engineered for mobile conversion",
-      "Automated WhatsApp order confirmations, tracking, and COD verification",
-      "Real-time multi-warehouse stock and accounting synchronization",
-      "API integrations with payment gateways, couriers, and marketplaces",
+      "Custom storefronts designed around mobile shopping",
+      "WhatsApp order confirmations and delivery updates",
+      "Inventory and accounting system integrations",
+      "Integrations with selected payment gateways, couriers, and marketplaces",
     ],
     stack: ["React", "Node.js", "ERPNext", "n8n", "WhatsApp Cloud API"],
   },
@@ -132,14 +126,14 @@ const industries: IndustryItem[] = [
     tag: "Professional Services",
     title: "CRM Pipelines, Client Portals & Workflow Automation",
     challenge:
-      "Consulting firms, agencies, and financial practices rely on manual copy-pasting between email, spreadsheets, invoicing tools, and project trackers.",
+      "Professional service teams often coordinate client and project information across several tools.",
     solution:
-      "We connect your entire operational stack using custom API integrations, n8n workflow automation, and tailored client portals that eliminate repetitive admin work.",
+      "Integrations and client portals can connect selected systems and reduce repeated data entry.",
     capabilities: [
-      "Automated lead capture, qualification, and CRM pipeline routing",
-      "Client onboarding portals with automated contract and invoice triggers",
-      "AI knowledge-base assistants for internal teams and client support",
-      "Executive dashboards unifying finance, utilization, and delivery",
+      "Lead intake and CRM pipeline routing",
+      "Client onboarding portals connected to contract and invoicing workflows",
+      "Knowledge-base assistants for internal teams",
+      "Dashboards for selected finance and delivery information",
     ],
     stack: ["n8n", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"],
   },
@@ -149,14 +143,14 @@ const industries: IndustryItem[] = [
     tag: "Startups & SMEs",
     title: "MVP Engineering, SaaS Architecture & AI Integration",
     challenge:
-      "Startups and SMEs need to launch production-grade products quickly without accumulating brittle technical debt or locking into expensive per-seat SaaS tools.",
+      "Startups and SMEs need to validate product ideas while making practical choices about scope, architecture, and operating costs.",
     solution:
-      "We partner as your dedicated engineering team to architect scalable SaaS platforms, multi-tenant web applications, and practical AI features from day one.",
+      "Product engineering can cover SaaS platforms, multi-tenant web applications, and AI features based on the product requirements.",
     capabilities: [
-      "Rapid MVP design and full-stack engineering with clean code ownership",
-      "Multi-tenant SaaS architecture with authentication, billing, and RBAC",
-      "Embedded AI agents, RAG pipelines, and LLM workflow orchestration",
-      "Cloud-native deployment on AWS and Cloudflare with CI/CD pipelines",
+      "MVP scoping and full-stack engineering",
+      "Multi-tenant SaaS architecture with authentication and access controls",
+      "AI agents, RAG pipelines, and LLM workflow integrations",
+      "Deployment planning for AWS, Cloudflare, or selected infrastructure",
     ],
     stack: ["TanStack Start", "React 19", "Node.js", "Python", "Cloudflare / AWS"],
   },
@@ -194,7 +188,7 @@ export const Route = createFileRoute("/industries")({
       {
         name: "twitter:description",
         content:
-          "Custom software, AI automation, and WhatsApp AI agents engineered for regulated and high-growth industries worldwide.",
+          "Custom software, AI automation, and WhatsApp workflows for healthcare, legal, education, retail, and professional services.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -210,7 +204,6 @@ export const Route = createFileRoute("/industries")({
 function IndustriesPage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <TechCursor />
       <WhatsAppButton />
       <Nav />
 
@@ -221,64 +214,19 @@ function IndustriesPage() {
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero Header */}
-        <section className="relative pt-36 pb-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "linear-gradient(oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.19 240 / 0.5) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-              maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
-            }}
-          />
-          <div className="relative mx-auto max-w-5xl px-6 text-center">
+        <section className="px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
+          <div className="mx-auto max-w-5xl text-center">
             <div className="mb-6 flex justify-center">
               <Breadcrumbs items={[{ label: "Industries" }]} />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs uppercase tracking-widest text-brand"
-            >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Domain-Focused Engineering
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-hero mt-5 text-4xl font-bold uppercase sm:text-6xl"
-            >
-              Software Built for <br />
-              <span className="text-gradient-brand">Your Industry</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-display mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-            >
-              Every sector has distinct compliance, workflow, and customer experience demands. We
-              design custom software, AI automation, and integrated platforms tailored to how your
-              industry actually operates.
-            </motion.p>
-
-            {/* Quick jump pills */}
-            <div className="mt-8 flex flex-wrap justify-center gap-2">
-              {industries.map((ind) => (
-                <a
-                  key={ind.id}
-                  href={`#${ind.id}`}
-                  className="rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  {ind.tag}
-                </a>
-              ))}
-            </div>
+            <h1 className="mt-5 text-4xl leading-tight sm:text-5xl">
+              Software shaped for your industry
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Software projects need to fit an organization’s workflows, users, and requirements. We
+              discuss custom software, automation, and integrations around those needs.
+            </p>
           </div>
         </section>
 
@@ -286,56 +234,39 @@ function IndustriesPage() {
         <section className="relative py-10">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid gap-8 lg:grid-cols-2">
-              {industries.map((ind, idx) => {
+              {industries.map((ind) => {
                 const Icon = ind.icon;
                 return (
-                  <motion.article
+                  <article
                     key={ind.id}
                     id={ind.id}
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
-                    className="glass-card scroll-mt-28 flex flex-col justify-between rounded-3xl p-8 sm:p-10 transition-colors hover:border-brand/40"
+                    className="scroll-mt-24 flex flex-col justify-between border-t border-border py-8"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1 text-xs font-medium text-brand ring-1 ring-brand/30">
-                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{ind.tag}</span>
-                        </div>
-                        <span className="font-mono text-xs text-muted-foreground/60">
-                          0{idx + 1}
-                        </span>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                        <span>{ind.tag}</span>
                       </div>
 
                       <h2 className="mt-5 font-display text-2xl font-bold text-foreground sm:text-3xl">
                         {ind.title}
                       </h2>
 
-                      <div className="mt-5 space-y-3 text-sm leading-relaxed">
-                        <div className="rounded-2xl border border-border/50 bg-background/50 p-4">
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            The Challenge
-                          </div>
-                          <p className="mt-1 text-muted-foreground">{ind.challenge}</p>
+                      <div className="mt-5 grid gap-5 text-sm leading-relaxed sm:grid-cols-2">
+                        <div>
+                          <h3 className="font-medium">The challenge</h3>
+                          <p className="mt-2 text-muted-foreground">{ind.challenge}</p>
                         </div>
-
-                        <div className="rounded-2xl border border-brand/20 bg-brand/5 p-4">
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-brand">
-                            Our Solution
-                          </div>
-                          <p className="mt-1 text-foreground/90">{ind.solution}</p>
+                        <div>
+                          <h3 className="font-medium">How we can help</h3>
+                          <p className="mt-2 text-muted-foreground">{ind.solution}</p>
                         </div>
                       </div>
 
                       <ul className="mt-6 space-y-2.5" role="list">
                         {ind.capabilities.map((cap) => (
                           <li key={cap} className="flex items-start gap-2.5 text-sm">
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                              aria-hidden="true"
-                            />
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                             <span className="text-foreground/90">{cap}</span>
                           </li>
                         ))}
@@ -343,30 +274,24 @@ function IndustriesPage() {
                     </div>
 
                     <div className="mt-8 border-t border-border/50 pt-6">
-                      <div className="flex flex-wrap gap-2">
-                        {ind.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs text-muted-foreground"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">Technology: </span>
+                        {ind.stack.join(", ")}
+                      </p>
 
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <Link
                           to="/contact"
-                          className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
-                          Discuss Your Project{" "}
+                          Discuss your project{" "}
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                         {ind.caseStudyLink && (
                           <Link
                             to="/work/$slug"
                             params={{ slug: ind.caseStudyLink.slug }}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                            className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                           >
                             {ind.caseStudyLink.label}{" "}
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -374,7 +299,7 @@ function IndustriesPage() {
                         )}
                       </div>
                     </div>
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>
@@ -382,47 +307,31 @@ function IndustriesPage() {
         </section>
 
         {/* International Delivery Banner */}
-        <section className="relative py-16">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-14">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
-              />
-              <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-                <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
-                    <Globe className="h-4 w-4" aria-hidden="true" /> Global Delivery Standards
-                  </div>
-                  <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
-                    Partnering with Teams Across{" "}
-                    <span className="text-gradient-brand">
-                      US, UK, Europe, Middle East &amp; APAC
-                    </span>
-                  </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    Whether you are a startup launching your first SaaS product in London or New
-                    York, a healthcare clinic automating patient bookings, or an enterprise
-                    modernizing operations in Dubai or Riyadh, our engineering workflows adapt to
-                    your time zone and compliance requirements.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-                  <BouncyButton
-                    href="/contact"
-                    className="glow-brand inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-primary-foreground"
-                  >
-                    <Zap className="h-4 w-4" aria-hidden="true" />
-                    Book a Discovery Call
-                  </BouncyButton>
-                  <Link
-                    to="/services"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-card"
-                  >
-                    Explore All Services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+        <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">Based in Pakistan</p>
+              <h2 className="mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">
+                Discuss how we can work together
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+                Project requirements, collaboration hours, and delivery arrangements are discussed
+                during discovery.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <BouncyButton
+                href="/contact"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
+              >
+                Discuss a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </BouncyButton>
+              <Link
+                to="/services"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                Explore services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
