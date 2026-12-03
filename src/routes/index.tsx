@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
-import { CalendarDays, Check, MessageCircle, Workflow } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import SoftwareStudioVisual from "@/components/SoftwareStudioVisual";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { submitEnquiry } from "@/api/send-enquiry";
 import type { EnquiryEmailNotificationStatus } from "@/api/send-enquiry";
@@ -111,56 +111,7 @@ function Hero() {
           </div>
         </div>
 
-        <div
-          className="workflow-preview rounded-2xl border border-border bg-card p-6 sm:p-8"
-          aria-label="Example appointment workflow"
-        >
-          <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
-            <div className="flex items-center gap-3">
-              <Workflow className="h-5 w-5 text-brand" aria-hidden="true" />
-              <div>
-                <h2 className="text-base font-medium">Appointment workflow</h2>
-                <p className="mt-1 text-xs text-muted-foreground">Example system</p>
-              </div>
-            </div>
-            <span className="text-xs text-muted-foreground">Booking flow</span>
-          </div>
-          <ol className="workflow-steps mt-6 space-y-0">
-            <li className="relative flex gap-4 pb-6">
-              <span className="workflow-step-icon">
-                <CalendarDays className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-sm font-medium">Appointment requested</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  A patient chooses an available time
-                </p>
-              </div>
-            </li>
-            <li className="relative flex gap-4 pb-6">
-              <span className="workflow-step-icon">
-                <Check className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-sm font-medium">Availability checked</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  The booking is checked against the schedule
-                </p>
-              </div>
-            </li>
-            <li className="relative flex gap-4">
-              <span className="workflow-step-icon">
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-sm font-medium">Confirmation prepared</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Appointment details are ready to share
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
+        <SoftwareStudioVisual />
       </div>
     </section>
   );
