@@ -164,7 +164,7 @@ function BlogsIndexPage() {
                       width={1200}
                       height={800}
                       onError={(e) => {
-                        e.currentTarget.src = "/blog-images/ai-software-house-pakistan.webp";
+                        e.currentTarget.hidden = true;
                       }}
                       className="h-full w-full object-cover"
                     />
@@ -238,7 +238,7 @@ function BlogsIndexPage() {
                         height={500}
                         loading="lazy"
                         onError={(e) => {
-                          e.currentTarget.src = "/blog-images/ai-software-house-pakistan.webp";
+                          e.currentTarget.hidden = true;
                         }}
                         className="h-full w-full object-cover"
                       />
