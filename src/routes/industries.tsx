@@ -48,16 +48,14 @@ const industries: IndustryItem[] = [
     id: "healthcare",
     icon: Stethoscope,
     tag: "Healthcare & Clinics",
-    title: "Patient Scheduling, Clinic Portals & WhatsApp Care",
-    challenge:
-      "Clinic teams may need to coordinate appointment requests, patient intake, and follow-up across different tools.",
-    solution:
-      "Software can connect appointment requests, intake forms, and configured WhatsApp notifications.",
+    title: "Clinic bookings, patient forms, and WhatsApp updates",
+    challenge: "Clinics may manage bookings, patient forms, and follow-up in separate tools.",
+    solution: "One system can link booking requests, patient forms, and agreed WhatsApp notices.",
     capabilities: [
-      "Appointment requests with schedule availability checks",
-      "WhatsApp reminders and configured replies to common questions",
-      "Digital patient intake and consultation history",
-      "Schedule coordination for multiple clinicians or locations",
+      "Booking requests that check open times",
+      "WhatsApp reminders and replies to common questions",
+      "Patient forms and visit history",
+      "Schedules for more than one doctor or clinic",
     ],
     stack: ["React 19", "TypeScript", "WhatsApp Cloud API", "PostgreSQL", "n8n"],
     caseStudyLink: {
@@ -69,16 +67,16 @@ const industries: IndustryItem[] = [
     id: "legal",
     icon: Scale,
     tag: "Legal & Law Chambers",
-    title: "Structured Case Intake & Advocate Consultation Portals",
+    title: "Client forms and meeting requests for law firms",
     challenge:
-      "Law chambers may handle new inquiries, consultation scheduling, and document intake across separate channels.",
+      "Law firms may receive inquiries, meeting requests, and files through separate channels.",
     solution:
-      "A legal practice portal can organize service information, structured intake, and consultation requests.",
+      "One site can share service details, collect inquiries, and help staff plan meetings.",
     capabilities: [
-      "Structured intake forms capturing jurisdiction and case facts upfront",
-      "Consultation requests coordinated with availability",
-      "Practice-area directories and professional profiles",
-      "Document intake with access rules agreed for the project",
+      "Forms for case and location details",
+      "Meeting requests based on open times",
+      "Practice areas and lawyer profiles",
+      "Document forms with access rules set for the project",
     ],
     stack: ["React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "Cloudflare"],
     caseStudyLink: {
@@ -90,16 +88,15 @@ const industries: IndustryItem[] = [
     id: "education",
     icon: GraduationCap,
     tag: "Education & Training",
-    title: "Admissions Automation, Student Portals & Academic ERP",
+    title: "Admissions, student portals, and school systems",
     challenge:
-      "Education teams may need to coordinate admissions, fee tracking, student records, and inquiries.",
-    solution:
-      "Student portals and ERPNext modules can support admissions, academic, and finance workflows.",
+      "Schools may manage applications, fees, student records, and questions in different tools.",
+    solution: "A student portal or ERPNext can help manage admissions, school work, and fees.",
     capabilities: [
-      "Admissions information and inquiry workflows",
-      "Application intake, document collection, and status updates",
-      "Fee management, attendance, and academic reporting",
-      "Learning portals and faculty administration dashboards",
+      "Admission details and inquiry forms",
+      "Applications, documents, and status updates",
+      "Fees, attendance, and school reports",
+      "Learning sites and staff tools",
     ],
     stack: ["ERPNext", "Python", "TypeScript", "WhatsApp Cloud API", "n8n"],
   },
@@ -107,16 +104,15 @@ const industries: IndustryItem[] = [
     id: "ecommerce",
     icon: ShoppingBag,
     tag: "E-commerce & Retail",
-    title: "High-Conversion Storefronts, Order Automation & Inventory Sync",
+    title: "Online stores, orders, and stock updates",
     challenge:
-      "Retail teams may need to coordinate product catalogs, inventory, order updates, and customer inquiries.",
-    solution:
-      "Storefronts and integrations can connect ordering, inventory, and configured customer notifications.",
+      "Retail teams may manage products, stock, orders, and customer questions in separate tools.",
+    solution: "A store and its links to other tools can share order and stock updates.",
     capabilities: [
-      "Custom storefronts designed around mobile shopping",
-      "WhatsApp order confirmations and delivery updates",
-      "Inventory and accounting system integrations",
-      "Integrations with selected payment gateways, couriers, and marketplaces",
+      "Online stores made for phone shopping",
+      "WhatsApp order and delivery notices",
+      "Links to stock and accounting tools",
+      "Links to selected payment, courier, and marketplace services",
     ],
     stack: ["React", "Node.js", "ERPNext", "n8n", "WhatsApp Cloud API"],
   },
@@ -124,16 +120,14 @@ const industries: IndustryItem[] = [
     id: "professional-services",
     icon: Briefcase,
     tag: "Professional Services",
-    title: "CRM Pipelines, Client Portals & Workflow Automation",
-    challenge:
-      "Professional service teams often coordinate client and project information across several tools.",
-    solution:
-      "Integrations and client portals can connect selected systems and reduce repeated data entry.",
+    title: "Client portals, CRM tools, and team workflows",
+    challenge: "Service teams may keep client and project details in several tools.",
+    solution: "A client portal can link selected tools and reduce repeated data entry.",
     capabilities: [
-      "Lead intake and CRM pipeline routing",
-      "Client onboarding portals connected to contract and invoicing workflows",
-      "Knowledge-base assistants for internal teams",
-      "Dashboards for selected finance and delivery information",
+      "New client forms and CRM updates",
+      "Client setup linked to contracts and invoices",
+      "Assistants that search approved team guides",
+      "Reports on finance and project work",
     ],
     stack: ["n8n", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"],
   },
@@ -141,16 +135,14 @@ const industries: IndustryItem[] = [
     id: "startups-smes",
     icon: Rocket,
     tag: "Startups & SMEs",
-    title: "MVP Engineering, SaaS Architecture & AI Integration",
-    challenge:
-      "Startups and SMEs need to validate product ideas while making practical choices about scope, architecture, and operating costs.",
-    solution:
-      "Product engineering can cover SaaS platforms, multi-tenant web applications, and AI features based on the product requirements.",
+    title: "Product planning, SaaS tools, and AI features",
+    challenge: "Startups and small firms need to test ideas and plan the work, tools, and costs.",
+    solution: "A product team can plan a first release, a web app, or AI features to fit the idea.",
     capabilities: [
-      "MVP scoping and full-stack engineering",
-      "Multi-tenant SaaS architecture with authentication and access controls",
-      "AI agents, RAG pipelines, and LLM workflow integrations",
-      "Deployment planning for AWS, Cloudflare, or selected infrastructure",
+      "Plan and build a small first version",
+      "Web apps with separate customer accounts and access rules",
+      "AI tools that search approved files and follow set rules",
+      "Plan a launch on AWS, Cloudflare, or another platform",
     ],
     stack: ["TanStack Start", "React 19", "Node.js", "Python", "Cloudflare / AWS"],
   },
@@ -159,22 +151,22 @@ const industries: IndustryItem[] = [
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries We Serve — Tech Agenz | Custom Software & AI Automation" },
+      { title: "Industries We Serve | Tech Agenz" },
       {
         name: "description",
         content:
-          "Discover how Tech Agenz builds custom software, AI automation, and WhatsApp AI agents for Healthcare, Legal, Education, E-commerce, Professional Services, and Startups.",
+          "Explore software and automation for healthcare, legal, education, retail, professional services, and startups.",
       },
       {
         name: "keywords",
         content:
           "Healthcare Software Development, Legal Tech Portals, E-commerce Automation, SaaS Development Company, Business Process Automation, AI Solutions for Business",
       },
-      { property: "og:title", content: "Industries We Serve — Tech Agenz" },
+      { property: "og:title", content: "Industries We Serve | Tech Agenz" },
       {
         property: "og:description",
         content:
-          "Tailored custom software, AI workflows, and WhatsApp automation for Healthcare, Legal, Education, E-commerce, Professional Services, and Startups.",
+          "Custom software and automation for healthcare, legal, education, retail, and service businesses.",
       },
       { property: "og:url", content: "https://techagenz.com/industries" },
       { property: "og:type", content: "website" },
@@ -184,11 +176,11 @@ export const Route = createFileRoute("/industries")({
         content: "Tech Agenz — Industry-Specific Software & AI Automation Solutions",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Industries We Serve — Tech Agenz" },
+      { name: "twitter:title", content: "Industries We Serve | Tech Agenz" },
       {
         name: "twitter:description",
         content:
-          "Custom software, AI automation, and WhatsApp workflows for healthcare, legal, education, retail, and professional services.",
+          "Software and automation for healthcare, legal, education, retail, and service businesses.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -224,8 +216,8 @@ function IndustriesPage() {
               Software shaped for your industry
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Software projects need to fit an organization’s workflows, users, and requirements. We
-              discuss custom software, automation, and integrations around those needs.
+              Software should fit the people and tasks it serves. We discuss apps, automation, and
+              links between tools based on your needs.
             </p>
           </div>
         </section>
@@ -275,7 +267,7 @@ function IndustriesPage() {
 
                     <div className="mt-8 border-t border-border/50 pt-6">
                       <p className="text-sm text-muted-foreground">
-                        <span className="font-medium text-foreground">Technology: </span>
+                        <span className="font-medium text-foreground">Tools used: </span>
                         {ind.stack.join(", ")}
                       </p>
 
@@ -315,8 +307,7 @@ function IndustriesPage() {
                 Discuss how we can work together
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-                Project requirements, collaboration hours, and delivery arrangements are discussed
-                during discovery.
+                We agree on the work, meeting times, and delivery plan before a project starts.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">

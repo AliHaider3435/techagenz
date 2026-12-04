@@ -12,12 +12,12 @@ export const Route = createFileRoute("/blogs/")({
   head: () => ({
     meta: [
       {
-        title: "Tech Agenz Blog — AI Engineering & Custom Software Development in Pakistan",
+        title: "Tech Agenz Blog: Software & AI Insights",
       },
       {
         name: "description",
         content:
-          "Authoritative engineering insights on AI software house services, custom software development in Pakistan, ERPNext implementation, WhatsApp business automation, and enterprise web architectures.",
+          "Practical guides to AI, custom software, ERPNext, WhatsApp automation, web development, and business technology.",
       },
       {
         name: "keywords",
@@ -26,12 +26,12 @@ export const Route = createFileRoute("/blogs/")({
       },
       {
         property: "og:title",
-        content: "Tech Agenz Blog — Software Engineering & AI Automation Insights",
+        content: "Tech Agenz Blog: Software & AI Insights",
       },
       {
         property: "og:description",
         content:
-          "Practical blueprints, architectural deep dives, and production case studies for businesses scaling with modern AI, custom software, and ERPNext.",
+          "Practical guides to AI, custom software, ERPNext, WhatsApp automation, web development, and business technology.",
       },
       { property: "og:url", content: "https://techagenz.com/blogs" },
       { property: "og:type", content: "website" },
@@ -45,12 +45,12 @@ export const Route = createFileRoute("/blogs/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Tech Agenz Blog — Software Engineering & AI Automation Insights",
+        content: "Tech Agenz Blog: Software & AI Insights",
       },
       {
         name: "twitter:description",
         content:
-          "Practical blueprints, architectural deep dives, and production case studies for businesses scaling with modern AI, custom software, and ERPNext.",
+          "Practical guides to AI, custom software, ERPNext, WhatsApp automation, web development, and business technology.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -90,11 +90,9 @@ function BlogsIndexPage() {
               items={[{ label: "Blog", to: "/blogs" }]}
               className="mb-6 justify-center"
             />
-            <h1 className="mt-5 text-4xl leading-tight sm:text-5xl">
-              Software engineering and AI articles
-            </h1>
+            <h1 className="mt-5 text-4xl leading-tight sm:text-5xl">Articles on software and AI</h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-              Technical guides and practical notes on custom software, AI automation, and ERPNext.
+              Guides and ideas for custom software, AI, and ERPNext.
             </p>
           </div>
         </section>
@@ -161,6 +159,7 @@ function BlogsIndexPage() {
                     <img
                       src={featuredPost.image}
                       alt={featuredPost.title}
+                      title={featuredPost.title}
                       width={1200}
                       height={800}
                       onError={(e) => {
@@ -193,7 +192,7 @@ function BlogsIndexPage() {
                     </h2>
 
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      {featuredPost.excerpt}
+                      {featuredPost.keyTakeaways[0] || featuredPost.excerpt}
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -234,6 +233,7 @@ function BlogsIndexPage() {
                       <img
                         src={post.image}
                         alt={post.title}
+                        title={post.title}
                         width={800}
                         height={500}
                         loading="lazy"
@@ -267,7 +267,7 @@ function BlogsIndexPage() {
                       </h3>
 
                       <p className="mt-2.5 text-sm leading-6 text-muted-foreground line-clamp-3">
-                        {post.excerpt}
+                        {post.keyTakeaways[0] || post.excerpt}
                       </p>
                     </div>
                   </div>

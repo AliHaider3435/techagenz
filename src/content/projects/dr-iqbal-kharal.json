@@ -1,8 +1,8 @@
 {
   "slug": "dr-iqbal-kharal",
-  "title": "Dr. Iqbal Ahmad Kharal: Real-Time Patient Scheduling \u0026 Queue Management System",
+  "title": "Dr. Iqbal Ahmad Kharal: Clinic Booking System",
   "shortTitle": "Dr. Iqbal Ahmad Kharal Booking System",
-  "formulaSummary": "A patient appointment booking and queue management system built with React, Node.js, and WhatsApp Cloud API for Dr. Iqbal Ahmad Kharal\u0027s specialist clinic.",
+  "formulaSummary": "A clinic site for booking visits and sending WhatsApp or text updates.",
   "clientType": "Specialist Clinical Practice",
   "clientName": "Dr. Iqbal Ahmad Kharal Clinic",
   "category": "Booking Systems \u0026 Automation",
@@ -11,7 +11,7 @@
   "featuredOnHome": true,
   "order": 1,
   "problem": {
-    "heading": "Waiting Room Congestion \u0026 Manual Reception Overload",
+    "heading": "Phone bookings and manual schedule changes",
     "description": "Phone bookings and paper registers made the clinic schedule difficult to coordinate. Staff also needed a way to notify patients when emergency procedures affected appointment times.",
     "painPoints": [
       "Receptionists coordinating consultation slots by phone",
@@ -21,66 +21,66 @@
     ]
   },
   "solution": {
-    "heading": "Atomic Slot Allocation \u0026 Real-Time Queue Monitoring",
-    "description": "Tech Agenz built a patient appointment booking platform with a mobile-first booking interface, WhatsApp and SMS notifications, and an administrative dashboard for managing clinic sessions and the patient queue.",
+    "heading": "Online bookings and a clinic schedule",
+    "description": "Tech Agenz built an online booking page, WhatsApp and SMS notices, and a dashboard for clinic staff to manage sessions and the patient queue.",
     "keyDeliverables": [
-      "Mobile-first patient self-booking workflow",
-      "Slot availability checks during booking",
-      "WhatsApp and SMS appointment notifications",
-      "Doctor and reception dashboard for queue and session management"
+      "Patients can request a visit from a phone",
+      "The system checks if a time is still free",
+      "WhatsApp and SMS appointment notices",
+      "A dashboard for staff to manage visits and the queue"
     ]
   },
   "stack": ["React", "Node.js", "PostgreSQL", "Calendar Webhooks", "WhatsApp Cloud API", "Docker"],
   "architecture": {
-    "overview": "Patients request appointments through a mobile-optimized portal or WhatsApp workflow. The system checks slot availability, sends booking details, and records the appointment for clinic staff.",
+    "overview": "Patients request a visit through a mobile-friendly page or WhatsApp. The system checks the time, sends a notice, and records the request for clinic staff.",
     "flowSteps": [
       {
         "step": "01",
-        "title": "Slot Selection",
-        "description": "Patient selects available consultation slot from real-time calendar."
+        "title": "Choose a time",
+        "description": "The patient picks an open time from the clinic schedule."
       },
       {
         "step": "02",
-        "title": "Atomic Lock \u0026 Reservation",
-        "description": "The system checks availability before completing a booking."
+        "title": "Check the time",
+        "description": "The system checks that the time is still free before it saves the booking."
       },
       {
         "step": "03",
-        "title": "Automated WhatsApp Confirmation",
-        "description": "Appointment details are sent to the patient."
+        "title": "Send a notice",
+        "description": "The patient gets the appointment details by message."
       },
       {
         "step": "04",
-        "title": "Queue Dashboard",
-        "description": "Clinic staff can review check-ins and the consultation queue."
+        "title": "Review the queue",
+        "description": "Clinic staff can see check-ins and upcoming visits."
       }
     ]
   },
   "keyFeatures": [
     {
-      "title": "Atomic Slot Reservation",
-      "description": "Database transactions check appointment slot availability during booking.",
-      "tag": "Data Integrity"
+      "title": "Available time check",
+      "description": "The system checks if an appointment time is free before it saves a booking.",
+      "tag": "Booking"
     },
     {
-      "title": "Automated WhatsApp/SMS Alerts",
-      "description": "Appointment confirmations and reminders can be sent by WhatsApp or SMS.",
-      "tag": "Notifications"
+      "title": "Appointment messages",
+      "description": "The system can send appointment details by WhatsApp or SMS.",
+      "tag": "Messages"
     },
     {
-      "title": "Physician Control Console",
-      "description": "Tools for reviewing the queue, managing sessions, and handling schedule changes.",
-      "tag": "Clinic Dashboard"
+      "title": "Clinic staff dashboard",
+      "description": "Staff can review the queue, manage sessions, and update the schedule.",
+      "tag": "Clinic tools"
     },
     {
-      "title": "Mobile-First Patient UI",
-      "description": "A mobile-friendly booking experience that does not require a separate app.",
-      "tag": "Patient Experience"
+      "title": "Mobile booking page",
+      "description": "Patients can request a visit from a phone without installing an app.",
+      "tag": "Patient access"
     }
   ],
   "seo": {
-    "title": "Dr. Iqbal Ahmad Kharal: Real-Time Patient Scheduling & Queue Management System — Case Study | Tech Agenz",
-    "description": "A patient appointment booking and queue management system built with React, Node.js, and WhatsApp Cloud API for Dr. Iqbal Ahmad Kharal\u0027s specialist clinic."
+    "title": "Clinic Booking System | Tech Agenz",
+    "description": "Online clinic booking, appointment notices, and a staff dashboard for Dr. Iqbal Ahmad Kharal's clinic."
   },
   "coverImageAlt": "Dr. Iqbal Ahmad Kharal Booking System"
 }

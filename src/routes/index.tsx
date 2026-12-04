@@ -19,22 +19,22 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { title: "Tech Agenz | Software & Automation in Pakistan" },
       {
         name: "description",
         content:
-          "Tech Agenz is a software house in Pakistan building custom software, AI automation, WhatsApp solutions, and digital platforms that simplify operations and support business growth.",
+          "Tech Agenz builds custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
       },
       {
         name: "keywords",
         content:
           "AI automation services Pakistan, AI agents and workflow automation, generative AI integration, software house in Pakistan, custom software development Pakistan, ERPNext implementation, WhatsApp automation",
       },
-      { property: "og:title", content: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { property: "og:title", content: "Tech Agenz | Software & Automation in Pakistan" },
       {
         property: "og:description",
         content:
-          "Simplify complex operations, automate repetitive tasks, and build smarter digital experiences with Tech Agenz.",
+          "Custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
       },
       { property: "og:url", content: "https://techagenz.com/" },
       { property: "og:type", content: "website" },
@@ -46,11 +46,11 @@ export const Route = createFileRoute("/")({
         content: "Tech Agenz — AI Automation & Custom Software Development",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { name: "twitter:title", content: "Tech Agenz | Software & Automation in Pakistan" },
       {
         name: "twitter:description",
         content:
-          "Simplify complex operations, automate repetitive tasks, and build smarter digital experiences with Tech Agenz. AI Automation, WhatsApp Automation, ERPNext & Custom Software.",
+          "Custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -89,7 +89,7 @@ function Hero() {
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-muted-foreground">Software house in Pakistan</p>
           <h1 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[1.04]">
-            Where business logic meets technical mastery
+            Software built around business needs
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
             Tech Agenz builds custom software, AI automation, WhatsApp solutions, and digital
@@ -133,8 +133,8 @@ function Services() {
     <section id="services" className="px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          title="Less busywork. More meaningful progress."
-          description="We build practical systems around the way your business works, from connected workflows to custom platforms."
+          title="Less busywork. More progress."
+          description="We build tools around the way your team works, from simple workflows to custom software."
         />
         <div className="mt-14 grid gap-x-16 md:grid-cols-2">
           {homeServices.map((service) => (
@@ -227,6 +227,7 @@ function ProjectItem({ project }: { project: CaseStudy }) {
         <img
           src={project.coverImage}
           alt={project.coverImageAlt ?? project.shortTitle}
+          title={project.shortTitle}
           width={900}
           height={580}
           loading="lazy"

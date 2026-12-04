@@ -27,11 +27,11 @@ const contactPageSchema = {
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Tech Agenz | AI & Software House in Pakistan" },
+      { title: "Contact Tech Agenz | Software Projects" },
       {
         name: "description",
         content:
-          "Contact Tech Agenz to discuss your engineering needs: AI automation, custom software development in Pakistan, clinic appointment systems, WhatsApp automation, and ERPNext.",
+          "Contact Tech Agenz to discuss custom software, AI automation, WhatsApp workflows, or ERPNext.",
       },
       {
         name: "keywords",
@@ -40,12 +40,12 @@ export const Route = createFileRoute("/contact")({
       },
       {
         property: "og:title",
-        content: "Contact Us — Tech Agenz | AI & Software House in Pakistan",
+        content: "Contact Tech Agenz | Software Projects",
       },
       {
         property: "og:description",
         content:
-          "Contact Tech Agenz to discuss your engineering needs: AI automation, custom software, WhatsApp automation, and ERPNext.",
+          "Contact Tech Agenz to discuss a software project, automation workflow, or ERPNext system.",
       },
       { property: "og:url", content: "https://techagenz.com/contact" },
       { property: "og:type", content: "website" },
@@ -56,12 +56,12 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Contact Us — Tech Agenz | AI & Software House in Pakistan",
+        content: "Contact Tech Agenz | Software Projects",
       },
       {
         name: "twitter:description",
         content:
-          "Discuss your next software project with our lead engineers in Pakistan. Confidential discovery & transparent proposals.",
+          "Discuss custom software, AI automation, WhatsApp workflows, or ERPNext with Tech Agenz.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       { name: "twitter:image:alt", content: "Contact Tech Agenz — AI & Software Engineering" },

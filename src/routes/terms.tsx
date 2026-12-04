@@ -16,12 +16,19 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — Tech Agenz | Custom Software Engineering" },
+      { title: "Terms of Service | Tech Agenz" },
       {
         name: "description",
         content:
-          "Read the official Terms of Service of Tech Agenz. Understand our custom software development terms, intellectual property agreements, SLA, deliverables, and service policies.",
+          "Review the terms for Tech Agenz services, including software projects, intellectual property, delivery, and support.",
       },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Terms of Service | Tech Agenz" },
+      {
+        name: "twitter:description",
+        content: "Read the terms for Tech Agenz software projects, delivery, and support.",
+      },
+      { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Terms of Service — Tech Agenz" },
       {
@@ -64,13 +71,11 @@ function TermsOfServicePage() {
                   1. Acceptance of Terms
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding
-                  agreement between you (&ldquo;Client,&rdquo; &ldquo;User,&rdquo; or
-                  &ldquo;you&rdquo;) and <strong>Tech Agenz</strong> (&ldquo;Company,&rdquo;
-                  &ldquo;we,&rdquo; or &ldquo;us&rdquo;), registered in Pakistan. By accessing our
-                  website, purchasing our services, or engaging us for software engineering,
-                  WhatsApp automation, or ERPNext deployment, you agree to be bound by these Terms
-                  and our{" "}
+                  These Terms are a legally binding agreement between you (&ldquo;Client,&rdquo;
+                  &ldquo;User,&rdquo; or &ldquo;you&rdquo;) and <strong>Tech Agenz</strong>{" "}
+                  (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; or &ldquo;us&rdquo;), registered in
+                  Pakistan. If you visit our website, buy our services, or hire us for software,
+                  WhatsApp automation, or ERPNext work, you agree to these Terms and our{" "}
                   <Link to="/privacy" className="text-brand underline hover:text-brand/80">
                     Privacy Policy
                   </Link>
@@ -84,33 +89,33 @@ function TermsOfServicePage() {
                   2. Scope of Engineering Services
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  Tech Agenz provides bespoke software development, AI solutions, and systems
-                  integration services, including but not limited to:
+                  Tech Agenz provides custom software, AI, and integration services. These may
+                  include:
                 </p>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 text-xs sm:text-sm text-muted-foreground">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>WhatsApp Business API automation & clinic scheduling</span>
+                    <span>WhatsApp Business API and clinic booking tools</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>ERPNext v15 implementation & Frappe multi-warehouse setups</span>
+                    <span>ERPNext v15 setup and Frappe multi-warehouse systems</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>Real-time cloud POS & Kitchen Display Systems (KDS)</span>
+                    <span>Cloud point-of-sale and kitchen display systems</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>Custom web applications using React 19, Node.js & PostgreSQL</span>
+                    <span>Custom web apps using React 19, Node.js, and PostgreSQL</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>Legal tech practice portals and confidential intake engines</span>
+                    <span>Legal practice websites and client inquiry forms</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
-                    <span>AI chatbot development with Retrieval-Augmented Generation (RAG)</span>
+                    <span>AI chatbots that search approved sources (RAG)</span>
                   </li>
                 </ul>
               </div>
@@ -121,10 +126,9 @@ function TermsOfServicePage() {
                   3. Statements of Work (SOW) & Milestones
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  Every custom project is executed under a detailed Statement of Work (SOW) or
-                  proposal defining project scope, deliverables, technology stack, acceptance
-                  criteria, milestone timelines, and commercial terms. Any alterations or scope
-                  expansions will be documented in a mutual Change Request order.
+                  Each project uses a proposal or Statement of Work (SOW). It lists the scope,
+                  deliverables, tools, acceptance checks, dates, and payment terms. Any change to
+                  the scope must be agreed in a written Change Request.
                 </p>
               </div>
 
@@ -135,16 +139,15 @@ function TermsOfServicePage() {
                   Ownership
                 </h2>
                 <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  <strong>Client Deliverables:</strong> Upon receipt of full payment for project
-                  milestones, Tech Agenz assigns to the Client all right, title, and interest in the
-                  custom application code, bespoke database schemas, and tailored assets created
-                  specifically for the project.
+                  <strong>Client Deliverables:</strong> After you pay all project milestones, Tech
+                  Agenz assigns you its rights to the custom app code, database designs, and other
+                  assets made for your project.
                 </p>
                 <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  <strong>Pre-Existing IP & Open-Source:</strong> Tech Agenz retains ownership of
-                  proprietary libraries, pre-built utility scripts, and developer tooling.
-                  Open-source frameworks (e.g., React, Frappe, ERPNext, PostgreSQL, Node.js) remain
-                  governed by their respective open-source licenses (MIT, GNU GPL, Apache 2.0).
+                  <strong>Pre-Existing IP & Open-Source:</strong> Tech Agenz keeps its existing
+                  libraries, scripts, and developer tools. Open-source frameworks such as React,
+                  Frappe, ERPNext, PostgreSQL, and Node.js remain under their own licenses (MIT, GNU
+                  GPL, or Apache 2.0).
                 </p>
               </div>
 
@@ -158,16 +161,16 @@ function TermsOfServicePage() {
                 </p>
                 <ul className="mt-3 space-y-2 text-muted-foreground list-disc list-inside text-xs sm:text-sm">
                   <li>
-                    Fixed-price projects are billed on milestone basis (e.g., 30% advance, 40% demo
-                    milestone, 30% final go-live deployment).
+                    Fixed-price projects are billed by milestone (for example, 30% up front, 40% at
+                    the demo, and 30% at launch).
                   </li>
                   <li>
-                    Invoices are due within 7 business days of issuance via direct bank wire
-                    transfer or authorized digital payment gateway.
+                    Invoices are due within 7 business days. Pay by bank transfer or an approved
+                    online payment service.
                   </li>
                   <li>
-                    Monthly support, cloud infrastructure hosting, and maintenance retainers are
-                    invoiced on the first day of each billing cycle.
+                    Monthly support, cloud hosting, and maintenance fees are billed on the first day
+                    of each billing cycle.
                   </li>
                 </ul>
               </div>
@@ -178,10 +181,9 @@ function TermsOfServicePage() {
                   6. Production Warranty & Bug Support
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  Tech Agenz provides a standard <strong>30-day post-launch warranty</strong> for
-                  all custom software deliverables. During this warranty window, we fix any
-                  verifiable defects, bugs, or discrepancies against agreed specifications at zero
-                  additional charge.
+                  Tech Agenz provides a <strong>30-day warranty after launch</strong> for custom
+                  software. During this time, we fix verified bugs or differences from the agreed
+                  specifications at no extra charge.
                 </p>
               </div>
 
@@ -191,12 +193,11 @@ function TermsOfServicePage() {
                   <AlertCircle className="h-5 w-5 text-amber-400" /> 7. Limitation of Liability
                 </h2>
                 <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  To the maximum extent permitted by applicable law, in no event shall Tech Agenz,
-                  its directors, employees, or contractors be liable for any indirect, incidental,
-                  punitive, or consequential damages, including loss of profits, data corruption, or
-                  business interruption arising out of your use or inability to use the software.
-                  Tech Agenz&rsquo;s total cumulative liability shall not exceed the aggregate fees
-                  paid by the client under the specific SOW during the preceding three (3) months.
+                  As far as the law allows, Tech Agenz, its directors, staff, and contractors are
+                  not liable for indirect, incidental, punitive, or consequential losses. This
+                  includes lost profits, damaged data, or business interruption caused by using or
+                  being unable to use the software. Tech Agenz&rsquo;s total liability is limited to
+                  the fees you paid under the specific SOW in the three (3) months before the claim.
                 </p>
               </div>
 
@@ -206,11 +207,10 @@ function TermsOfServicePage() {
                   8. Governing Law & Dispute Resolution
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  These Terms and any dispute arising from them shall be governed by and construed
-                  in accordance with the laws of the <strong>Islamic Republic of Pakistan</strong>.
-                  The courts located in <strong>Pakistan</strong> shall have exclusive jurisdiction
-                  to settle any disputes, provided both parties agree to first attempt resolution
-                  via amicable negotiation in good faith.
+                  These Terms and any dispute are governed by the laws of the{" "}
+                  <strong>Islamic Republic of Pakistan</strong>. The courts in{" "}
+                  <strong>Pakistan</strong> have exclusive authority to settle disputes. Both
+                  parties agree to first try to resolve a dispute through good-faith discussion.
                 </p>
               </div>
 
@@ -220,8 +220,8 @@ function TermsOfServicePage() {
                   9. Inquiries Regarding Terms
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                  For questions regarding these Terms or to request a formal bilateral Master
-                  Services Agreement (MSA), reach out to our legal coordination team:
+                  For questions about these Terms or to request a Master Services Agreement (MSA),
+                  contact us:
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
                   <div className="flex items-center gap-2 text-foreground">

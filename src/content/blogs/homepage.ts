@@ -10,7 +10,7 @@ export interface HomepageBlogCard {
 export const homepageBlogPosts: HomepageBlogCard[] = [
   {
     id: "ai-chatbot-for-advocates-checklist",
-    title: "AI Chatbot for Advocates: A Practical Design and Safety Checklist",
+    title: "AI Chatbots for Advocates: Safety Checklist",
     category: "AI & ML",
     readTime: "8 min read",
     date: "December 1, 2026",
@@ -18,7 +18,7 @@ export const homepageBlogPosts: HomepageBlogCard[] = [
   },
   {
     id: "business-ai-assistant-scoping-guide",
-    title: "Business AI Assistant: How to Scope Tasks, Tools, and Human Review",
+    title: "Planning a Business AI Assistant",
     category: "AI & ML",
     readTime: "8 min read",
     date: "December 1, 2026",
@@ -26,7 +26,7 @@ export const homepageBlogPosts: HomepageBlogCard[] = [
   },
   {
     id: "custom-crm-development-services",
-    title: "Custom CRM Software Development: Build a Sales Workflow Around Your Business",
+    title: "Custom CRM for Your Sales Workflow",
     category: "Custom Software",
     readTime: "6 min read",
     date: "November 19, 2026",

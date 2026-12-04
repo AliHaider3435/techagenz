@@ -1,8 +1,8 @@
 {
   "slug": "garwan-law-chamber",
-  "title": "Garwan Law Chamber: Modernizing Legal Intake \u0026 Attorney Portals",
+  "title": "Garwan Law Chamber: Legal Intake Portal",
   "shortTitle": "Garwan Law Chamber Practice Portal",
-  "formulaSummary": "A digital legal practice portal built with React, TypeScript, and PostgreSQL for Garwan Law Chamber, with structured client intake and consultation scheduling.",
+  "formulaSummary": "A law firm website that lets people share case details and ask for a meeting.",
   "clientType": "Corporate \u0026 Civil Law Practice",
   "clientName": "Garwan Law Chamber",
   "category": "Legal Tech",
@@ -11,8 +11,8 @@
   "featuredOnHome": true,
   "order": 2,
   "problem": {
-    "heading": "Unstructured Case Inquiries \u0026 Manual Advocate Coordination",
-    "description": "Garwan Law Chamber handled inquiries through several channels. Prospective clients needed a place to review practice areas and share case information, while staff coordinated advocate schedules manually.",
+    "heading": "Case inquiries and schedules in different places",
+    "description": "Garwan Law Chamber received inquiries through several channels. People needed a place to learn about its services and share case details. Staff also arranged meeting times by hand.",
     "painPoints": [
       "Prospective clients submitted case details through different channels",
       "Staff coordinated advocate schedules by phone and messaging",
@@ -21,13 +21,13 @@
     ]
   },
   "solution": {
-    "heading": "Structured Case Intake \u0026 Advocate Consultation Management",
-    "description": "Tech Agenz designed a legal practice portal for the chamber. It brings structured case intake, consultation booking, and practice-area information into one website.",
+    "heading": "One site for inquiries and meetings",
+    "description": "Tech Agenz built a website for the chamber. It shares practice-area details and lets people send a case inquiry or request a consultation.",
     "keyDeliverables": [
-      "Digital intake forms for jurisdiction and case details",
-      "Consultation requests organized around advocate availability",
-      "Practice directory for Corporate, Civil, Constitutional, and Appellate areas",
-      "Responsive portal for prospective clients"
+      "Forms for case and location details",
+      "Meeting requests based on advocate availability",
+      "A directory of the chamber's practice areas",
+      "A website that works on phones and computers"
     ]
   },
   "stack": [
@@ -39,55 +39,55 @@
     "REST API"
   ],
   "architecture": {
-    "overview": "A web application built with React, TypeScript, and PostgreSQL. Client inquiry details are organized for the chamber\u0027s administrative workflow, with consultation scheduling.",
+    "overview": "The website uses React, TypeScript, and PostgreSQL. It records client inquiries and helps the chamber manage meeting requests.",
     "flowSteps": [
       {
         "step": "01",
-        "title": "Client Intake Submission",
-        "description": "Prospective litigant selects legal domain and submits case details."
+        "title": "Send an inquiry",
+        "description": "A person selects a practice area and shares case details."
       },
       {
         "step": "02",
-        "title": "Advocate Availability Check",
-        "description": "System verifies advocate availability and avoids scheduling overlaps."
+        "title": "Check a time",
+        "description": "The system checks the advocate's available times."
       },
       {
         "step": "03",
-        "title": "Case Information",
-        "description": "Case details are organized for review by the chamber."
+        "title": "Review the details",
+        "description": "The chamber can review the information sent in the form."
       },
       {
         "step": "04",
-        "title": "Consultation Confirmation",
-        "description": "Client receives scheduled consultation details and conference instructions."
+        "title": "Confirm the meeting",
+        "description": "The person receives the meeting details and instructions."
       }
     ]
   },
   "keyFeatures": [
     {
-      "title": "Case Intake Form",
-      "description": "Collects jurisdiction, opposing parties, and factual background before a meeting.",
-      "tag": "Intake Workflow"
+      "title": "Case inquiry form",
+      "description": "Collects the location, people involved, and case details before a meeting.",
+      "tag": "Forms"
     },
     {
-      "title": "Advocate Calendar Sync",
-      "description": "Supports consultation scheduling around attorney availability.",
-      "tag": "Calendar"
+      "title": "Meeting schedule",
+      "description": "Helps staff arrange meetings around lawyer availability.",
+      "tag": "Schedule"
     },
     {
-      "title": "Institutional Practice Directory",
-      "description": "Presents credentials and past litigation experience with institutional prestige.",
-      "tag": "Branding"
+      "title": "Practice area directory",
+      "description": "Shows the chamber's practice areas and lawyer profiles.",
+      "tag": "Information"
     },
     {
-      "title": "Mobile-Optimized Security",
-      "description": "A responsive layout for clients using mobile and desktop devices.",
-      "tag": "Security"
+      "title": "Mobile-friendly website",
+      "description": "People can use the site on a phone or computer.",
+      "tag": "Access"
     }
   ],
   "seo": {
-    "title": "Garwan Law Chamber: Modernizing Legal Intake & Attorney Portals — Case Study | Tech Agenz",
-    "description": "A digital legal practice portal built with React, TypeScript, and PostgreSQL for Garwan Law Chamber, with structured client intake and consultation scheduling."
+    "title": "Legal Intake Portal | Tech Agenz",
+    "description": "A law firm website with client inquiry forms, practice-area details, and consultation requests."
   },
   "coverImageAlt": "Garwan Law Chamber Practice Portal"
 }

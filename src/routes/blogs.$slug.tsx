@@ -98,8 +98,8 @@ export const Route = createFileRoute("/blogs/$slug")({
         { name: "description", content: post.seo?.description || post.excerpt },
         { name: "keywords", content: post.seo?.keywords || post.keywords.join(", ") },
         { name: "author", content: post.author },
-        { property: "og:title", content: post.title },
-        { property: "og:description", content: post.excerpt },
+        { property: "og:title", content: post.seo?.title || post.title },
+        { property: "og:description", content: post.seo?.description || post.excerpt },
         { property: "og:url", content: postUrl },
         { property: "og:type", content: "article" },
         { property: "og:image", content: imageUrl },
@@ -107,8 +107,8 @@ export const Route = createFileRoute("/blogs/$slug")({
         { property: "og:image:height", content: "630" },
         { property: "og:image:alt", content: post.imageAlt || post.title },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: post.title },
-        { name: "twitter:description", content: post.excerpt },
+        { name: "twitter:title", content: post.seo?.title || post.title },
+        { name: "twitter:description", content: post.seo?.description || post.excerpt },
         { name: "twitter:image", content: imageUrl },
         { name: "twitter:image:alt", content: post.imageAlt || post.title },
       ],
@@ -250,6 +250,7 @@ function BlogPostDetail() {
               <img
                 src={post.image}
                 alt={post.imageAlt || post.title}
+                title={post.imageAlt || post.title}
                 width={1200}
                 height={675}
                 fetchPriority="high"
@@ -330,7 +331,7 @@ function BlogPostDetail() {
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
                 <div>
                   <h2 className="text-xl font-medium text-foreground sm:text-2xl">
-                    Need a similar system?
+                    Discuss {post.title}
                   </h2>
                   <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                     Discuss a project involving custom software, WhatsApp automation, or ERPNext.
@@ -386,7 +387,7 @@ function BlogPostDetail() {
             <div className="mx-auto max-w-7xl px-5 sm:px-8">
               <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl text-foreground sm:text-3xl">Related articles</h2>
+                  <h2 className="text-2xl text-foreground sm:text-3xl">More on {post.title}</h2>
                 </div>
                 <Link
                   to="/blogs"
@@ -409,6 +410,7 @@ function BlogPostDetail() {
                         <img
                           src={item.image}
                           alt={item.title}
+                          title={item.title}
                           width={600}
                           height={375}
                           loading="lazy"
@@ -443,7 +445,7 @@ function BlogPostDetail() {
         {/* CTA Box */}
         <section className="relative pb-24">
           <div className="mx-auto max-w-4xl border-y border-border px-5 py-10 text-center sm:px-8 sm:py-12">
-            <h2 className="text-2xl sm:text-3xl">Discuss a software project</h2>
+            <h2 className="text-2xl sm:text-3xl">Talk about {post.title}</h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
               Tell us about a system, workflow, or integration you are planning.
             </p>

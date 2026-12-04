@@ -1,6 +1,6 @@
 {
   "id": "ai-chatbot-for-advocates-checklist",
-  "title": "AI Chatbot for Advocates: A Practical Design and Safety Checklist",
+  "title": "AI Chatbots for Advocates: A Safety Checklist",
   "category": "AI & ML",
   "readTime": "8 min read",
   "date": "December 1, 2026",
@@ -63,8 +63,8 @@
     "If the practice cannot maintain approved information, respond to escalations, or explain how visitor data is handled, start with a simpler contact form or a staff-managed FAQ. Automation is useful only when the organization can support the process around it. A smaller, reliable service is preferable to a chatbot that gathers information it cannot safely use."
   ],
   "seo": {
-    "title": "AI Chatbot for Advocates: Safety & Design Checklist | Tech Agenz",
-    "description": "Plan a legal chatbot for advocates with clear answer limits, approved sources, privacy safeguards, human handoff, and a practical pre-launch test checklist.",
+    "title": "AI Chatbots for Advocates | Tech Agenz",
+    "description": "Plan a legal chatbot for advocates with clear answer limits, approved sources, privacy safeguards, human handoff, and a practical pre-launch...",
     "keywords": "AI chatbot for advocates, legal chatbot for law firms, chatbot for lawyers, legal client intake automation, legal AI chatbot safety, legal technology Pakistan"
   }
 }

@@ -1,8 +1,8 @@
 {
   "slug": "dr-sajid-sohail",
-  "title": "Dr. Sajid Sohail: High-Volume Clinic Operations \u0026 Patient Consultation Portal",
+  "title": "Dr. Sajid Sohail: Clinic Consultation Portal",
   "shortTitle": "Dr. Sajid Sohail Clinic Portal",
-  "formulaSummary": "A patient booking and clinical consultation workflow built with React, TypeScript, and PostgreSQL for Dr. Sajid Sohail at Rahmania Medical Center.",
+  "formulaSummary": "A patient booking and consultation system for Dr. Sajid Sohail at Rahmania Medical Center, built with React, TypeScript, and PostgreSQL.",
   "clientType": "Hospital \u0026 Medical Center Healthcare",
   "clientName": "Dr. Sajid Sohail (Rahmania Medical Center)",
   "category": "Healthcare",
@@ -11,76 +11,76 @@
   "featuredOnHome": true,
   "order": 3,
   "problem": {
-    "heading": "Hospital Quota Coordination \u0026 Manual Intake Bottlenecks",
-    "description": "Dr. Sajid Sohail needed a digital workflow to coordinate hospital reception, patient inquiries, and daily consultation sessions. Paper charts and phone calls made appointment scheduling and patient intake harder to manage.",
+    "heading": "Paper forms and phone bookings",
+    "description": "Dr. Sajid Sohail needed a way to manage patient inquiries, bookings, and daily visits with hospital reception. Paper charts and calls made this work harder to track.",
     "painPoints": [
       "Paper-based patient intake",
       "Scheduling gaps and missed appointments",
-      "Lack of coordination between central hospital reception desk and doctor examination room",
-      "Difficulty retrieving previous prescription and consultation history"
+      "Reception and the doctor's room needed to share schedule updates",
+      "Staff needed a way to review past visit notes and prescriptions"
     ]
   },
   "solution": {
-    "heading": "Appointment Scheduling \u0026 Pre-Consultation Questionnaires",
-    "description": "We built a medical portal with appointment scheduling, patient symptom intake questionnaires, and clinic notifications. The system includes a doctor control panel for reviewing expected patient volumes, recording completed consultations, and managing appointments. Hospital staff use a receptionist view to manage check-ins.",
+    "heading": "Online bookings and patient forms",
+    "description": "We built a portal for appointment requests, patient forms, and clinic notices. The doctor can review the day's visits and record completed consultations. Reception staff can manage check-ins.",
     "keyDeliverables": [
-      "Appointment scheduling configured for daily hospital consultation sessions",
-      "Digital symptom intake questionnaires completed before appointments",
-      "Doctor control panel for consultation records and appointment management",
-      "Receptionist view for check-ins and queue management"
+      "Appointment requests for daily clinic sessions",
+      "Patient forms to fill out before a visit",
+      "A doctor view for visit notes and appointments",
+      "A reception view for check-ins and the queue"
     ]
   },
   "stack": ["React 19", "TypeScript", "Tailwind CSS", "Node.js", "Express", "PostgreSQL"],
   "architecture": {
-    "overview": "A web application connecting patient booking with the doctor\u0027s consultation desk and hospital reception. Intake information is available to staff through the relevant views.",
+    "overview": "A web app links patient bookings with the doctor and hospital reception. Staff can view the information they need for their work.",
     "flowSteps": [
       {
         "step": "01",
-        "title": "Appointment Slot Booking",
-        "description": "Patients request an appointment based on available session times."
+        "title": "Request a visit",
+        "description": "Patients choose from the clinic's open session times."
       },
       {
         "step": "02",
-        "title": "Digital Symptom Intake",
-        "description": "Patient completes brief symptom questionnaire before consultation."
+        "title": "Fill in a form",
+        "description": "Patients can share basic information before their visit."
       },
       {
         "step": "03",
-        "title": "Reception Check-In",
-        "description": "Hospital receptionist marks patient arrival with one click."
+        "title": "Check in",
+        "description": "Reception staff can mark when a patient arrives."
       },
       {
         "step": "04",
-        "title": "Doctor Consultation View",
-        "description": "The doctor reviews the intake information and records follow-up instructions."
+        "title": "Doctor view",
+        "description": "The doctor can review the form and record next steps."
       }
     ]
   },
   "keyFeatures": [
     {
-      "title": "Appointment Slot Allocation",
-      "description": "Consultation slots are organized around daily session capacity.",
-      "tag": "Scheduling"
+      "title": "Daily appointment times",
+      "description": "The clinic can set visit times for each day's sessions.",
+      "tag": "Booking"
     },
     {
-      "title": "Symptom Intake Questionnaire",
-      "description": "Pre-fills essential patient history before the doctor consultation begins.",
-      "tag": "Clinical Efficiency"
+      "title": "Patient form",
+      "description": "Patients can share key details before speaking with the doctor.",
+      "tag": "Visit details"
     },
     {
-      "title": "Hospital Receptionist Sync",
-      "description": "A shared workflow for hospital reception and the physician\u0027s room.",
-      "tag": "Collaboration"
+      "title": "Reception and doctor views",
+      "description": "Staff can share booking and check-in details across the two views.",
+      "tag": "Staff tools"
     },
     {
-      "title": "Consultation History Lookup",
-      "description": "Review previous consultation notes and prescriptions.",
+      "title": "Past visit notes",
+      "description": "Staff can review earlier consultation notes and prescriptions.",
       "tag": "Records"
     }
   ],
   "seo": {
-    "title": "Dr. Sajid Sohail: High-Volume Clinic Operations & Patient Consultation Portal — Case Study | Tech Agenz",
-    "description": "A patient booking and clinical consultation workflow built with React, TypeScript, and PostgreSQL for Dr. Sajid Sohail at Rahmania Medical Center."
+    "title": "Clinic Consultation Portal | Tech Agenz",
+    "description": "A patient booking and consultation system for Dr. Sajid Sohail at Rahmania Medical Center, built with React, TypeScript, and PostgreSQL."
   },
   "coverImageAlt": "Dr. Sajid Sohail Clinic Portal"
 }

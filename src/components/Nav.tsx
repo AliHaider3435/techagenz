@@ -43,6 +43,7 @@ function Nav() {
             <img
               src={logo}
               alt="Tech Agenz"
+              title="Tech Agenz"
               className="h-8 w-8 object-contain"
               width={40}
               height={40}

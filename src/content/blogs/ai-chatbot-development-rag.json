@@ -1,13 +1,13 @@
 {
   "id": "ai-chatbot-development-rag",
-  "title": "Enterprise AI Chatbot Development: Building RAG Pipelines That Don\u0027t Hallucinate",
+  "title": "Build a Reliable AI Chatbot",
   "category": "AI \u0026 ML",
   "readTime": "6 min read",
   "date": "Oct 09, 2026",
   "publishDateIso": "2026-10-09T14:00:00+05:00",
   "author": "Muhammad Rizwan, Data Scientist",
   "image": "/blog-images/ai-chatbot-development-rag.webp",
-  "excerpt": "Eliminating vector collision and inaccurate generative responses using hybrid BM25 + dense vector search, cross-encoder re-ranking, and strict business guardrails.",
+  "excerpt": "Learn how search, source links, and clear answer rules can help a business chatbot use approved information.",
   "featured": false,
   "keywords": [
     "AI Chatbot Development",
@@ -17,19 +17,19 @@
     "Context-Aware Chatbots"
   ],
   "keyTakeaways": [
-    "Naive vector search RAG setups frequently fail when enterprise knowledge bases exceed thousands of documents.",
-    "Hybrid search (BM25 sparse keywords + dense embeddings) captures both exact technical terminology and semantic intent.",
-    "Re-ranking, source references, and response rules can help improve retrieval quality; chatbot accuracy should be evaluated against representative questions."
+    "A chatbot needs good search to find the right files and passages.",
+    "Keyword and meaning-based search can work together to find useful text.",
+    "Test answers with real questions, show sources, and set rules for questions the bot cannot answer."
   ],
   "content": [
-    "Deploying a chatbot powered by standard large language models is simple, but ensuring it never provides incorrect product details, hallucinated pricing, or sensitive internal data is a serious engineering challenge.",
-    "At Tech Agenz, we architect production-grade Retrieval-Augmented Generation (RAG) pipelines. By chunking internal PDFs, manuals, and customer FAQs into vector databases (like Qdrant or pgvector) and applying reciprocal rank fusion, we ensure the language model only responds based on your verified knowledge base.",
-    "Furthermore, our chatbots include seamless fallback escalation to human operators whenever a query requires nuanced personal assistance.",
-    "This architecture can support compliance requirements when it is designed and reviewed against the rules that apply to the organization. Any time savings depend on the questions, source material, and support workflow."
+    "A chatbot can give wrong details or share information it should not. Teams need to test it and set rules for the data and answers it can use.",
+    "Retrieval-Augmented Generation, or RAG, lets a chatbot search approved files before it replies. The system can split files into smaller parts, index them, and find likely matches for a question.",
+    "Keyword search can find exact terms. Meaning-based search can find related text. A team can combine both, rank the results, and show links to the source files.",
+    "Set a clear reply for questions the system cannot answer, and send sensitive or complex cases to a person. Test with common questions before launch. Results depend on the files and support process."
   ],
   "seo": {
-    "title": "Enterprise AI Chatbot Development: Building RAG Pipelines That Don't Hallucinate — Tech Agenz",
-    "description": "Eliminating vector collision and inaccurate generative responses using hybrid BM25 + dense vector search, cross-encoder re-ranking, and strict business guardrails.",
+    "title": "Enterprise AI Chatbots | Tech Agenz",
+    "description": "Learn how search, source links, and clear answer rules can help a business chatbot use approved information.",
     "keywords": "AI Chatbot Development, RAG Architecture, Enterprise AI, Vector Database, Context-Aware Chatbots"
   },
   "imageAlt": "Enterprise AI Chatbot Development: Building RAG Pipelines That Don\u0027t Hallucinate"

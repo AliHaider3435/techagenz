@@ -13,22 +13,21 @@ export const Route = createFileRoute("/about")({
   loader: () => ({ team: teamMembers }),
   head: () => ({
     meta: [
-      { title: "About Us — Tech Agenz | AI & Software House in Pakistan" },
+      { title: "About Tech Agenz | Software Team in Pakistan" },
       {
         name: "description",
         content:
-          "Tech Agenz is an AI automation and custom software house based in Pakistan, working on business platforms, clinic booking systems, and ERPNext projects.",
+          "Meet the Pakistan-based team building custom software, automation, and AI tools for business workflows.",
       },
       {
         name: "keywords",
         content:
           "Software House in Pakistan, AI Software House, Pakistan Software Company, Custom Software Development Pakistan, Offshore Development Pakistan, ERPNext Partner, WhatsApp Automation",
       },
-      { property: "og:title", content: "About Us — Tech Agenz | AI & Software House in Pakistan" },
+      { property: "og:title", content: "About Tech Agenz | Software Team in Pakistan" },
       {
         property: "og:description",
-        content:
-          "Tech Agenz builds custom software, AI applications, and automation for business workflows.",
+        content: "Meet the team behind Tech Agenz software and automation projects.",
       },
       { property: "og:url", content: "https://techagenz.com/about" },
       { property: "og:type", content: "website" },
@@ -40,11 +39,11 @@ export const Route = createFileRoute("/about")({
         content: "Tech Agenz — AI Automation & Custom Software Development",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "About Us — Tech Agenz | AI & Software House in Pakistan" },
+      { name: "twitter:title", content: "About Tech Agenz | Software Team in Pakistan" },
       {
         name: "twitter:description",
         content:
-          "AI Automation, custom software development, and ERPNext systems engineered by Tech Agenz in Pakistan.",
+          "Meet the Pakistan-based team building custom software and automation for businesses.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -60,23 +59,23 @@ export const Route = createFileRoute("/about")({
 const values = [
   {
     icon: Target,
-    title: "Practical Implementation",
-    desc: "We focus on understanding your goals and shaping technology around the work that matters.",
+    title: "Practical solutions",
+    desc: "We learn your goals and build tools for the work that matters.",
   },
   {
     icon: Shield,
     title: "Workflow Improvement",
-    desc: "We look for ways automation could reduce repetitive work and make processes more consistent.",
+    desc: "We look for repeat tasks that software can handle in a clear, steady way.",
   },
   {
     icon: Zap,
-    title: "System Integration",
-    desc: "Connecting disconnected software, CRMs, ERPs, and communications into a unified, integrated digital ecosystem.",
+    title: "Connect systems",
+    desc: "We link business apps and messages so teams can share the information they need.",
   },
   {
     icon: Users,
-    title: "Direct Engineering Partnership",
-    desc: "Keep communication between the business and the people shaping its software clear and collaborative.",
+    title: "Work with the builders",
+    desc: "We keep talks clear between your team and the people building the software.",
   },
 ];
 
@@ -97,7 +96,7 @@ function AboutPage() {
               className="mb-6 justify-center"
             />
             <h1 className="mx-auto mt-5 max-w-4xl text-4xl leading-tight sm:text-5xl">
-              Custom software and AI automation for business operations
+              Software and automation for daily business work
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
               Tech Agenz is a software house based in Pakistan. We build custom software,
@@ -115,6 +114,7 @@ function AboutPage() {
                   <img
                     src={workDev}
                     alt="Illustration representing software development tools"
+                    title="Software development tools"
                     width={900}
                     height={700}
                     className="h-full w-full object-cover"
@@ -125,17 +125,15 @@ function AboutPage() {
 
               <div className="space-y-6">
                 <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
-                  Software shaped around the way your business works
+                  Software for the way your team works
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Tech Agenz works with businesses to plan and build software around their
-                  operational workflows. Projects can include custom web platforms, automation,
-                  integrations, and AI features.
+                  Tech Agenz helps businesses plan and build software for their daily work. Projects
+                  can include web apps, automation, links between tools, and AI features.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Based in Pakistan, Tech Agenz works with tools such as React, TypeScript, Python,
-                  ERPNext, and the WhatsApp Cloud API. The technology and project scope are chosen
-                  to suit each engagement.
+                  Based in Pakistan, Tech Agenz works with React, TypeScript, Python, ERPNext, and
+                  the WhatsApp Cloud API. We choose tools and project scope to fit each job.
                 </p>
                 <div className="pt-2">
                   <Link
@@ -163,8 +161,7 @@ function AboutPage() {
                   Tech Agenz works on custom software, automation, and digital product projects.
                 </p>
                 <p className="mt-5 text-sm text-muted-foreground">
-                  Project scope, technology choices, and collaboration arrangements are discussed
-                  during discovery.
+                  We agree on the work, tools, and ways to work together before a project starts.
                 </p>
               </div>
 
@@ -200,7 +197,7 @@ function AboutPage() {
                 Principles that guide us
               </h2>
               <p className="mt-4 text-muted-foreground">
-                How we approach every architectural decision, codebase, and client partnership.
+                How we make project choices and work with clients.
               </p>
             </div>
 
@@ -237,7 +234,7 @@ function AboutPage() {
               Ready to collaborate?
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Let's discuss your roadmap and engineer the systems to get you there.
+              Tell us what you want to improve. We can talk through the next steps.
             </p>
             <div className="mt-8 flex justify-center">
               <BouncyButton

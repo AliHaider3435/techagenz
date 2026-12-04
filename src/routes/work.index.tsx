@@ -11,27 +11,37 @@ export const Route = createFileRoute("/work/")({
   loader: () => ({ projects }),
   head: () => ({
     meta: [
-      { title: "Portfolio & Case Studies — Tech Agenz | Software Projects" },
+      { title: "Software Projects & Case Studies | Tech Agenz" },
       {
         name: "description",
         content:
-          "Explore software projects by Tech Agenz, including patient scheduling, legal practice portals, and consultation workflows built for businesses in Pakistan.",
+          "See Tech Agenz case studies for patient scheduling, legal intake, and business workflow systems.",
       },
       {
         name: "keywords",
         content:
           "Software House in Pakistan Portfolio, Clinic Management Software, Doctor Appointment Booking System, Legal Tech Portal, Custom Software Development Case Studies",
       },
-      { property: "og:title", content: "Portfolio & Case Studies — Tech Agenz" },
+      { property: "og:title", content: "Software Projects & Case Studies | Tech Agenz" },
       {
         property: "og:description",
         content:
-          "Explore patient scheduling, legal intake, and consultation workflow projects by Tech Agenz.",
+          "Case studies for patient scheduling, legal intake, and business workflow systems.",
       },
       { property: "og:url", content: "https://techagenz.com/work" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://techagenz.com/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Software Projects & Case Studies | Tech Agenz",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "See case studies for patient scheduling, legal intake, and business workflow systems built by Tech Agenz.",
+      },
+      { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://techagenz.com/work" }],
   }),
@@ -93,10 +103,22 @@ function WorkPortfolioPage() {
         </section>
 
         <section className="px-5 pb-20 sm:px-8 sm:pb-24">
-          <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} priority={index === 0} />
-            ))}
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 border-t border-border pt-6">
+              <h2 className="font-display text-2xl font-semibold sm:text-3xl">Case studies</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
+                These examples show how software can support daily work. They cover clinic
+                scheduling and patient updates, plus legal inquiries and consultation workflows.
+                Open a case study to see the problem, the system built to address it, and its key
+                features. Each project has different needs, so these examples are not
+                one-size-fits-all solutions.
+              </p>
+            </div>
+            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project, index) => (
+                <ProjectCard key={project.slug} project={project} priority={index === 0} />
+              ))}
+            </div>
           </div>
         </section>
 
@@ -105,7 +127,7 @@ function WorkPortfolioPage() {
             <div>
               <p className="text-sm font-medium text-muted-foreground">Have a similar challenge?</p>
               <h2 className="mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">
-                Let’s talk about the work behind it
+                Discuss a project like these
               </h2>
             </div>
             <Link

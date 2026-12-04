@@ -18,7 +18,8 @@ function Footer() {
           <Link to="/" className="inline-flex items-center gap-2" aria-label="Tech Agenz home">
             <img
               src={logo}
-              alt=""
+              alt="Tech Agenz logo"
+              title="Tech Agenz"
               width={40}
               height={40}
               loading="lazy"
@@ -45,7 +46,9 @@ function Footer() {
         </div>
 
         <nav aria-label="Services">
-          <h2 className="font-display text-sm font-bold">Services</h2>
+          <p role="heading" aria-level={2} className="font-display text-sm font-bold">
+            Services
+          </p>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
               <Link to="/services" hash="business-automation">
@@ -76,7 +79,9 @@ function Footer() {
         </nav>
 
         <nav aria-label="Company">
-          <h2 className="font-display text-sm font-bold">Company</h2>
+          <p role="heading" aria-level={2} className="font-display text-sm font-bold">
+            Company
+          </p>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
               <Link to="/about">About</Link>
@@ -97,7 +102,9 @@ function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-display text-sm font-bold">Get in touch</h2>
+          <p role="heading" aria-level={2} className="font-display text-sm font-bold">
+            Get in touch
+          </p>
           <div className="mt-4 space-y-3 text-sm text-muted-foreground">
             <a href={`mailto:${siteConfig.contact.email}`} className="block">
               {siteConfig.contact.email}

@@ -1,6 +1,6 @@
 {
   "id": "ui-ux-design-process-software-house",
-  "title": "UI/UX Design Process for Software Products: From User Research to Usability Tests",
+  "title": "UI/UX Design Process: Research to Usability Tests",
   "category": "Custom Software",
   "readTime": "6 min read",
   "date": "November 13, 2026",
@@ -28,7 +28,7 @@
     "During development, designers and engineers should review the implemented experience together. A practical feedback loop catches edge states, responsive issues and mismatches between the prototype and production behavior before users depend on the product."
   ],
   "seo": {
-    "title": "UI/UX Design Process for Software Products | Tech Agenz",
+    "title": "UI/UX Design Process | Tech Agenz",
     "description": "Explore a user-centered UI/UX process for software products, including research, prototyping, accessibility and usability testing.",
     "keywords": "UI UX design services software house, software product design, UX research Pakistan"
   }

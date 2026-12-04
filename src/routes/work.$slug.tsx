@@ -24,15 +24,21 @@ export const Route = createFileRoute("/work/$slug")({
       meta: [
         { title: project.seo?.title || `${project.title} — Case Study | Tech Agenz` },
         { name: "description", content: project.seo?.description || project.formulaSummary },
-        { property: "og:title", content: `${project.title} — Tech Agenz` },
-        { property: "og:description", content: project.formulaSummary },
+        { property: "og:title", content: project.seo?.title || `${project.title} — Tech Agenz` },
+        {
+          property: "og:description",
+          content: project.seo?.description || project.formulaSummary,
+        },
         { property: "og:image", content: new URL(project.coverImage, siteConfig.url).toString() },
         { property: "og:image:alt", content: project.shortTitle || project.title },
         { property: "og:type", content: "article" },
         { property: "og:url", content: `https://techagenz.com/work/${project.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${project.title} — Tech Agenz` },
-        { name: "twitter:description", content: project.formulaSummary },
+        { name: "twitter:title", content: project.seo?.title || `${project.title} — Tech Agenz` },
+        {
+          name: "twitter:description",
+          content: project.seo?.description || project.formulaSummary,
+        },
         { name: "twitter:image", content: new URL(project.coverImage, siteConfig.url).toString() },
         { name: "twitter:image:alt", content: project.shortTitle || project.title },
       ],
@@ -83,6 +89,7 @@ function CaseStudyDetailPage() {
                 <img
                   src={project.coverImage}
                   alt={project.coverImageAlt || project.title}
+                  title={project.shortTitle || project.title}
                   width={1280}
                   height={720}
                   loading="eager"

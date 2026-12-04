@@ -64,42 +64,42 @@ const servicesFaqSchema = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How does WhatsApp Automation work for clinics and businesses in Pakistan?",
+          name: "How can WhatsApp automation help a clinic or business?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Tech Agenz can connect a business workflow to the WhatsApp Cloud API for appointment requests, booking details, and configured replies to common inquiries.",
+            text: "We can link WhatsApp to selected business tasks. This can include appointment requests, booking details, and replies to common questions.",
           },
         },
         {
           "@type": "Question",
-          name: "Why should companies choose ERPNext over proprietary systems like SAP or Oracle?",
+          name: "Why choose ERPNext instead of SAP or Oracle?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "ERPNext is open-source software that includes accounting, inventory, procurement, and HR features. Implementation, hosting, support, and custom development needs depend on each project.",
+            text: "ERPNext is open-source software with accounting, stock, purchasing, and HR features. Setup, hosting, support, and custom work depend on each project.",
           },
         },
         {
           "@type": "Question",
-          name: "How long does a custom software development project take?",
+          name: "How long does a software project take?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Timelines depend on the project scope, integrations, and review process. We discuss milestones and an estimate after understanding the requirements.",
+            text: "Timing depends on the work, connected systems, and review steps. We discuss a plan and estimate after learning what you need.",
           },
         },
         {
           "@type": "Question",
-          name: "Can Tech Agenz build AI chatbots that strictly use our private business documents?",
+          name: "Can an AI chatbot use our private business documents?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Retrieval-Augmented Generation systems can retrieve from approved documents. Their design should include evaluation, clear source references, and a way to handle questions the system cannot answer.",
+            text: "A chatbot can search documents you approve. We plan tests, show source links, and set a clear response for questions it cannot answer.",
           },
         },
         {
           "@type": "Question",
-          name: "Does Tech Agenz provide ongoing maintenance and dedicated engineering support?",
+          name: "Can you maintain the software after launch?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Support and maintenance can be discussed as part of the project scope, including the systems, response process, and ongoing work required.",
+            text: "We can discuss support as part of the project. This includes the systems, response times, and work needed after launch.",
           },
         },
       ],
@@ -110,20 +110,20 @@ const servicesFaqSchema = {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Tech Agenz | AI Automation & Custom Software House in Pakistan" },
+      { title: "Software & AI Services | Tech Agenz" },
       {
         name: "description",
         content:
-          "Explore Tech Agenz services: WhatsApp automation, ERPNext implementation, custom software development in Pakistan, AI chatbot development, and web application development.",
+          "Custom software, AI chatbots, WhatsApp automation, and ERPNext services for business workflows.",
       },
       {
         property: "og:title",
-        content: "Services — Tech Agenz | AI Automation & Custom Software House",
+        content: "Software & AI Services | Tech Agenz",
       },
       {
         property: "og:description",
         content:
-          "Explore Tech Agenz services: WhatsApp automation, ERPNext implementation, custom software development in Pakistan, AI chatbot development, and web application development.",
+          "Custom software, AI chatbots, WhatsApp automation, and ERPNext services for business workflows.",
       },
       { property: "og:url", content: "https://techagenz.com/services" },
       { property: "og:type", content: "website" },
@@ -137,12 +137,12 @@ export const Route = createFileRoute("/services")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Services — Tech Agenz | AI Automation & Custom Software House",
+        content: "Software & AI Services | Tech Agenz",
       },
       {
         name: "twitter:description",
         content:
-          "WhatsApp Automation, ERPNext Implementation, Custom Software Development, and AI Chatbots from Tech Agenz in Pakistan.",
+          "Custom software, AI chatbots, WhatsApp automation, and ERPNext services for business workflows.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -163,43 +163,43 @@ export const Route = createFileRoute("/services")({
 
 const processSteps = [
   {
-    title: "Discovery & System Architecture",
-    desc: "We map your workflow, requirements, data flow, and infrastructure needs.",
+    title: "Plan the system",
+    desc: "We learn how your team works, set goals, and plan the main parts of the system.",
   },
   {
-    title: "Prototyping",
-    desc: "We can create a prototype to explore feasibility, model behavior, and user interaction.",
+    title: "Make a prototype",
+    desc: "We can build a small model so you can test the flow and share feedback.",
   },
   {
-    title: "Implementation and testing",
-    desc: "We implement the agreed solution, with attention to edge cases, security requirements, and error handling.",
+    title: "Build and test",
+    desc: "We build the agreed features and test common cases, errors, and security needs.",
   },
   {
-    title: "Deployment and support",
-    desc: "We plan deployment and ongoing maintenance around the selected infrastructure and project scope.",
+    title: "Launch and support",
+    desc: "We prepare the launch and agree on the support your project needs.",
   },
 ];
 
 const faqs = [
   {
-    q: "How does WhatsApp Automation work for clinics and businesses in Pakistan?",
-    a: "Tech Agenz can connect a business workflow to the WhatsApp Cloud API for appointment requests, booking details, and configured replies to common inquiries.",
+    q: "How can WhatsApp automation help a clinic or business?",
+    a: "We can link WhatsApp to selected business tasks. This can include appointment requests, booking details, and replies to common questions.",
   },
   {
-    q: "Why should companies choose ERPNext over proprietary systems like SAP or Oracle?",
-    a: "ERPNext is open-source software that includes accounting, inventory, procurement, and HR features. Implementation, hosting, support, and custom development needs depend on each project.",
+    q: "Why choose ERPNext instead of SAP or Oracle?",
+    a: "ERPNext is open-source software with accounting, stock, purchasing, and HR features. Setup, hosting, support, and custom work depend on each project.",
   },
   {
-    q: "How long does a custom software development project take?",
-    a: "Timelines depend on the project scope, integrations, and review process. We discuss milestones and an estimate after understanding the requirements.",
+    q: "How long does a software project take?",
+    a: "Timing depends on the work, connected systems, and review steps. We discuss a plan and estimate after learning what you need.",
   },
   {
-    q: "Can Tech Agenz build AI chatbots that strictly use our private business documents?",
-    a: "Retrieval-Augmented Generation systems can retrieve from approved documents. Their design should include evaluation, clear source references, and a way to handle questions the system cannot answer.",
+    q: "Can an AI chatbot use our private business documents?",
+    a: "A chatbot can search documents you approve. We plan tests, show source links, and set a clear response for questions it cannot answer.",
   },
   {
-    q: "Does Tech Agenz provide ongoing maintenance and dedicated engineering support?",
-    a: "Support and maintenance can be discussed as part of the project scope, including the systems, response process, and ongoing work required.",
+    q: "Can you maintain the software after launch?",
+    a: "We can discuss support as part of the project. This includes the systems, response times, and work needed after launch.",
   },
 ];
 
@@ -266,8 +266,8 @@ function ServicesPage() {
                       </div>
 
                       <p className="mt-6 text-sm text-muted-foreground">
-                        <span className="font-medium text-foreground">Technology: </span>
-                        {service.techStack.join(", ")}
+                        <span className="font-medium text-foreground">Example tools: </span>
+                        {service.techStack.slice(0, 3).join(", ")}
                       </p>
 
                       <div className="mt-8">
@@ -288,6 +288,9 @@ function ServicesPage() {
                           srcSet={`${service.cardImg} 480w, ${service.img} ${service.imgWidth}w`}
                           sizes="(max-width: 768px) 100vw, 50vw"
                           alt={service.title}
+                          title={service.title}
+                          width={900}
+                          height={700}
                           loading="lazy"
                           className="h-72 w-full object-cover sm:h-80"
                         />

@@ -136,19 +136,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "google-adsense-account",
         content: "ca-pub-2324408013770466",
       },
-      { title: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { title: "Tech Agenz | Custom Software and Automation" },
       {
         name: "description",
         content:
-          "Tech Agenz is an AI automation and custom software house in Pakistan helping businesses simplify operations, automate workflows, and build smarter digital experiences with WhatsApp Automation & ERPNext.",
+          "Tech Agenz builds custom software, automation, and AI tools for business workflows.",
       },
       { name: "author", content: "Tech Agenz" },
       { property: "og:site_name", content: "Tech Agenz" },
-      { property: "og:title", content: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { property: "og:title", content: "Tech Agenz | Custom Software and Automation" },
       {
         property: "og:description",
-        content:
-          "AI automation and custom software development in Pakistan: WhatsApp automation, ERPNext implementation, and bespoke enterprise platforms.",
+        content: "Custom software, automation, and AI tools for business workflows.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://techagenz.com/" },
@@ -161,11 +160,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@techagenz" },
-      { name: "twitter:title", content: "Tech Agenz — AI-Powered Software House in Pakistan" },
+      { name: "twitter:title", content: "Tech Agenz | Custom Software and Automation" },
       {
         name: "twitter:description",
-        content:
-          "AI automation, WhatsApp business solutions, ERPNext systems, and custom software from Tech Agenz in Pakistan.",
+        content: "Custom software, automation, and AI tools for business workflows.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {

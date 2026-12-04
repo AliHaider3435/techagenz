@@ -63,6 +63,9 @@ export function AnimatedTestimonials({
                 activeTestimonial.src || createPlaceholderAvatar(activeTestimonial.name, "#38BDF8")
               }
               alt={activeTestimonial.name}
+              title={activeTestimonial.name}
+              width={160}
+              height={160}
               className="h-14 w-14 rounded-full object-cover ring-2 ring-brand/30"
               loading="lazy"
             />
@@ -90,6 +93,9 @@ export function AnimatedTestimonials({
                 <img
                   src={testimonial.src || createPlaceholderAvatar(testimonial.name, "#0EA5E9")}
                   alt={testimonial.name}
+                  title={testimonial.name}
+                  width={160}
+                  height={160}
                   className="h-11 w-11 rounded-full object-cover"
                   loading="lazy"
                 />

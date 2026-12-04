@@ -1,13 +1,13 @@
 {
   "id": "cloud-migration-services-software-house",
-  "title": "Cloud Migration Services: How Software Houses Move Legacy Systems to AWS and Azure",
+  "title": "Moving Software to AWS or Azure",
   "category": "Enterprise ERP",
   "readTime": "8 min read",
   "date": "October 12, 2026",
   "publishDateIso": "2026-10-12",
   "author": "Tech Agenz Team",
   "image": "/blog-images/cloud-migration-services-software-house.webp",
-  "excerpt": "A practical roadmap for migrating on-premise enterprise applications to AWS or Azure — covering assessment, re-platforming strategies, and zero-downtime cutover techniques.",
+  "excerpt": "A guide to moving software to AWS or Azure, from checking the current system to planning the final switch.",
   "featured": false,
   "keywords": [
     "cloud migration services",
@@ -18,19 +18,19 @@
     "cloud-native architecture"
   ],
   "keyTakeaways": [
-    "The 6 R\u0027s framework (Rehost, Re-platform, Refactor, Repurchase, Retire, Retain) helps prioritize which workloads to migrate first for maximum ROI.",
-    "Zero-downtime migration using blue-green deployments and database replication eliminates the dreaded \u0027maintenance window\u0027 that halts business operations.",
-    "Reserved instances, auto-scaling policies, and right-sizing can be assessed as part of cloud cost planning; the impact depends on workload and provider pricing."
+    "List each system and choose whether to move, update, replace, or keep it.",
+    "A staged move can reduce downtime, but the result depends on the system and plan.",
+    "Review cloud use and prices after the move. Savings depend on the workload and provider."
   ],
   "content": [
-    "Some organizations continue to run important workloads on on-premise systems. Hardware, patching, and capacity planning are factors to review when considering a migration.",
-    "Tech Agenz\u0027s cloud migration practice follows a structured four-phase approach: Discovery \u0026 Assessment, Architecture Design, Iterative Migration, and Optimization. Each phase has clearly defined exit criteria so stakeholders always know where the project stands.",
-    "For database migrations, we use AWS DMS or Azure Database Migration Service to replicate data in near real-time, running source and target systems in parallel until validation confirms zero data loss. The final cutover typically takes under 15 minutes.",
-    "After migration, our FinOps analysts review usage patterns monthly, implementing Savings Plans, spot instances for batch workloads, and storage tiering policies that keep cloud bills predictable and lean."
+    "Some businesses run key software on their own servers. Before moving it, review the hardware, updates, costs, and space the system needs.",
+    "Start by listing the apps and how they connect. Choose a target platform, test a small move, and plan each step. The work and timeline depend on the systems and team.",
+    "For a database move, tools from AWS and Azure can copy data to a new system. Check the records before switching users over. Plan for delays or a way to return to the old system if a problem occurs.",
+    "After the move, check use and cost on a regular basis. You may be able to change server size or storage, but savings depend on the workload and provider prices."
   ],
   "seo": {
-    "title": "Cloud Migration Services: How Software Houses Move Legacy Systems to AWS and Azure — Tech Agenz",
-    "description": "A practical roadmap for migrating on-premise enterprise applications to AWS or Azure — covering assessment, re-platforming strategies, and zero-downtime cutover techniques.",
+    "title": "Cloud Migration Services | Tech Agenz",
+    "description": "A guide to moving software to AWS or Azure, from checking the current system to planning the final switch.",
     "keywords": "cloud migration services, AWS migration, Azure migration, legacy system modernization, lift and shift, cloud-native architecture"
   },
   "imageAlt": "Cloud Migration Services: How Software Houses Move Legacy Systems to AWS and Azure"

@@ -14,6 +14,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         <img
           src={project.coverImage}
           alt={project.coverImageAlt || project.title}
+          title={project.shortTitle || project.title}
           width={720}
           height={514}
           loading={priority ? "eager" : "lazy"}

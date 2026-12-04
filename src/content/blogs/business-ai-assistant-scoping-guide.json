@@ -1,6 +1,6 @@
 {
   "id": "business-ai-assistant-scoping-guide",
-  "title": "Business AI Assistant: How to Scope Tasks, Tools, and Human Review",
+  "title": "Business AI Assistants: Scope, Tools \u0026 Human Review",
   "category": "AI & ML",
   "readTime": "8 min read",
   "date": "December 1, 2026",
@@ -55,8 +55,8 @@
     "Do not automate a process whose rules are unclear, whose owner cannot review exceptions, or whose errors would be difficult to detect and correct. First improve the process and decide how success should be measured. An assistant should support accountable people and systems, not obscure who made a decision."
   ],
   "seo": {
-    "title": "Business AI Assistant: Scoping & Testing Guide | Tech Agenz",
-    "description": "Learn how to scope a business AI assistant, choose the right tasks, limit tool permissions, protect company data, and test human review workflows.",
+    "title": "Business AI Assistant Guide | Tech Agenz",
+    "description": "Learn how to scope a business AI assistant, choose the right tasks, limit tool permissions, protect company data, and test human review...",
     "keywords": "AI assistant for business, business AI assistant, AI assistant development, AI workflow automation, AI assistant vs chatbot, AI assistant Pakistan"
   }
 }
