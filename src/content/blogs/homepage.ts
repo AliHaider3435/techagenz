@@ -14,7 +14,7 @@ export const homepageBlogPosts: HomepageBlogCard[] = [
     category: "AI & ML",
     readTime: "8 min read",
     date: "December 1, 2026",
-    image: "/blog-images/ai-chatbot-development-rag.webp",
+    image: "/blog-images/ai-chatbot-for-advocates-checklist.webp",
   },
   {
     id: "business-ai-assistant-scoping-guide",
@@ -22,7 +22,7 @@ export const homepageBlogPosts: HomepageBlogCard[] = [
     category: "AI & ML",
     readTime: "8 min read",
     date: "December 1, 2026",
-    image: "/blog-images/ai-software-house-pakistan.webp",
+    image: "/blog-images/business-ai-assistant-scoping-guide.webp",
   },
   {
     id: "custom-crm-development-services",
@@ -30,6 +30,6 @@ export const homepageBlogPosts: HomepageBlogCard[] = [
     category: "Custom Software",
     readTime: "6 min read",
     date: "November 19, 2026",
-    image: "/blog-images/software-house-illustrations.svg#crm-workflows",
+    image: "/blog-images/custom-crm-development-services.webp",
   },
 ];

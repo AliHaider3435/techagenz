@@ -6,7 +6,7 @@
   "date": "November 16, 2026",
   "publishDateIso": "2026-11-16T10:00:00+05:00",
   "author": "Tech Agenz Engineering Team",
-  "image": "/blog-images/software-house-illustrations.svg#cloud-native",
+  "image": "/blog-images/cloud-native-software-architecture.webp",
   "imageAlt": "Illustration of resilient cloud-native services and components",
   "excerpt": "Learn how to choose cloud-native building blocks based on product needs, operational capacity, reliability goals and the cost of complexity.",
   "keywords": [
