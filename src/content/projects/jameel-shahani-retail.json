@@ -1,0 +1,145 @@
+{
+  "slug": "jameel-shahani-retail",
+  "title": "Jameel Shahani Retail: ERPNext POS & Retail Management",
+  "shortTitle": "Jameel Shahani Retail POS",
+  "formulaSummary": "An ERPNext retail POS app for everyday billing, inventory, supplier purchases, customer accounts, and shop reports.",
+  "clientType": "Retail Point of Sale",
+  "clientName": "Jameel Shahani Retail",
+  "category": "Retail & ERP Systems",
+  "coverImage": "/project-images/jameel-shahani-retail.jpg",
+  "coverImageAlt": "Jameel Shahani Retail dashboard showing POS billing, stock, and customer and supplier account summaries.",
+  "tags": [
+    "Retail POS Software",
+    "ERPNext Retail Management",
+    "Frappe",
+    "Inventory Management",
+    "Stock Control",
+    "Supplier Ledger",
+    "Customer Ledger",
+    "Barcode Labels"
+  ],
+  "featuredOnHome": false,
+  "order": 4,
+  "problem": {
+    "heading": "Everyday shop work, easier to follow",
+    "description": "A shop day can involve sales, stock checks, supplier bills, customer balances, and expenses. Jameel Shahani Retail brings these routines together while keeping ERPNext as the source of truth for inventory, invoices, payments, and accounting.",
+    "painPoints": [
+      "Find products and record sales without leaving the retail billing screen",
+      "Keep product details and warehouse stock up to date",
+      "Follow supplier invoices, payments, returns, and outstanding balances",
+      "Review customer credit, payments, returns, and balances separately from new sales",
+      "Keep shop expenses and cash or bank transactions available for review"
+    ]
+  },
+  "solution": {
+    "heading": "Retail workflows in one ERPNext-backed app",
+    "description": "Built with Frappe and ERPNext, the app gives shop teams one place to bill customers, manage stock, record purchases and expenses, and review customer and supplier accounts. Core inventory, invoice, payment, and accounting records remain in ERPNext.",
+    "keyDeliverables": [
+      "A point-of-sale screen for product search, barcode scanning, quantities, prices, and invoices",
+      "Customer receipts and Code 128 barcode labels",
+      "Product, stock balance, delivery, opening quantity, and warehouse transfer workflows",
+      "Supplier purchases and customer or supplier ledgers",
+      "Sales, expense, and stock movement reports with CSV export",
+      "English and Urdu store pages with right-to-left layout support"
+    ]
+  },
+  "stack": ["Frappe", "ERPNext"],
+  "architecture": {
+    "overview": "The Frappe retail app uses ERPNext as the record of truth for stock, invoices, payments, and accounts. Staff work in store pages for billing, purchases, ledgers, expenses, and reports, while ERPNext keeps the underlying business records.",
+    "flowSteps": [
+      {
+        "step": "01",
+        "title": "Bill a sale",
+        "description": "Search for a product or scan its barcode, set quantities and selling prices, then save the invoice and print a receipt."
+      },
+      {
+        "step": "02",
+        "title": "Keep stock current",
+        "description": "Manage products and barcodes, review balances, record deliveries, reconcile opening quantities, and transfer stock between warehouses."
+      },
+      {
+        "step": "03",
+        "title": "Follow shop accounts",
+        "description": "Record supplier purchases and review customer or supplier invoices, payments, returns, and outstanding balances."
+      },
+      {
+        "step": "04",
+        "title": "Review activity",
+        "description": "Check sales, tagged expenses, and stock-ledger movements by date, export reports to CSV, and review notifications and backup status."
+      }
+    ]
+  },
+  "keyFeatures": [
+    {
+      "title": "Point-of-sale billing",
+      "description": "Find products by name or barcode, set quantities and selling prices, and save sales invoices from the retail billing screen.",
+      "tag": "POS"
+    },
+    {
+      "title": "Receipts and barcode labels",
+      "description": "Print receipts with item, payment, balance, and customer details, and create Code 128 labels for products.",
+      "tag": "Printing"
+    },
+    {
+      "title": "Inventory and stock control",
+      "description": "Manage items, codes, barcodes, units, and prices. Review balances, record deliveries, reconcile opening quantities, and transfer stock between warehouses.",
+      "tag": "Inventory"
+    },
+    {
+      "title": "Supplier purchases and ledgers",
+      "description": "Record purchase invoices that add items to stock, then review supplier bills, payments, returns, and outstanding balances.",
+      "tag": "Purchases"
+    },
+    {
+      "title": "Customer credit and ledgers",
+      "description": "Record eligible unpaid sales for a named customer with a due date. Review invoices, payments, returns, and balances, with existing debt kept separate from a new sale.",
+      "tag": "Accounts"
+    },
+    {
+      "title": "Returns and exchanges",
+      "description": "Record returns through ERPNext return or credit-note records, then issue a refund or keep the value as customer credit. Replacement sales can be linked to the same customer.",
+      "tag": "Returns"
+    },
+    {
+      "title": "Payments and shop expenses",
+      "description": "Use configured methods such as Cash, Meezan Bank Draft, JazzCash, and Easypaisa. Record shop expenses against selected expense and cash or bank accounts.",
+      "tag": "Payments"
+    },
+    {
+      "title": "Retail reports and data import",
+      "description": "Review sales, tagged shop expenses, and stock-ledger movements by day, week, month, or year. Export reports to CSV and use ERPNext's native import workflow for supported records.",
+      "tag": "Reports"
+    },
+    {
+      "title": "Notifications and backups",
+      "description": "See relevant sales, purchases, returns, payments, and backup status. Daily full-site backups include the database, uploaded files, and site configuration.",
+      "tag": "Operations"
+    },
+    {
+      "title": "English and Urdu support",
+      "description": "Store pages support English and Urdu, including right-to-left page layouts.",
+      "tag": "Languages"
+    },
+    {
+      "title": "Employee records",
+      "description": "Keep basic employee information in ERPNext. Payroll is not part of this retail app.",
+      "tag": "Staff"
+    }
+  ],
+  "seo": {
+    "title": "Jameel Shahani Retail POS & ERPNext App | Tech Agenz",
+    "description": "See how Jameel Shahani Retail brings POS billing, inventory, supplier purchases, customer ledgers, and reporting together in an ERPNext retail management app.",
+    "keywords": [
+      "ERPNext retail management",
+      "retail POS software",
+      "retail point of sale",
+      "POS billing system",
+      "retail shop management software",
+      "inventory management",
+      "stock control",
+      "supplier ledger",
+      "customer ledger",
+      "Frappe retail app"
+    ]
+  }
+}

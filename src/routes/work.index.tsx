@@ -15,18 +15,18 @@ export const Route = createFileRoute("/work/")({
       {
         name: "description",
         content:
-          "See Tech Agenz case studies for patient scheduling, legal intake, and business workflow systems.",
+          "Explore software case studies for clinic bookings, legal intake, retail POS billing, ERPNext inventory management, and business workflows.",
       },
       {
         name: "keywords",
         content:
-          "Software House in Pakistan Portfolio, Clinic Management Software, Doctor Appointment Booking System, Legal Tech Portal, Custom Software Development Case Studies",
+          "Software House in Pakistan Portfolio, Clinic Management Software, Doctor Appointment Booking System, Legal Tech Portal, Retail POS Software, ERPNext Retail Management, Inventory Management System, Custom Software Development Case Studies",
       },
       { property: "og:title", content: "Software Projects & Case Studies | Tech Agenz" },
       {
         property: "og:description",
         content:
-          "Case studies for patient scheduling, legal intake, and business workflow systems.",
+          "Case studies for clinic bookings, legal intake, retail POS billing, ERPNext inventory management, and business workflows.",
       },
       { property: "og:url", content: "https://techagenz.com/work" },
       { property: "og:type", content: "website" },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/work/")({
       {
         name: "twitter:description",
         content:
-          "See case studies for patient scheduling, legal intake, and business workflow systems built by Tech Agenz.",
+          "Explore clinic booking, legal intake, retail POS, and ERPNext inventory management case studies by Tech Agenz.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
     ],
@@ -70,8 +70,8 @@ function WorkPortfolioPage() {
                 </h1>
               </div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground">
-                Explore examples of patient scheduling, legal intake, and consultation systems
-                shaped around the people who use them.
+                Explore clinic booking, legal intake, and retail management systems shaped around
+                the people who use them.
               </p>
             </div>
           </div>
@@ -107,11 +107,9 @@ function WorkPortfolioPage() {
             <div className="mb-10 border-t border-border pt-6">
               <h2 className="font-display text-2xl font-semibold sm:text-3xl">Case studies</h2>
               <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-                These examples show how software can support daily work. They cover clinic
-                scheduling and patient updates, plus legal inquiries and consultation workflows.
-                Open a case study to see the problem, the system built to address it, and its key
-                features. Each project has different needs, so these examples are not
-                one-size-fits-all solutions.
+                These case studies cover clinic bookings, legal inquiries, and retail shop
+                operations. Open a project to see the needs it addresses, how the system works, and
+                the features it includes.
               </p>
             </div>
             <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

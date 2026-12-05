@@ -24,6 +24,7 @@ export const Route = createFileRoute("/work/$slug")({
       meta: [
         { title: project.seo?.title || `${project.title} — Case Study | Tech Agenz` },
         { name: "description", content: project.seo?.description || project.formulaSummary },
+        { name: "keywords", content: project.seo?.keywords?.join(", ") || project.tags.join(", ") },
         { property: "og:title", content: project.seo?.title || `${project.title} — Tech Agenz` },
         {
           property: "og:description",
@@ -150,7 +151,7 @@ function CaseStudyDetailPage() {
             </div>
 
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Workflow</p>
+              <h2 className="text-sm font-medium text-muted-foreground">Workflow</h2>
               <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
                 {project.architecture.overview}
               </p>

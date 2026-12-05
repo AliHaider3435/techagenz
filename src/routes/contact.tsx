@@ -230,7 +230,7 @@ function ContactPage() {
                   onSubmit={handleSubmit}
                   className="space-y-4 border-t border-border pt-6 sm:pt-0 sm:border-t-0 sm:border-l sm:pl-8"
                 >
-                  <h3 className="font-display text-xl font-semibold">Send an enquiry</h3>
+                  <h2 className="font-display text-xl font-semibold">Send an enquiry</h2>
                   <p className="text-xs text-muted-foreground">
                     Share the details you are comfortable including. Avoid sending sensitive
                     information.

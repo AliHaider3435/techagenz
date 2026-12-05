@@ -12,6 +12,7 @@ export const projectCategories = [
   "Booking Systems & Automation",
   "Legal Tech",
   "Healthcare",
+  "Retail & ERP Systems",
 ] as const;
 
 export const projects = Object.values(projectModules).sort((a, b) => a.order - b.order);

@@ -168,7 +168,7 @@ function AboutPage() {
               <div className="border-t border-border pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                 <div className="flex items-center gap-3">
                   <Globe className="h-5 w-5 text-muted-foreground" />
-                  <h3 className="font-display text-xl font-medium">How we work</h3>
+                  <h2 className="font-display text-xl font-medium">How we work</h2>
                 </div>
                 <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
                   <p>

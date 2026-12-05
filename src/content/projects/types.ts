@@ -7,6 +7,7 @@ export interface CaseStudyArchitectureStep {
 export interface CaseStudySeo {
   title?: string;
   description?: string;
+  keywords?: string[];
 }
 
 export interface CaseStudy {
