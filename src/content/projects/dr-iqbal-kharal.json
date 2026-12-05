@@ -8,7 +8,7 @@
   "category": "Booking Systems \u0026 Automation",
   "coverImage": "/project-images/dr-iqbal-kharal.webp",
   "tags": ["WhatsApp Cloud API", "Patient Queue", "Node.js", "PostgreSQL", "Docker"],
-  "featuredOnHome": true,
+  "featuredOnHome": false,
   "order": 1,
   "problem": {
     "heading": "Phone bookings and manual schedule changes",

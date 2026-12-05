@@ -18,7 +18,8 @@
     "Customer Ledger",
     "Barcode Labels"
   ],
-  "featuredOnHome": false,
+  "featuredOnHome": true,
+  "homepageOrder": 1,
   "order": 4,
   "problem": {
     "heading": "Everyday shop work, easier to follow",

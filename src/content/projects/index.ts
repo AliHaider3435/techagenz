@@ -28,7 +28,9 @@ export function filterProjectsByCategory(projectsToFilter: CaseStudy[], category
 }
 
 export function getFeaturedHomepageProjects(projectsToFilter: CaseStudy[]): CaseStudy[] {
-  return projectsToFilter.filter((project) => project.featuredOnHome);
+  return projectsToFilter
+    .filter((project) => project.featuredOnHome)
+    .sort((a, b) => (a.homepageOrder ?? a.order) - (b.homepageOrder ?? b.order));
 }
 
 export function getRelatedProjects(slug: string, limit = 2): CaseStudy[] {

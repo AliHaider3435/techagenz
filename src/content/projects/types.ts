@@ -22,6 +22,7 @@ export interface CaseStudy {
   coverImageAlt?: string;
   tags: string[];
   featuredOnHome: boolean;
+  homepageOrder?: number;
   order: number;
   problem: {
     heading: string;
