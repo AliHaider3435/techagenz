@@ -1,0 +1,52 @@
+{
+  "id": "business-data-migration-plan",
+  "title": "Business Data Migration Plan: Move Records Safely",
+  "category": "Custom Software",
+  "readTime": "8 min read",
+  "date": "December 8, 2026",
+  "publishDateIso": "2026-12-08T10:45:00+05:00",
+  "author": "Tech Agenz Engineering Team",
+  "excerpt": "A data migration plan should identify record owners, quality issues, mapping rules, reconciliation checks, and a rollback decision before the new system goes live.",
+  "image": "/blog-images/business-data-migration-plan.webp",
+  "imageAlt": "Team reviewing a data flow diagram and project notes",
+  "keywords": [
+    "business data migration plan",
+    "data migration checklist for software",
+    "legacy system data migration",
+    "database migration planning"
+  ],
+  "keyTakeaways": [
+    "Inventory records and assign an owner for each source.",
+    "Define mappings and validation rules before moving production data.",
+    "Reconcile counts and critical fields, then keep a tested rollback path."
+  ],
+  "content": [
+    "Moving records to a new business application is a process change as well as a technical task. A migration can copy every row and still fail if identifiers, meanings, or relationships are misunderstood. A plan makes those decisions visible before the old system is switched off.",
+    "## Inventory the source data",
+    "List the systems, files, and teams that create or maintain the records in scope. For each dataset, record an owner, approximate size, update frequency, format, and known retention or privacy rules. Identify which records must move, which should remain read-only, and which can be archived.",
+    "Use a safe sample to look for duplicate customers, inconsistent dates, missing identifiers, old codes, and fields that mean different things to different teams. The owner of a record should decide what is correct; a script should not guess at business meaning.",
+    "## Define mappings and transformations",
+    "Create a mapping from every source field to its destination. Document required fields, allowed values, unit conversions, default rules, and how relationships such as customer-to-order or item-to-warehouse are preserved. Record any transformation that changes a value so the result can be explained later.",
+    "Decide how to handle records that cannot be migrated cleanly. Options may include correcting them before cutover, putting them in a review queue, or retaining a controlled archive. Do not silently drop records that users still need for operations or audit.",
+    "## Protect sensitive data",
+    "Limit access to migration files and environments to the people who need it. Use approved storage, avoid placing personal or financial data in shared test fixtures, and define how temporary exports are protected and deleted. Make sure test runs cannot trigger real customer notifications or payments.",
+    "Agree on who approves the migration and how a data incident will be reported. Keep a record of the migration run, version of the script, validation results, and any exceptions that were accepted.",
+    "## Rehearse, reconcile, and plan cutover",
+    "Run the migration in a non-production environment, then repeat it using a process close to the planned cutover. Compare source and destination counts, key totals, relationships, and business-critical samples. Ask end users to verify that the records make sense in their normal workflow.",
+    "Plan how writes to the old system stop, how late changes are captured, when users begin working in the new system, and who makes the go/no-go decision. Define what evidence would trigger a rollback and how the team would restore access to the prior system.",
+    "## Validate after go-live",
+    "Monitor failed imports, missing links, duplicate records, and user-reported inconsistencies. Keep the old source available in a controlled read-only mode for an agreed period when practical. Assign owners to resolve migration exceptions and document when the old system can be retired.",
+    "## Migration checklist",
+    "- Named data owners, sources, scope, and retention requirements",
+    "- Field mappings, validation rules, and exception handling",
+    "- Protected test data and restricted migration access",
+    "- Rehearsal, reconciliation evidence, and business sign-off",
+    "- Cutover, rollback, support, and retirement decisions",
+    "A good migration plan gives the business a way to prove that important records arrived with their meaning intact. Treat reconciliation and ownership as first-class work, not as a final database check."
+  ],
+  "seo": {
+    "title": "Business Data Migration Plan Checklist | Tech Agenz",
+    "description": "Plan a safer software data migration with source inventories, field mappings, data protection, rehearsal, reconciliation, and rollback steps.",
+    "keywords": "business data migration plan, data migration checklist for software, legacy system data migration"
+  }
+}

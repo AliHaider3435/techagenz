@@ -19,22 +19,22 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Tech Agenz | Software & Automation in Pakistan" },
+      { title: "Custom Software Development & AI Automation | Tech Agenz" },
       {
         name: "description",
         content:
-          "Tech Agenz builds custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
+          "Tech Agenz builds custom business software, SaaS products, system integrations, and workflow automation from Pakistan. Explore our work and discuss your project.",
       },
       {
         name: "keywords",
         content:
-          "AI automation services Pakistan, AI agents and workflow automation, generative AI integration, software house in Pakistan, custom software development Pakistan, ERPNext implementation, WhatsApp automation",
+          "custom software development, software development company Pakistan, AI workflow automation, SaaS development, ERPNext implementation, WhatsApp automation",
       },
-      { property: "og:title", content: "Tech Agenz | Software & Automation in Pakistan" },
+      { property: "og:title", content: "Custom Software Development & AI Automation | Tech Agenz" },
       {
         property: "og:description",
         content:
-          "Custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
+          "Custom business software, SaaS products, system integrations, and workflow automation from Pakistan.",
       },
       { property: "og:url", content: "https://techagenz.com/" },
       { property: "og:type", content: "website" },
@@ -46,11 +46,14 @@ export const Route = createFileRoute("/")({
         content: "Tech Agenz — AI Automation & Custom Software Development",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Tech Agenz | Software & Automation in Pakistan" },
+      {
+        name: "twitter:title",
+        content: "Custom Software Development & AI Automation | Tech Agenz",
+      },
       {
         name: "twitter:description",
         content:
-          "Custom software, AI automation, WhatsApp workflows, and digital tools for businesses in Pakistan.",
+          "Custom business software, SaaS products, system integrations, and workflow automation from Pakistan.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {

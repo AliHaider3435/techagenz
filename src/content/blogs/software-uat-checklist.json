@@ -1,0 +1,51 @@
+{
+  "id": "software-uat-checklist",
+  "title": "User Acceptance Testing Checklist for Custom Software",
+  "category": "Custom Software",
+  "readTime": "8 min read",
+  "date": "December 8, 2026",
+  "publishDateIso": "2026-12-08T10:25:00+05:00",
+  "author": "Tech Agenz Engineering Team",
+  "excerpt": "User acceptance testing checks whether real users can complete agreed tasks safely before a software release is approved for production.",
+  "image": "/blog-images/software-uat-checklist.webp",
+  "imageAlt": "Close-up of source code on a laptop used during software testing",
+  "keywords": [
+    "user acceptance testing checklist",
+    "UAT testing for custom software",
+    "software acceptance criteria",
+    "user acceptance test plan"
+  ],
+  "keyTakeaways": [
+    "Test complete user tasks against criteria agreed before the release review.",
+    "Include permissions, realistic data, integrations, and failure cases.",
+    "Record defects and obtain an explicit release decision from an accountable owner."
+  ],
+  "content": [
+    "User acceptance testing (UAT) is a business review of whether software supports the agreed work. It is different from a developer's technical tests: the people who understand the process try realistic tasks and decide whether the release meets its acceptance criteria.",
+    "UAT is easier when the team defines acceptance conditions before the final test window. If success is only discussed after users see the release, teams can confuse a new request with a defect or overlook an important workflow.",
+    "## Prepare the test scope",
+    "Choose the user roles and end-to-end tasks that matter for launch. Include routine cases and important exceptions, such as a missing required value, an unauthorized action, a duplicate submission, or an external service that does not respond. Tie each scenario to a requirement or business outcome.",
+    "Write observable expected results. Instead of 'the invoice screen works', specify what a user can enter, what validation should appear, which record should be created, and what the user sees when the entry is rejected. Keep the criteria understandable to both business reviewers and engineers.",
+    "## Prepare a safe environment and data",
+    "Confirm which version is being tested, where it is hosted, and how to report a problem. Use test accounts with the roles needed for the scenarios and test data that resembles real cases without exposing private customer information. Confirm that test messages, payments, and integrations cannot accidentally reach production customers.",
+    "Check that the environment contains the configuration the business expects to use, including permissions, reference data, pricing or tax rules, and connected services. Record any differences from production so reviewers understand what the test can and cannot prove.",
+    "## Test the whole workflow",
+    "Have users complete tasks from the point where work begins through the resulting record or handoff. Check the normal path, validation, error messages, permissions, and recovery after a failed action. Review keyboard access, mobile layouts, readable labels, and other accessibility needs that are part of the agreed scope.",
+    "For connected systems, verify the direction and timing of updates, how duplicate requests are handled, and what happens when one service is unavailable. Test that users can tell whether an action succeeded; do not rely on a success message if the underlying record was not confirmed.",
+    "## Record defects and decisions",
+    "A useful issue report includes the steps taken, expected result, actual result, test account or role, environment, and any relevant screenshot or log reference. Avoid adding passwords or sensitive personal data to the report. Classify issues by their effect on users and agreed requirements rather than by how easy they are to fix.",
+    "Agree who decides whether an issue blocks release, who verifies a fix, and how regression testing is performed. Keep a record of what was tested, what remains open, accepted limitations, and the person authorizing the release.",
+    "## Before approving production",
+    "- Confirm every critical task has a named reviewer and a recorded result.",
+    "- Re-test fixes and the workflows they could affect.",
+    "- Check access roles, backups, monitoring, and support contacts.",
+    "- Record any known issue, workaround, owner, and review date.",
+    "- Obtain a clear go, no-go, or conditional-go decision.",
+    "UAT cannot prove that software will never fail. It gives the business a structured way to check whether the release is fit for the agreed use, to surface issues while there is time to address them, and to make an informed launch decision."
+  ],
+  "seo": {
+    "title": "User Acceptance Testing Checklist | Tech Agenz",
+    "description": "Use this UAT checklist to test user tasks, permissions, integrations, error handling, accessibility, defect fixes, and release approval.",
+    "keywords": "user acceptance testing checklist, UAT testing for custom software, software acceptance criteria"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "software-discovery-phase",
+  "title": "Software Discovery Phase: What You Should Get Before Build",
+  "category": "Custom Software",
+  "readTime": "8 min read",
+  "date": "December 8, 2026",
+  "publishDateIso": "2026-12-08T10:10:00+05:00",
+  "author": "Tech Agenz Engineering Team",
+  "excerpt": "A useful software discovery phase turns an unclear request into a shared view of users, workflows, integrations, risks, and the next build decision.",
+  "image": "/blog-images/software-discovery-phase.webp",
+  "imageAlt": "Product team discussing workflows and software requirements in an office",
+  "keywords": [
+    "software discovery phase",
+    "software project discovery",
+    "product discovery workshop",
+    "custom software requirements"
+  ],
+  "keyTakeaways": [
+    "Discovery should resolve important decisions, not create documents for their own sake.",
+    "Map current workflows, users, data, integrations, and exceptions.",
+    "Finish with a prioritized next step and visible assumptions."
+  ],
+  "content": [
+    "A software discovery phase is a short, structured effort to understand what should be built and what could change the plan. It is most valuable when a business has a real problem to solve but the users, workflow, integrations, or scope are not yet clear enough for a dependable delivery estimate.",
+    "Discovery is not a guarantee that every uncertainty can be removed. Its purpose is to make the important unknowns visible, test the riskiest assumptions, and give the business enough information to decide whether to build, change direction, or stop.",
+    "## Map the work before designing screens",
+    "Start with the people who perform or receive the process. Ask them to walk through a normal task from beginning to end, then discuss exceptions: missing information, duplicate records, approvals, returns, and workarounds. A simple workflow map can reveal where information is entered twice or where responsibility changes hands.",
+    "Identify the user roles, their permissions, the devices they use, and the decisions they need to make. Distinguish the system that owns each record from systems that only display or copy it. This matters when an application connects to accounting, inventory, customer management, or identity services.",
+    "## Inspect data and integrations",
+    "List the systems involved, available API or import documentation, data owners, and known limits. If migration is likely, inspect a safe sample to understand duplicates, missing fields, identifiers, and historical records. Do not use real sensitive data in a discovery exercise unless the organization's privacy and security approvals allow it.",
+    "For each integration, record what starts an exchange, what information moves, how errors are reported, and which system is authoritative. A feature that depends on a vendor API or manual approval should be estimated with that dependency visible.",
+    "## Turn findings into testable options",
+    "A discovery phase may produce a workflow diagram, role and permission notes, integration map, initial architecture, clickable prototype, prioritized backlog, and open-question list. The useful deliverables depend on the decisions the team needs to make; a large specification is not automatically better.",
+    "Define what a successful first release must let a user do. Turn each high-priority workflow into acceptance criteria that can later be checked. For example, describe what happens when a record is incomplete or an external service is unavailable, rather than documenting only the happy path.",
+    "## Estimate with assumptions in view",
+    "Break the work into parts and state what is included, excluded, and dependent on further investigation. An early range may be more honest than a single precise number. Identify the risks that could change the estimate, such as undocumented integrations, unclear data ownership, or a requirement for a new approval workflow.",
+    "A useful discovery review ends with a decision: proceed with a defined first release, run a focused technical test, gather missing information, or revise the problem. Record who owns each decision and what evidence would change it.",
+    "## Make discovery focused",
+    "Before the work starts, agree on the questions to answer, who can provide access to subject-matter experts, and how findings will be reviewed. Keep the scope time-boxed and prioritize decisions that affect cost, safety, usability, or delivery sequence.",
+    "Discovery has done its job when the business and delivery team can explain the same problem, agree on a realistic next step, and see the main assumptions and risks. It should leave you better prepared to invest, not committed to a build simply because a workshop has taken place."
+  ],
+  "seo": {
+    "title": "Software Discovery Phase: Deliverables | Tech Agenz",
+    "description": "See what a software discovery phase should clarify: users, workflows, integrations, data risks, acceptance criteria, and a practical delivery plan.",
+    "keywords": "software discovery phase, software project discovery, product discovery workshop"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "erpnext-retail-pos-checklist",
+  "title": "ERPNext Retail POS Setup Checklist for a Smoother Go-Live",
+  "category": "Enterprise ERP",
+  "readTime": "8 min read",
+  "date": "December 8, 2026",
+  "publishDateIso": "2026-12-08T10:35:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Prepare product data, opening stock, payment accounts, cashier access, receipts, and daily checks before a retail team switches to an ERPNext POS workflow.",
+  "image": "/blog-images/erpnext-retail-pos-checklist.webp",
+  "imageAlt": "Retail shop interior with clothing and products arranged for sale",
+  "keywords": [
+    "ERPNext retail POS setup",
+    "ERPNext point of sale implementation",
+    "retail inventory setup checklist",
+    "ERPNext stock opening balance"
+  ],
+  "keyTakeaways": [
+    "Clean item and warehouse data before configuring checkout.",
+    "Reconcile opening stock and test each payment method with sample transactions.",
+    "Train staff on returns, end-of-day checks, and what to do when a sale fails."
+  ],
+  "content": [
+    "A retail point-of-sale rollout touches more than the checkout screen. Product records, warehouse quantities, prices, payment accounts, receipts, and staff permissions all affect whether a shop can trust the records after its first day. This checklist is for planning a retail setup in ERPNext; exact settings vary by version and business configuration.",
+    "## Prepare the item catalogue",
+    "Review item names, item codes, units of measure, variants, barcodes, and selling prices before importing or creating records. Decide which fields staff need to search at checkout and how duplicate or discontinued products will be handled. Test barcode scans with the actual scanners and labels that the shop plans to use.",
+    "Remove test records and correct inconsistent units before stock is loaded. A quantity recorded in the wrong unit can create confusing balances even when the checkout process itself is working.",
+    "## Set up warehouses and opening stock",
+    "Confirm which warehouse represents each shop or storage location and who can move stock between them. Count physical quantities close to the agreed cutover date, record how differences will be reviewed, and reconcile opening balances before routine transactions begin.",
+    "Test a delivery, a stock adjustment, and a warehouse transfer with sample items. Confirm that authorized staff can find the resulting stock ledger entries and understand which record explains a change in quantity.",
+    "## Check pricing, taxes, and payment accounts",
+    "Review price lists, applicable taxes, and any customer-specific pricing with the people accountable for them. Test the payment methods the business has configured, including the correct cash or bank account, and verify how the transaction appears in the corresponding ERPNext records.",
+    "Do not assume that a button or label proves an accounting flow is configured correctly. Use test transactions, compare the invoice and payment entries, and have the business owner confirm the expected posting before live use.",
+    "## Limit access and test checkout",
+    "Create roles for the work people actually perform. A cashier may need to create a sale and print a receipt without being able to change accounting settings or review unrelated customer records. Test both allowed and denied actions using separate accounts.",
+    "Walk through a sale from product search or barcode scan to invoice, payment, and printed receipt. Then test a void, return, or credit workflow using the approach configured for the shop. Check that the receipt clearly shows the details staff and customers need, and that a failed or repeated submission does not silently create duplicate transactions.",
+    "## Prepare staff and daily checks",
+    "Give staff a short practice period using sample products and realistic scenarios. Explain what to do when an item cannot be found, a barcode is unreadable, a payment is declined, or a customer requests a return. Keep an escalation contact available for the first live shifts.",
+    "Define opening and closing checks: cash or bank reconciliation, unresolved invoices, stock exceptions, and the reports the owner reviews. Confirm that backups are scheduled and that someone knows how to check their status. A backup should be part of an operational plan, not an assumption.",
+    "## Before the first live sale",
+    "- Verify item codes, barcodes, units, prices, and tax settings.",
+    "- Reconcile opening stock by the correct warehouse.",
+    "- Confirm cashier roles and payment-account mappings.",
+    "- Test receipts, returns, and end-of-day reconciliation.",
+    "- Document support contacts, backup checks, and cutover decisions.",
+    "A staged go-live is easier to troubleshoot than changing every workflow at once. Start with a defined shop or team, review the first transactions with the people responsible for inventory and accounts, and expand only after the records match the expected business process."
+  ],
+  "seo": {
+    "title": "ERPNext Retail POS Setup Checklist | Tech Agenz",
+    "description": "Plan an ERPNext retail POS go-live with checks for item data, barcodes, opening stock, warehouses, payment accounts, staff roles, and receipts.",
+    "keywords": "ERPNext retail POS setup, ERPNext point of sale implementation, retail inventory setup checklist"
+  }
+}
