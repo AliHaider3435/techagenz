@@ -1,0 +1,42 @@
+﻿{
+  "id": "erpnext-solar-business-pakistan",
+  "title": "Is ERPNext Suitable for Solar Installers in Pakistan?",
+  "category": "Industry Solutions",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T14:30:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Solar businesses can evaluate ERPNext for equipment inventory, quotations, project purchasing, installation milestones, service cases, and customer collections.",
+  "image": "/blog-images/field-service-scheduling-software.webp",
+  "imageAlt": "Field technicians coordinating a service installation",
+  "keywords": [
+    "ERPNext for solar companies Pakistan",
+    "solar installation business software",
+    "solar project inventory management",
+    "ERP for solar EPC companies"
+  ],
+  "keyTakeaways": [
+    "Model a solar job from lead and quotation through procurement, installation, and after-sales service.",
+    "Track serial numbers, warranties, stock, and project costs only with clear data ownership.",
+    "Test customer payment and service workflows before rolling them out across teams."
+  ],
+  "content": [
+    "Solar installers often coordinate sales, site surveys, equipment purchasing, field teams, installation projects, customer payments, and service requests. ERPNext may help connect some of these processes, but the fit depends on how the business handles projects and what its existing tools already do.",
+    "## Which solar workflows should be mapped?",
+    "Draw the steps from customer enquiry and site assessment to quotation, order, procurement, installation, commissioning, and after-sales service. Identify the owner of each handoff and the records needed to complete it. Include a realistic change such as a delayed delivery or revised system specification.",
+    "## How should equipment and project costs be tracked?",
+    "Define item codes, units, warehouses, and the level of serial or warranty detail that is operationally useful. Decide how equipment reserved for a project differs from general stock. Finance and operations should agree how purchases, labour, travel, and approved variations are assigned to a job.",
+    "Test a project from order through stock issue and installation completion. Compare the project record to supplier documents and actual equipment used; do not rely on planned quantities alone.",
+    "## Can the system support collections and service?",
+    "Map payment milestones and outstanding balances using the business's approved finance process. Test receipts, partial payments, changes, and reconciliation. For service, define how teams record a fault, assign a technician, document work, and escalate a warranty question.",
+    "Customer contracts and local energy rules should be reviewed by qualified advisers. A software workflow does not establish regulatory compliance or technical safety.",
+    "## How should rollout begin?",
+    "Pilot with one team or a limited project type. Train sales, purchasing, finance, and field staff on the parts they use, then review data quality and completion time. Expand only after project records and accounting outputs reconcile.",
+    "An ERP for a solar EPC company should make project ownership and material movement clearer. Validate those outcomes in a small pilot before adding complex custom features."
+  ],
+  "seo": {
+    "title": "ERPNext for Solar Companies in Pakistan: Workflow Guide",
+    "description": "Evaluate ERPNext for solar installers and EPC companies, including quotations, equipment stock, project costs, field installation, collections, and service.",
+    "keywords": "ERPNext for solar companies Pakistan, solar installation software, solar project inventory management"
+  }
+}

@@ -1,0 +1,43 @@
+﻿{
+  "id": "migrate-sage-to-erpnext",
+  "title": "How to Migrate from Sage to ERPNext Without Losing Control of Your Data",
+  "category": "Enterprise ERP",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T11:15:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "A Sage-to-ERPNext migration should start with a record inventory, agreed opening balances, field mapping, test imports, and a reconciled cutover.",
+  "image": "/blog-images/business-data-migration-plan.webp",
+  "imageAlt": "A team planning data migration and reviewing source records",
+  "keywords": [
+    "Sage to ERPNext migration",
+    "migrate Sage data to ERPNext",
+    "Sage ERP data migration checklist",
+    "ERPNext migration planning"
+  ],
+  "keyTakeaways": [
+    "Decide which Sage records and history the business actually needs in ERPNext.",
+    "Map fields and reconcile accounting and stock data in repeated test runs.",
+    "Agree on a cutover window, sign-off owners, and a fallback before going live."
+  ],
+  "content": [
+    "A safe Sage-to-ERPNext migration is a controlled business project, not just a file import. Start by deciding which records must move, how their meaning maps to ERPNext, and how the team will prove that key balances and relationships are correct before users switch systems.",
+    "## Which Sage data should you migrate?",
+    "Inventory the Sage products, versions, companies, modules, and connected spreadsheets in use. List customers, suppliers, chart of accounts, open invoices, payments, stock, and any operational records that users need after cutover. Historical transactions may be migrated, summarized, or kept in a read-only archive depending on reporting and audit needs.",
+    "Ask finance and operations owners to approve the scope. Do not assume every old field has a direct equivalent or that importing all available history is automatically useful.",
+    "## How do you map and clean records?",
+    "Create a field mapping that explains source, destination, required format, transformation, and validation rule. Standardize account codes, item units, dates, tax settings, and identifiers before import. Decide how duplicate contacts, inactive items, missing references, and unusual balances will be resolved.",
+    "Keep a protected copy of source exports and restrict access to migration files. Use realistic but controlled test data, and ensure test runs cannot send actual invoices or notifications.",
+    "## How should you test a Sage migration?",
+    "Run a trial import in a non-production environment. Compare record counts, trial balance totals, open customer and supplier items, stock quantities, and selected transaction histories. Ask end users to verify that records make sense in their regular workflows, not only that the import reported success.",
+    "Repeat the rehearsal after corrections. Record issues, owners, and accepted exceptions so that the final migration can be reviewed and reproduced.",
+    "## What belongs in the cutover plan?",
+    "Choose when Sage becomes read-only, how late transactions will be captured, who approves final balances, and when ERPNext becomes the working system. Define go/no-go checks, support contacts, and a rollback decision before the cutover window begins.",
+    "The best Sage-to-ERPNext migration is one the business can reconcile and explain. Keep the old data available under controlled access until the agreed retention and verification period ends."
+  ],
+  "seo": {
+    "title": "Sage to ERPNext Migration: Data and Cutover Checklist",
+    "description": "Plan a Sage-to-ERPNext migration with practical guidance on data scope, field mapping, test imports, balance reconciliation, and cutover.",
+    "keywords": "Sage to ERPNext migration, migrate Sage data to ERPNext, ERPNext data migration checklist"
+  }
+}

@@ -1,0 +1,42 @@
+﻿{
+  "id": "erpnext-manufacturing-pakistan",
+  "title": "ERPNext for Manufacturing in Pakistan: What Should You Configure First?",
+  "category": "Industry Solutions",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T12:30:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Start an ERPNext manufacturing rollout with accurate item masters, bills of materials, work centres, stock controls, costing rules, and a tested production workflow.",
+  "image": "/blog-images/inventory-errors-stockouts.webp",
+  "imageAlt": "Inventory and production planning for a manufacturing business",
+  "keywords": [
+    "ERPNext for manufacturing Pakistan",
+    "ERPNext manufacturing setup",
+    "manufacturing ERP software Pakistan",
+    "ERPNext bill of materials and work orders"
+  ],
+  "keyTakeaways": [
+    "Model one representative product and production route before loading the full catalogue.",
+    "Agree on units, scrap, subcontracting, and costing rules with production and finance.",
+    "Test stock and accounting outcomes from material issue through finished goods."
+  ],
+  "content": [
+    "ERPNext can support manufacturing workflows, but it does not make production data accurate by itself. A Pakistani factory should first map how materials become finished goods, who records each step, and which stock and cost figures management needs to trust.",
+    "## What should be configured first?",
+    "Clean item codes, units of measure, warehouses, and supplier records. Build a bill of materials for a representative product and confirm component quantities, operation steps, expected output, and approved alternatives with production staff. Configure work centres only when the team can describe how capacity and work are actually tracked.",
+    "Avoid importing every product before validating the model. A small end-to-end example reveals missing units, unrealistic scrap assumptions, and unclear ownership earlier.",
+    "## How should costing be planned?",
+    "Decide how the business wants to record material, labour, overhead, scrap, rework, and subcontracting. The right method depends on the factory's process and accounting policies. Have finance approve how production transactions affect valuation and reports before a live order is created.",
+    "Run a test order from material availability to production completion. Compare planned and actual quantities, stock ledger entries, and resulting costs, then investigate differences with the people who record shop-floor activity.",
+    "## Can ERPNext track quality and production problems?",
+    "Quality checks and rejection records can be part of a defined process, but staff need clear inspection points and responsibility. Decide what evidence is required for incoming material, in-process checks, and finished goods. Use representative exceptions such as short supply, rejected output, or a production hold in user testing.",
+    "## How can a factory reduce rollout risk?",
+    "Start with one product family, line, or location and measure data completeness, transaction accuracy, and user adoption. Train supervisors and operators using the work they perform each shift. Expand only after finance and production agree that reports match the actual process.",
+    "ERPNext manufacturing setup is most effective when standard workflows are used where they fit and custom changes are justified by a documented need. Confirm the current version's capabilities with a provider before finalizing a design."
+  ],
+  "seo": {
+    "title": "ERPNext for Manufacturing in Pakistan: Setup Guide",
+    "description": "Plan ERPNext manufacturing configuration for a Pakistani factory, from bills of materials and work orders to costing, stock, quality, and rollout.",
+    "keywords": "ERPNext for manufacturing Pakistan, ERPNext manufacturing setup, manufacturing ERP software Pakistan"
+  }
+}

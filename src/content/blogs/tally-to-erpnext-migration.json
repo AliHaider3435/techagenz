@@ -1,0 +1,43 @@
+﻿{
+  "id": "tally-to-erpnext-migration",
+  "title": "Moving from Tally to ERPNext: A Practical Migration Checklist",
+  "category": "Enterprise ERP",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T11:30:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Plan a Tally-to-ERPNext move by agreeing on company scope, masters, opening balances, open transactions, tax settings, and reconciliation evidence.",
+  "image": "/blog-images/cloud-migration-services-software-house.webp",
+  "imageAlt": "Planning a migration between business software systems",
+  "keywords": [
+    "Tally to ERPNext migration",
+    "migrate from Tally to ERPNext",
+    "Tally data migration checklist",
+    "ERPNext for Pakistan businesses"
+  ],
+  "keyTakeaways": [
+    "Inventory each company and data source before deciding what will move.",
+    "Validate accounting masters, opening balances, inventory, and open items with owners.",
+    "Test reports and daily workflows before choosing the final cutover date."
+  ],
+  "content": [
+    "Moving from Tally to ERPNext works best when finance and operations agree on the target process before data is exported. A migration must preserve the information people rely on, while also correcting inconsistent records that would otherwise carry into the new system.",
+    "## What should be included in the migration?",
+    "List every company, Tally installation, spreadsheet, and supporting record in scope. Identify the chart of accounts, cost centres, customers, suppliers, items, warehouses, opening balances, open invoices, and transactions that teams need to continue their work. Decide separately whether older closed periods need to be imported or retained in an archive.",
+    "For businesses with multiple entities, agree on company boundaries, currencies, intercompany activity, and reporting needs before mapping data. These decisions affect the structure of the destination system.",
+    "## How do you prepare Tally data?",
+    "Review duplicate ledgers, item naming, units, account groups, tax classifications, and inactive records. Create a mapping document that says how each source value will appear in ERPNext and who approves the result. Never guess at accounting meaning based on a label alone.",
+    "Protect exports that contain personal or financial data. Use a staging environment for test imports and limit access to the people carrying out the migration.",
+    "## How can you confirm the migration is correct?",
+    "Reconcile the trial balance and key account totals at the agreed cutover date. Compare outstanding receivables and payables, stock by warehouse, and samples of important transactions. Have the responsible finance and operations users verify the resulting reports and complete everyday tasks in ERPNext.",
+    "Document exceptions such as records that were intentionally excluded or combined. Repeat the test after fixes, and retain evidence of the final sign-off.",
+    "## When should a business switch?",
+    "Cut over only after data checks pass, users have practiced their workflows, access is ready, and someone owns the go/no-go decision. Agree when Tally becomes read-only, how late entries will be handled, and what conditions would trigger a rollback or delayed launch.",
+    "A Tally-to-ERPNext migration is complete when the team can operate and reconcile the new systemâ€”not simply when the import finishes."
+  ],
+  "seo": {
+    "title": "Tally to ERPNext Migration Checklist for Businesses",
+    "description": "Learn how to plan a Tally-to-ERPNext migration, prepare accounting and stock records, validate balances, and organize a safe cutover.",
+    "keywords": "Tally to ERPNext migration, migrate from Tally to ERPNext, Tally data migration checklist"
+  }
+}

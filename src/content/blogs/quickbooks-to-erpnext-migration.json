@@ -1,0 +1,43 @@
+﻿{
+  "id": "quickbooks-to-erpnext-migration",
+  "title": "QuickBooks to ERPNext Migration: What to Move and How to Test It",
+  "category": "Enterprise ERP",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T11:45:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Before moving from QuickBooks to ERPNext, decide how to handle ledgers, open invoices, contacts, inventory, history, and reconciliation.",
+  "image": "/blog-images/business-data-migration-plan.webp",
+  "imageAlt": "Reviewing a checklist for business data migration",
+  "keywords": [
+    "QuickBooks to ERPNext migration",
+    "move QuickBooks data to ERPNext",
+    "QuickBooks ERP migration",
+    "ERPNext accounting migration"
+  ],
+  "keyTakeaways": [
+    "Choose a migration scope that supports real reporting and operational needs.",
+    "Map accounts, customers, suppliers, items, and open transactions before importing.",
+    "Reconcile finance and inventory with business owners before switching."
+  ],
+  "content": [
+    "A QuickBooks-to-ERPNext migration needs a clear answer to one question first: what must the business be able to do on day one? That answer determines whether to move only opening balances and open items, selected transaction history, or a wider dataset.",
+    "## Which QuickBooks records should move?",
+    "Inventory the company files, chart of accounts, customers, suppliers, products or services, invoices, bills, payments, and inventory records you use. Identify records needed for open work and routine reporting. Keep older closed periods in a controlled archive if importing them would add cost without improving business use or required reporting.",
+    "Confirm how currencies, tax codes, account groups, and tracking categories will map to the destination. A field with a similar name may not have the same accounting behavior.",
+    "## How do you prepare the data?",
+    "Clean duplicates, standardize names and codes, resolve inactive accounts, and identify missing links between records. Build a mapping sheet with a rule and an owner for each important field. Have the finance lead approve the target chart of accounts and opening balances before import.",
+    "Protect exports and use a test environment. Do not expose production customer or financial information to unnecessary users or unapproved third-party tools.",
+    "## What should the test migration prove?",
+    "Compare source and destination trial balances at the same date, outstanding invoices and bills, selected payment histories, and inventory totals if stock is in scope. Then have staff perform realistic tasks such as creating an invoice, receiving stock, or reviewing an aged receivables report.",
+    "Log any mismatch, investigate its cause, and repeat the import after changes. Keep reconciliation evidence and a list of approved exceptions for the final sign-off.",
+    "## How do you avoid a difficult cutover?",
+    "Set a freeze or read-only point for QuickBooks, define how late transactions will be captured, and assign the person authorized to approve go-live. Provide users with role-based access and short task-based training. Agree on support availability and a fallback plan before the switch.",
+    "A successful migration gives the business confidence in its opening position and lets staff complete essential work in ERPNext. Treat the first reconciliation as a release gate, not a task to postpone until after launch."
+  ],
+  "seo": {
+    "title": "QuickBooks to ERPNext Migration: A Practical Guide",
+    "description": "Plan a QuickBooks-to-ERPNext migration with advice on data scope, account mapping, open transactions, testing, reconciliation, and cutover.",
+    "keywords": "QuickBooks to ERPNext migration, move QuickBooks data to ERPNext, ERPNext accounting migration"
+  }
+}

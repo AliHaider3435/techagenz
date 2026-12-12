@@ -1,0 +1,42 @@
+﻿{
+  "id": "erpnext-multi-company-accounting",
+  "title": "How to Manage Multiple Companies in ERPNext",
+  "category": "Enterprise ERP",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T14:45:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "A multi-company ERPNext setup needs deliberate decisions about legal entities, charts of accounts, permissions, currencies, intercompany activity, and consolidated reporting.",
+  "image": "/blog-images/multi-location-business-software.webp",
+  "imageAlt": "Coordinating records across multiple business locations",
+  "keywords": [
+    "ERPNext multi company accounting",
+    "multiple companies in ERPNext",
+    "ERPNext intercompany transactions",
+    "multi-entity ERP system"
+  ],
+  "keyTakeaways": [
+    "Confirm legal-entity boundaries and accounting policies before creating company records.",
+    "Design permissions and intercompany processes around real responsibilities.",
+    "Test currency, reporting, and reconciliation with finance before production."
+  ],
+  "content": [
+    "ERPNext supports business structures that can include more than one company, but a multi-company setup is not simply a way to combine all books. Each legal entity has its own responsibilities, accounting rules, approvals, and reporting needs. Confirm those boundaries with finance and qualified local advisers before configuration.",
+    "## What should be decided for each company?",
+    "Document each entity's currency, fiscal calendar, chart of accounts, tax setup, bank accounts, warehouses, users, and reporting requirements. Decide which master records can be shared and which need entity-specific ownership. A shared item or customer record should not accidentally grant broader access than intended.",
+    "Where entities operate in different jurisdictions, confirm local accounting and tax requirements separately. Do not copy one entity's configuration to another without review.",
+    "## How should access be controlled?",
+    "Map roles to actual job duties. A finance user may need access to one company's ledgers but not another entity's payroll or customer details. Test allowed and denied actions using separate accounts and review access when staff responsibilities change.",
+    "## How do intercompany transactions work?",
+    "Describe how one entity sells to or pays another, who approves the transaction, and how both sides reconcile it. Test a representative transaction and confirm the resulting entries on both sides, including taxes, currencies, and settlement steps where applicable.",
+    "Ask finance to define how consolidation or group-level reporting is prepared. Confirm which reports are native to your installed version and which require an approved reporting process.",
+    "## How can a group roll this out safely?",
+    "Start with one entity or a limited transaction type. Verify opening balances, permissions, intercompany records, and management reports before onboarding more companies. Keep a documented process for closing periods and resolving mismatches.",
+    "A multi-entity ERP setup should reflect the group's legal and operational structure. Get finance ownership of the design and test cross-company scenarios before relying on consolidated numbers."
+  ],
+  "seo": {
+    "title": "ERPNext Multi-Company Accounting: Setup Questions",
+    "description": "Plan ERPNext for multiple companies with guidance on entity structure, accounts, permissions, intercompany transactions, currencies, and reporting.",
+    "keywords": "ERPNext multi company accounting, multiple companies in ERPNext, ERPNext intercompany transactions"
+  }
+}

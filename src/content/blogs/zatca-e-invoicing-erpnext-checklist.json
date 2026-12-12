@@ -1,0 +1,41 @@
+﻿{
+  "id": "zatca-e-invoicing-erpnext-checklist",
+  "title": "ZATCA E-Invoicing with ERPNext: Questions to Resolve Before Go-Live",
+  "category": "Industry Solutions",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T14:00:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "Before connecting ERPNext to Saudi e-invoicing processes, verify the current ZATCA requirements, business applicability, technical setup, and error-handling responsibilities.",
+  "image": "/blog-images/business-application-security-audit.webp",
+  "imageAlt": "Compliance and security checks for business software",
+  "keywords": [
+    "ZATCA e-invoicing ERPNext",
+    "ERPNext Saudi Arabia e-invoice integration",
+    "ZATCA compliance ERP system",
+    "Saudi Arabia e-invoicing readiness"
+  ],
+  "keyTakeaways": [
+    "Use current ZATCA guidance to determine the requirements that apply to your business.",
+    "Validate invoice data and integration behavior with the responsible finance and technical teams.",
+    "Document credentials, acknowledgements, error handling, retention, and support ownership."
+  ],
+  "content": [
+    "Businesses in Saudi Arabia evaluating ERPNext for e-invoicing should confirm their obligations and technical requirements from current ZATCA guidance. Requirements can depend on the business and the applicable phase; this article is a readiness checklist, not tax or legal advice.",
+    "## Which requirements apply to the business?",
+    "Have a qualified local tax adviser confirm the entity's status, required timelines, invoice scenarios, and records to retain. Identify whether the system must handle the business's specific document types and integrations. Do not copy another company's configuration without checking that its circumstances match yours.",
+    "## What invoice information should be checked?",
+    "Review company and registration details, customer records, item descriptions, tax treatment, invoice references, and the approvals used in your process. Assign finance owners to confirm the accuracy and source of each field. Define how corrections and cancellations are reviewed and recorded.",
+    "## How do you test an ERPNext connector?",
+    "Confirm the connector's compatibility with the deployed ERPNext version and that the implementation approach follows the applicable official specifications. Test in an authorized environment with cases for valid documents, missing data, rejected responses, retries, and service outages.",
+    "Verify that credentials are not exposed in logs or shared accounts. Limit production access by role and document who can approve a correction or resubmission.",
+    "## What should happen when a submission fails?",
+    "Define how users see a failure, who investigates it, whether the transaction can be retried, and how duplicate submissions are prevented. Reconcile system status with the finance records and retain the evidence required by the business and applicable rules.",
+    "Before go-live, get finance, technical, and adviser sign-off on the tested process. Confirm who maintains the integration as software versions or official requirements change."
+  ],
+  "seo": {
+    "title": "ZATCA E-Invoicing with ERPNext: Go-Live Checklist",
+    "description": "Prepare ERPNext for Saudi e-invoicing with checks for ZATCA requirements, invoice data, integration testing, security, and failed submissions.",
+    "keywords": "ZATCA e-invoicing ERPNext, ERPNext Saudi Arabia integration, ZATCA compliance ERP"
+  }
+}

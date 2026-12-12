@@ -1,0 +1,43 @@
+﻿{
+  "id": "erpnext-version-upgrade-checklist",
+  "title": "How to Upgrade ERPNext Safely: A Version Upgrade Checklist",
+  "category": "Enterprise ERP",
+  "readTime": "3 min read",
+  "date": "December 12, 2026",
+  "publishDateIso": "2026-12-12T12:00:00+05:00",
+  "author": "Tech Agenz ERP Team",
+  "excerpt": "A safe ERPNext upgrade starts with a supported upgrade path, app compatibility checks, a verified backup, a staging rehearsal, and user acceptance testing.",
+  "image": "/blog-images/legacy-software-modernization-services.webp",
+  "imageAlt": "Planning a software upgrade and modernization project",
+  "keywords": [
+    "ERPNext version upgrade checklist",
+    "ERPNext upgrade planning",
+    "upgrade ERPNext safely",
+    "ERPNext custom app compatibility"
+  ],
+  "keyTakeaways": [
+    "Confirm the supported upgrade path for your current and target versions.",
+    "Test custom apps, integrations, reports, and backups in a staging environment.",
+    "Schedule the release around business operations and define rollback criteria."
+  ],
+  "content": [
+    "An ERPNext upgrade should be planned like a production software release. The exact upgrade steps depend on the versions, hosting setup, installed apps, and customizations involved, so confirm the supported path in the current official documentation before scheduling work.",
+    "## What should you check before upgrading?",
+    "Record the current ERPNext and Frappe versions, installed apps, custom code, integrations, background jobs, and any infrastructure changes. Identify business-critical workflows and reports, then check whether each dependency supports the target version. Do not assume a custom app or integration will continue working unchanged.",
+    "Review release notes for changes that could affect permissions, accounting, stock, manufacturing, or APIs you rely on. Ask the responsible provider to explain any required intermediate upgrade steps.",
+    "## How do you test an upgrade?",
+    "Take a backup and verify that it can be restored. Upgrade a staging copy that resembles production, then test sign-in, permissions, essential transactions, integrations, custom reports, print formats, and scheduled jobs. Ask users from finance and operations to complete representative tasks and report unexpected behavior.",
+    "Record test results and resolve blockers before repeating the rehearsal. A backup that has never been restored is not a proven recovery plan.",
+    "## How do you schedule the production change?",
+    "Choose a maintenance window, notify affected users, pause or manage transactions as needed, and confirm who can approve the change. Define monitoring checks and the conditions for rolling back or postponing the release. Make sure support is available during the first business cycle after the upgrade.",
+    "Keep the old and new version details, backup location, runbook, and escalation contacts accessible to the people responsible for recovery. The details should match the hosting arrangement.",
+    "## Is it safe to skip a version?",
+    "Do not decide based on a generic rule. Check the official upgrade guidance for your exact starting version, target version, and installed apps. If the supported path requires intermediate steps, plan and test each one rather than improvising in production.",
+    "A controlled ERPNext upgrade protects business continuity by testing the whole systemâ€”not only the update command. Use qualified support for production changes when your team does not own the platform operations."
+  ],
+  "seo": {
+    "title": "ERPNext Upgrade Checklist: Plan a Safe Version Upgrade",
+    "description": "Use this ERPNext upgrade checklist to verify version paths, app compatibility, backups, staging tests, user acceptance, and rollback planning.",
+    "keywords": "ERPNext version upgrade checklist, ERPNext upgrade planning, upgrade ERPNext safely"
+  }
+}
