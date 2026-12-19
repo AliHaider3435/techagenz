@@ -34,11 +34,6 @@ export const Route = createFileRoute("/contact")({
           "Contact Tech Agenz to discuss custom software, AI automation, WhatsApp workflows, or ERPNext.",
       },
       {
-        name: "keywords",
-        content:
-          "Contact Software House Pakistan, Hire Developers Pakistan, AI Automation Consultation, ERPNext Implementation Pakistan, Custom Software Inquiry",
-      },
-      {
         property: "og:title",
         content: "Contact Tech Agenz | Software Projects",
       },
@@ -108,6 +103,13 @@ function ContactPage() {
       setEmailNotification(result.emailNotification);
       setStatus("sent");
       setFormData({ name: "", email: "", company: "", message: "" });
+      if (typeof window !== "undefined" && "gtag" in window) {
+        (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+          "event",
+          "contact_form_submit",
+          { form_location: "contact_page" },
+        );
+      }
     } catch (error) {
       setStatus("error");
       setErrorMessage(

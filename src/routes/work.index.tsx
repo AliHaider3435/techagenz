@@ -17,11 +17,6 @@ export const Route = createFileRoute("/work/")({
         content:
           "Explore software case studies for clinic bookings, legal intake, retail POS billing, ERPNext inventory management, and business workflows.",
       },
-      {
-        name: "keywords",
-        content:
-          "Software House in Pakistan Portfolio, Clinic Management Software, Doctor Appointment Booking System, Legal Tech Portal, Retail POS Software, ERPNext Retail Management, Inventory Management System, Custom Software Development Case Studies",
-      },
       { property: "og:title", content: "Software Projects & Case Studies | Tech Agenz" },
       {
         property: "og:description",

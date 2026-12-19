@@ -24,7 +24,6 @@ export const Route = createFileRoute("/work/$slug")({
       meta: [
         { title: project.seo?.title || `${project.title} — Case Study | Tech Agenz` },
         { name: "description", content: project.seo?.description || project.formulaSummary },
-        { name: "keywords", content: project.seo?.keywords?.join(", ") || project.tags.join(", ") },
         { property: "og:title", content: project.seo?.title || `${project.title} — Tech Agenz` },
         {
           property: "og:description",

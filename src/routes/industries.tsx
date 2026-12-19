@@ -157,11 +157,6 @@ export const Route = createFileRoute("/industries")({
         content:
           "Explore software and automation for healthcare, legal, education, retail, professional services, and startups.",
       },
-      {
-        name: "keywords",
-        content:
-          "Healthcare Software Development, Legal Tech Portals, E-commerce Automation, SaaS Development Company, Business Process Automation, AI Solutions for Business",
-      },
       { property: "og:title", content: "Industries We Serve | Tech Agenz" },
       {
         property: "og:description",

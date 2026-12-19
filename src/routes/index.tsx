@@ -19,16 +19,11 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Custom Software Development & AI Automation | Tech Agenz" },
+      { title: "ERPNext, Custom Software & AI Automation Company | Tech Agenz" },
       {
         name: "description",
         content:
-          "Tech Agenz builds custom business software, SaaS products, system integrations, and workflow automation from Pakistan. Explore our work and discuss your project.",
-      },
-      {
-        name: "keywords",
-        content:
-          "custom software development, software development company Pakistan, AI workflow automation, SaaS development, ERPNext implementation, WhatsApp automation",
+          "Tech Agenz builds custom business software, SaaS products, ERPNext systems, and AI workflow automation for businesses worldwide.",
       },
       { property: "og:title", content: "Custom Software Development & AI Automation | Tech Agenz" },
       {
@@ -90,7 +85,7 @@ function Hero() {
     <section id="home" className="px-5 pb-20 pt-28 sm:px-8 sm:pb-24 sm:pt-36">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-muted-foreground">Software house in Pakistan</p>
+          <p className="text-sm font-medium text-muted-foreground">Tech Agenz Software</p>
           <h1 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[1.04]">
             Software built around business needs
           </h1>
@@ -143,7 +138,8 @@ function Services() {
           {homeServices.map((service) => (
             <Link
               key={service.title}
-              to="/services"
+              to="/services/$slug"
+              params={{ slug: service.id }}
               className="group border-t border-border py-6 transition-colors hover:border-brand"
             >
               <h3 className="font-display text-xl font-bold tracking-tight transition-colors group-hover:text-brand sm:text-2xl">

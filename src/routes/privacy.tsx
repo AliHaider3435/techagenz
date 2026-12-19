@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Lock, Eye, FileText, CheckCircle2, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Eye, FileText, CheckCircle2, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -127,61 +127,6 @@ function PrivacyPolicyPage() {
                 </div>
               </div>
 
-              {/* Google AdSense & Cookies */}
-              <div className="border-y border-border py-6 sm:py-8">
-                <h2 className="font-display text-2xl font-bold text-foreground flex items-center gap-2">
-                  <Lock className="h-5 w-5 text-brand" /> 3. Google AdSense & Third-Party
-                  Advertising
-                </h2>
-                <p className="mt-3 text-muted-foreground leading-relaxed">
-                  Tech Agenz participates in the <strong>Google AdSense</strong> publisher network
-                  to display relevant advertisements across our educational engineering blog. As
-                  part of this program:
-                </p>
-                <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Third-Party Vendor Cookies:</strong> Google and other ad vendors may
-                      use cookies to show ads based on your visits to this site or other sites.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                    <span>
-                      <strong>DoubleClick / DART Cookies:</strong> Google and its partners may use
-                      ad cookies to show ads based on your visits to this site or other sites.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Opting Out of Personalized Advertising:</strong> You can turn off
-                      personalized ads by visiting the{" "}
-                      <a
-                        href="https://www.google.com/settings/ads"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-brand underline hover:text-brand/80"
-                      >
-                        Google Ads Settings
-                      </a>
-                      . Alternatively, you can opt out of a third-party vendor&rsquo;s use of
-                      cookies for personalized advertising by visiting{" "}
-                      <a
-                        href="https://www.aboutads.info"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-brand underline hover:text-brand/80"
-                      >
-                        www.aboutads.info
-                      </a>
-                      .
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
               {/* Cookies & Tracking Technologies */}
               <div>
                 <h2 className="font-display text-2xl font-bold text-foreground">
@@ -202,12 +147,6 @@ function PrivacyPolicyPage() {
                     <h3 className="font-semibold text-foreground text-sm">Analytics Cookies</h3>
                     <p className="mt-1 text-xs text-muted-foreground">
                       Site-use data measured with Vercel Web Analytics and Speed Insights.
-                    </p>
-                  </div>
-                  <div className="border-t border-border pt-4">
-                    <h3 className="font-semibold text-foreground text-sm">Advertising Cookies</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Used by Google AdSense to manage ads.
                     </p>
                   </div>
                   <div className="border-t border-border pt-4">
@@ -320,7 +259,7 @@ function PrivacyPolicyPage() {
                   9. Privacy Contact
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                  If you have questions or requests about this policy or Google AdSense, contact us:
+                  If you have questions or requests about this policy, contact us:
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
                   <div className="flex items-center gap-2 text-foreground">

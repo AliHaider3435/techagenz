@@ -11,6 +11,7 @@ export interface BlogPost {
   readTime: string;
   date: string;
   publishDateIso: string;
+  dateModified?: string;
   author: string;
   excerpt: string;
   image: string;

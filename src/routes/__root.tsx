@@ -82,7 +82,8 @@ const localBusinessSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Tech Agenz",
-  alternateName: "TechAgenz",
+  alternateName: ["TechAgenz", "Tech Agenz", "Tech Agenz Software"],
+  areaServed: "Worldwide",
   url: "https://techagenz.com",
   logo: "https://techagenz.com/logo.webp",
   image: "https://techagenz.com/og-image.jpg",
@@ -132,11 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {
-        name: "google-adsense-account",
-        content: "ca-pub-2324408013770466",
-      },
-      { title: "Tech Agenz | Custom Software and Automation" },
+      { title: "ERPNext, Custom Software & AI Automation Company | Tech Agenz" },
       {
         name: "description",
         content:
@@ -144,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Tech Agenz" },
       { property: "og:site_name", content: "Tech Agenz" },
-      { property: "og:title", content: "Tech Agenz | Custom Software and Automation" },
+      { property: "og:title", content: "ERPNext, Custom Software & AI Automation Company | Tech Agenz" },
       {
         property: "og:description",
         content: "Custom software, automation, and AI tools for business workflows.",
@@ -181,8 +178,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       { rel: "icon", href: logo, type: "image/webp" },
-      // DNS-prefetch for AdSense
-      { rel: "dns-prefetch", href: "https://pagead2.googlesyndication.com" },
       // DNS-prefetch for Vercel Analytics
       { rel: "dns-prefetch", href: "https://vitals.vercel-insights.com" },
     ],
@@ -194,6 +189,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const ga4Id = import.meta.env.VITE_GA4_MEASUREMENT_ID;
   return (
     <html lang="en">
       <head>
@@ -202,12 +198,16 @@ function RootShell({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: localBusinessSchema }}
         />
-        {/* Load AdSense after the page load so ad scripts do not compete with initial rendering. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){function loadAds(){if(document.querySelector('script[data-adsense-client]'))return;var script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';script.dataset.adsenseClient='true';script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2324408013770466';document.head.appendChild(script)}window.addEventListener('load',function(){window.setTimeout(function(){if('requestIdleCallback'in window){window.requestIdleCallback(loadAds,{timeout:3000})}else{loadAds()}},4000)},{once:true})})();`,
-          }}
-        />
+        {ga4Id ? (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(ga4Id)});`,
+              }}
+            />
+          </>
+        ) : null}
       </head>
       <body>
         {children}

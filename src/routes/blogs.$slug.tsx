@@ -37,6 +37,8 @@ export const Route = createFileRoute("/blogs/$slug")({
 
     const postUrl = `${siteConfig.url}/blogs/${post.id}`;
     const imageUrl = new URL(post.image, siteConfig.url).toString();
+    const wordCount = post.content.join(" ").split(/\s+/).filter(Boolean).length;
+    const dateModified = post.dateModified || post.publishDateIso;
 
     const articleSchema = {
       "@context": "https://schema.org",
@@ -45,7 +47,7 @@ export const Route = createFileRoute("/blogs/$slug")({
       description: post.excerpt,
       image: [imageUrl],
       datePublished: post.publishDateIso,
-      dateModified: post.publishDateIso,
+      dateModified,
       author: {
         "@type": "Person",
         name: post.author,
@@ -96,7 +98,7 @@ export const Route = createFileRoute("/blogs/$slug")({
       meta: [
         { title: post.seo?.title || `${post.title} — Tech Agenz` },
         { name: "description", content: post.seo?.description || post.excerpt },
-        { name: "keywords", content: post.seo?.keywords || post.keywords.join(", ") },
+        { name: "robots", content: wordCount < 400 ? "noindex,follow" : "index,follow" },
         { name: "author", content: post.author },
         { property: "og:title", content: post.seo?.title || post.title },
         { property: "og:description", content: post.seo?.description || post.excerpt },

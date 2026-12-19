@@ -11,6 +11,7 @@ import workSaasMedium from "@/assets/work-saas-720.webp";
 
 export const homeServices = [
   {
+    id: "business-automation",
     icon: Cpu,
     tag: "Process Automation",
     title: "Business automation and AI solutions",
@@ -21,6 +22,7 @@ export const homeServices = [
     cardImg: workSaasCard,
   },
   {
+    id: "whatsapp-automation",
     icon: MessageSquare,
     tag: "Customer Communication",
     title: "WhatsApp Automation for Business",
@@ -31,6 +33,7 @@ export const homeServices = [
     cardImg: workDevCard,
   },
   {
+    id: "ai-chatbots",
     icon: Brain,
     tag: "Knowledge-base chatbots",
     title: "AI Chatbot Development",
@@ -41,6 +44,7 @@ export const homeServices = [
     cardImg: workDevCard,
   },
   {
+    id: "custom-software",
     icon: Code2,
     tag: "Tailored Platforms",
     title: "Custom Software Development in Pakistan",
@@ -51,6 +55,7 @@ export const homeServices = [
     cardImg: workDataCard,
   },
   {
+    id: "web-dev",
     icon: Rocket,
     tag: "Modern Web Platforms",
     title: "Web Development Company in Pakistan",
@@ -61,6 +66,7 @@ export const homeServices = [
     cardImg: workDevCard,
   },
   {
+    id: "erpnext",
     icon: Database,
     tag: "Enterprise Integration",
     title: "ERPNext Implementation",

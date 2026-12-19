@@ -19,11 +19,6 @@ export const Route = createFileRoute("/about")({
         content:
           "Meet the Pakistan-based team building custom software, automation, and AI tools for business workflows.",
       },
-      {
-        name: "keywords",
-        content:
-          "Software House in Pakistan, AI Software House, Pakistan Software Company, Custom Software Development Pakistan, Offshore Development Pakistan, ERPNext Partner, WhatsApp Automation",
-      },
       { property: "og:title", content: "About Tech Agenz | Software Team in Pakistan" },
       {
         property: "og:description",

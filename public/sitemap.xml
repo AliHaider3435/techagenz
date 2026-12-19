@@ -63,6 +63,46 @@
   </url>
 
   <!-- ═══════════════════════════════════════════════════════════════════
+       Service Detail Pages
+  ══════════════════════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://techagenz.com/services/erpnext</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/services/whatsapp-automation</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/services/custom-software</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/services/ai-chatbots</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/services/business-automation</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://techagenz.com/services/web-dev</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
        Portfolio / Case Studies
   ══════════════════════════════════════════════════════════════════════ -->
   <url>

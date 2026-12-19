@@ -20,11 +20,6 @@ export const Route = createFileRoute("/blogs/")({
           "Practical guides to AI, custom software, ERPNext, WhatsApp automation, web development, and business technology.",
       },
       {
-        name: "keywords",
-        content:
-          "Software House in Pakistan, AI Software House, Custom Software Development Pakistan, ERPNext Implementation, WhatsApp Automation for Business, AI Chatbot Development, Web Development Company Pakistan, Offshore Software Development, Dedicated Engineering Teams",
-      },
-      {
         property: "og:title",
         content: "Tech Agenz Blog: Software & AI Insights",
       },

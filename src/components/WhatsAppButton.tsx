@@ -18,12 +18,22 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 function WhatsAppButton() {
   const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+  const trackClick = () => {
+    if (typeof window !== "undefined" && "gtag" in window) {
+      (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+        "event",
+        "whatsapp_click",
+        { method: "floating_button" },
+      );
+    }
+  };
 
   return (
     <a
       href={link}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={trackClick}
       aria-label="Chat with us on WhatsApp"
       className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md shadow-black/10 transition-colors hover:bg-[#1DAE54] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075E54] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
