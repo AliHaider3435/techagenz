@@ -3,6 +3,11 @@ export interface EnquiryFormData {
   email: string;
   company: string;
   message: string;
+  servicesNeeded: string[];
+  modulesNeeded: string[];
+  numberOfUsers: string;
+  preferredStart: string;
+  budgetRange: string;
 }
 
 export interface EnquiryWorkerPayload extends EnquiryFormData {

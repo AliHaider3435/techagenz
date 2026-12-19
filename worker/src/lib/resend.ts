@@ -21,6 +21,10 @@ interface EnquiryEmailData {
   company?: string | null;
   service?: string | null;
   budget?: string | null;
+  servicesNeeded?: string | null;
+  modulesNeeded?: string | null;
+  numberOfUsers?: string | null;
+  preferredStart?: string | null;
   message: string;
 }
 
@@ -47,6 +51,10 @@ export async function sendEnquiryEmail(
       ${data.company ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Company</th><td>${escapeHtml(data.company)}</td></tr>` : ""}
       ${data.service ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Service</th><td>${escapeHtml(data.service)}</td></tr>` : ""}
       ${data.budget ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Budget</th><td>${escapeHtml(data.budget)}</td></tr>` : ""}
+      ${data.servicesNeeded ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Services Needed</th><td>${escapeHtml(data.servicesNeeded)}</td></tr>` : ""}
+      ${data.modulesNeeded ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Modules Needed</th><td>${escapeHtml(data.modulesNeeded)}</td></tr>` : ""}
+      ${data.numberOfUsers ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Number of Users</th><td>${escapeHtml(data.numberOfUsers)}</td></tr>` : ""}
+      ${data.preferredStart ? `<tr><th align="left" style="border-bottom:1px solid #eee;">Preferred Start</th><td>${escapeHtml(data.preferredStart)}</td></tr>` : ""}
       <tr><th align="left" style="border-bottom:1px solid #eee;">Message</th><td style="white-space:pre-wrap;">${escapeHtml(data.message)}</td></tr>
     </table>
     <p style="margin-top:24px;color:#666;font-size:12px;">Submitted via techagenz.com</p>

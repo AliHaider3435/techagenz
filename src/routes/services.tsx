@@ -150,7 +150,9 @@ export const Route = createFileRoute("/services")({
         content: "Tech Agenz — AI Automation & Custom Software Development",
       },
     ],
-    links: matches.some((match) => match.routeId === "/services/$slug")
+    links: (matches as Array<{ routeId: string }>).some(
+      (match) => match.routeId === "/services/$slug",
+    )
       ? []
       : [{ rel: "canonical", href: "https://techagenz.com/services" }],
     scripts: [

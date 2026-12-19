@@ -49,6 +49,15 @@ export async function submitEnquiry(request: Request, env: Env): Promise<Respons
   const company = typeof body.company === "string" ? body.company.trim() : null;
   const service = typeof body.service === "string" ? body.service.trim() : null;
   const budget = typeof body.budget === "string" ? body.budget.trim() : null;
+  const servicesNeeded = Array.isArray(body.servicesNeeded)
+    ? body.servicesNeeded.filter((item): item is string => typeof item === "string").map((item) => item.trim()).filter(Boolean).join(", ") || null
+    : null;
+  const modulesNeeded = Array.isArray(body.modulesNeeded)
+    ? body.modulesNeeded.filter((item): item is string => typeof item === "string").map((item) => item.trim()).filter(Boolean).join(", ") || null
+    : null;
+  const numberOfUsers = typeof body.numberOfUsers === "string" ? body.numberOfUsers.trim() || null : null;
+  const preferredStart = typeof body.preferredStart === "string" ? body.preferredStart.trim() || null : null;
+  const budgetRange = typeof body.budgetRange === "string" ? body.budgetRange.trim() || budget : null;
 
   // ── Turnstile server-side verification ─────────────────────────────────────
   const expectedHostname =
@@ -69,10 +78,10 @@ export async function submitEnquiry(request: Request, env: Env): Promise<Respons
 
   // ── Persist to D1 ──────────────────────────────────────────────────────────
   const result = await env.DB.prepare(
-    `INSERT INTO enquiries (name, email, phone, company, service, budget, message, status, source, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 'website', datetime('now'))`,
+    `INSERT INTO enquiries (name, email, phone, company, service, budget, message, services_needed, modules_needed, number_of_users, preferred_start, status, source, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 'website', datetime('now'))`,
   )
-    .bind(name, email, phone, company, service, budget, message)
+    .bind(name, email, phone, company, service, budgetRange, message, servicesNeeded, modulesNeeded, numberOfUsers, preferredStart)
     .run();
 
   if (!result.success) {
@@ -88,7 +97,11 @@ export async function submitEnquiry(request: Request, env: Env): Promise<Respons
       phone,
       company,
       service,
-      budget,
+      budget: budgetRange,
+      servicesNeeded,
+      modulesNeeded,
+      numberOfUsers,
+      preferredStart,
       message,
     });
   } catch {

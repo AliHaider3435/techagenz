@@ -8,58 +8,47 @@ import { serviceDetails } from "@/content";
 
 const seoBySlug: Record<
   string,
-  { title: string; description: string; keyword: string; pricing: string }
+  { title: string; description: string; keyword: string }
 > = {
   "business-automation": {
     title: "AI Automation Agency | Tech Agenz",
     description:
-      "Automate approved business workflows with AI, integrations, and custom software. Review scope, pricing, process, and case-study support.",
+      "Automate approved business workflows with AI, integrations, and custom software. Review scope, process, and implementation support.",
     keyword: "AI automation agency",
-    pricing: "USD 3,000 - 25,000",
   },
   "whatsapp-automation": {
     title: "WhatsApp Business Automation Services | Tech Agenz",
     description:
       "Automate WhatsApp appointments, reminders, lead routing, and customer updates with secure workflows and measurable business outcomes.",
     keyword: "WhatsApp business automation",
-    pricing: "USD 2,500 - 18,000",
   },
   "ai-chatbots": {
     title: "RAG AI Chatbot Development Services | Tech Agenz",
     description:
       "Build an approved-source RAG chatbot for customer service and internal knowledge with testing, citations, and human handoff.",
     keyword: "AI chatbot development services",
-    pricing: "USD 5,000 - 35,000",
   },
   "custom-software": {
     title: "Custom Software Development Company | Tech Agenz",
     description:
       "Plan and build custom software for your team, customers, and connected systems, from discovery and MVP through launch.",
     keyword: "custom software development company",
-    pricing: "USD 8,000 - 60,000",
   },
   "web-dev": {
     title: "Custom Web Development Services | Tech Agenz",
     description:
       "Build fast, accessible business web applications and portals with clear UX, integrations, testing, and ongoing support.",
     keyword: "custom web application development",
-    pricing: "USD 5,000 - 40,000",
   },
   erpnext: {
     title: "ERPNext Implementation Services | Tech Agenz",
     description:
       "Implement ERPNext for accounting, inventory, purchasing, sales, and operations with process mapping, migration, training, and support.",
     keyword: "ERPNext implementation services",
-    pricing: "USD 4,000 - 50,000",
   },
 };
 
 const faqs = [
-  {
-    question: "How do you estimate the project timeline?",
-    answer:
-      "We confirm the process, integrations, data, roles, testing, and approval stages before setting a milestone plan.",
-  },
   {
     question: "Can the project start with a small discovery phase?",
     answer:
@@ -76,11 +65,6 @@ const faqs = [
       "Yes, subject to available APIs or database access. We document permissions, data ownership, retry behavior, and failure handling.",
   },
   {
-    question: "How is pricing determined?",
-    answer:
-      "The estimate depends on process complexity, integrations, custom UI, data migration, testing, security, and support needs.",
-  },
-  {
     question: "What information is needed for an accurate proposal?",
     answer:
       "A useful proposal needs the target users, current process, systems in use, expected data volume, security obligations, integration details, and launch deadline.",
@@ -92,42 +76,36 @@ const faqs = [
   },
 ];
 
-const deepCopy: Record<string, { audience: string; scope: string; deliverables: string[]; timeline: string }> = {
+const deepCopy: Record<string, { audience: string; scope: string; deliverables: string[] }> = {
   "business-automation": {
     audience: "Operations, finance, sales, healthcare, professional services, and growing teams that have repeat work across several tools.",
     scope: "Map a selected process, define system boundaries and exceptions, connect approved applications, add controls, and measure the workflow after launch.",
     deliverables: ["Current-state and future-state process maps", "Automation backlog and acceptance criteria", "Integration and exception handling", "Admin documentation and team training"],
-    timeline: "A focused pilot can take several weeks; a broader implementation is commonly phased over multiple delivery cycles.",
   },
   "whatsapp-automation": {
     audience: "Clinics, service businesses, retailers, law firms, and teams that need approved WhatsApp conversations and reliable follow-up.",
     scope: "Review the official WhatsApp API requirements, consent and message rules, conversation journeys, routing, handoff, logging, and escalation.",
     deliverables: ["Conversation and routing maps", "Approved-message templates", "Webhook and integration configuration", "Test plan, monitoring, and handoff procedure"],
-    timeline: "Approval of account and message assets, interface work, and integration readiness affect timing.",
   },
   "ai-chatbots": {
     audience: "Customer-support, knowledge-management, operations, and internal teams that need answers grounded in approved business information.",
     scope: "Define answer sources, access rules, retrieval quality, fallback behavior, citations, human escalation, prompt controls, and evaluation.",
     deliverables: ["Source and permission inventory", "RAG retrieval and evaluation set", "Chat interface and handoff", "Governance, monitoring, and maintenance guide"],
-    timeline: "A focused pilot may begin with a limited knowledge set; broader deployment requires source and quality work.",
   },
   "custom-software": {
     audience: "Businesses with workflows not adequately served by packaged tools, or organizations that need several systems to work as one platform.",
     scope: "Confirm users and roles, process rules, integrations, data migration, security, accessibility, testing, deployment, and support.",
     deliverables: ["Discovery and technical specification", "UX and role flows", "Production application and APIs", "Test, deployment, migration, and support plan"],
-    timeline: "An MVP or discovery phase can establish scope first; production platforms are normally delivered in reviewable increments.",
   },
   "web-dev": {
     audience: "Teams needing a customer-facing web application, self-service portal, internal browser platform, or a modern redesign.",
     scope: "Plan the information architecture and journeys, responsive interface, integrations, performance budget, analytics, security, and content ownership.",
     deliverables: ["Responsive interface and design system", "Application pages and workflow implementation", "Integration and API work", "Accessibility, performance, and launch checks"],
-    timeline: "A focused portal can be phased; larger products are planned around agreed milestones and review cycles.",
   },
   erpnext: {
     audience: "Organizations that need one shared system for accounting, purchasing, sales, inventory, operations, or selected industry workflows.",
     scope: "Map the operating process, configure ERPNext modules, migrate approved data, set permissions, test workflows, train users, and plan support.",
     deliverables: ["Process and system blueprint", "ERPNext configuration and customizations", "Data migration and reconciliation", "Testing, training, documentation, and support plan"],
-    timeline: "Timing depends on module count, data quality, integrations, configuration decisions, and change readiness.",
   },
 };
 
@@ -155,6 +133,51 @@ const relatedBlogs: Record<string, { label: string; href: string }[]> = {
   erpnext: [
     { label: "ERPNext implementation checklist", href: "/blogs/erp-implementation-checklist-pakistan" },
     { label: "ERPNext implementation cost planning", href: "/blogs/erpnext-implementation-cost-pakistan" },
+  ],
+};
+
+const exampleModules: Record<string, string[]> = {
+  "business-automation": [
+    "Workflow mapping",
+    "Approval and routing",
+    "System integrations",
+    "Scheduled notifications",
+    "Exceptions and audit logs",
+  ],
+  "whatsapp-automation": [
+    "Appointment booking",
+    "Template messaging",
+    "Lead routing",
+    "Reminder workflows",
+    "Human handoff",
+  ],
+  "ai-chatbots": [
+    "Knowledge ingestion",
+    "Retrieval and citations",
+    "Role-based access",
+    "Human escalation",
+    "Answer quality evaluation",
+  ],
+  "custom-software": [
+    "Role and permission management",
+    "Core business records",
+    "Dashboards and reports",
+    "Workflow automation",
+    "Integration APIs",
+  ],
+  "web-dev": [
+    "Customer or staff portal",
+    "Responsive application pages",
+    "Search and navigation",
+    "Forms and approval workflows",
+    "Analytics and integrations",
+  ],
+  erpnext: [
+    "Accounting",
+    "Sales and purchasing",
+    "Inventory and warehousing",
+    "User roles and approvals",
+    "Custom reports and integrations",
   ],
 };
 
@@ -217,15 +240,12 @@ export const Route = createFileRoute("/services/$slug")({
     };
   },
   component: ServiceDetailPage,
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <main className="mx-auto min-h-[60vh] max-w-3xl px-5 py-32">
       <h1 className="text-3xl font-bold">Unable to load this service</h1>
       <p className="mt-4 text-muted-foreground">
         Please return to the services page or contact Tech Agenz.
       </p>
-      {typeof window !== "undefined"
-        ? console.error(`[services route error] ${window.location.pathname}`, error)
-        : null}
     </main>
   ),
 });
@@ -237,6 +257,7 @@ function ServiceDetailPage() {
   const seo = seoBySlug[slug];
   const copy = deepCopy[slug];
   const related = relatedBlogs[slug];
+  const modules = exampleModules[slug];
   if (!service || !seo) throw notFound();
 
   return (
@@ -262,9 +283,6 @@ function ServiceDetailPage() {
               >
                 Discuss this service <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <span className="inline-flex items-center rounded-md border border-border px-5 text-sm text-muted-foreground">
-                Pricing scoped after discovery
-              </span>
             </div>
           </div>
         </section>
@@ -354,53 +372,53 @@ function ServiceDetailPage() {
         <section className="border-y border-border px-5 py-16 sm:px-8">
           <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
             <div>
-              <h2 className="text-3xl font-bold">Typical investment</h2>
-              <p className="mt-4 text-2xl font-semibold text-brand">Commercial terms confirmed during proposal</p>
+              <h2 className="text-3xl font-bold">How we scope and price your project</h2>
               <p className="mt-4 leading-7 text-muted-foreground">
-                Pricing is based on process count, integrations, data quality, UX, testing, security,
-                hosting, migration, training, and support. The final proposal states the project
-                scope and the approved commercial structure.
+                Pricing depends on the modules needed, the number of users and roles, integrations,
+                data migration, testing, hosting, training, and the support level required after
+                launch. The estimate is written around the work that is actually needed rather than
+                a generic package.
               </p>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                We begin with a free discovery call, then document the agreed scope by module,
+                explain dependencies and assumptions, and provide a quote for each module or phase.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
+              >
+                Request a project estimate <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
             <div>
-              <h2 className="text-3xl font-bold">Technology</h2>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {service.techStack.map((item) => (
-                  <span key={item} className="rounded-full border border-border px-3 py-1.5 text-sm">
-                    {item}
-                  </span>
+              <h2 className="text-3xl font-bold">Example modules</h2>
+              <ul className="mt-5 grid gap-3">
+                {modules.map((item) => (
+                  <li key={item} className="flex gap-3 rounded-lg border border-border p-4">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
 
         <section className="px-5 py-16 sm:px-8">
-          <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-bold">Timeline range</h2>
-              <p className="mt-4 leading-7 text-muted-foreground">{copy.timeline}</p>
-              <p className="mt-4 leading-7 text-muted-foreground">
-                External approvals, access to subject-matter experts, API availability, data
-                readiness, review capacity, and launch dependencies can change delivery dates.
-                The proposal includes an agreed delivery schedule before work begins.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold">Related implementation guides</h2>
-              <ul className="mt-5 space-y-3">
-                {related.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      to={item.href}
-                      className="inline-flex items-center gap-2 text-brand underline underline-offset-4"
-                    >
-                      {item.label} <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-3xl font-bold">Related implementation guides</h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {related.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="inline-flex items-center gap-2 text-brand underline underline-offset-4"
+                  >
+                    {item.label} <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -425,6 +443,10 @@ function ServiceDetailPage() {
                 "The proposal should distinguish platform costs, implementation work, third-party fees, hosting, support, training, and future customization. Commercial terms, inclusions, and exclusions are confirmed and stated in the written proposal.",
                 "A complete handoff should identify owners for content, integrations, credentials, renewals, backups, monitoring, and incident response. Support is more reliable when responsibilities and response expectations are written before the launch period begins.",
                 "The implementation record should include architecture decisions, configuration, test evidence, known limitations, and maintenance routines. This helps future owners understand why a choice was made instead of depending on the memory of one team member.",
+                "A written estimate should identify the modules in scope, the assumptions behind each module, known dependencies, review and approval points, migration work, and support boundaries. This gives stakeholders a practical basis for comparing alternatives and approving work in phases.",
+                "The number of users and roles affects permissions, reporting, administration, training, support, and testing effort. We document those needs clearly instead of assuming that a system built for a few users will behave the same at a larger scale.",
+                "Integration cost depends on the availability and quality of each external system, the expected transaction volume, required security controls, and how failures are handled. The scope records these dependencies so the estimate is understandable and maintainable.",
+                "A support level should match operational risk. The scope can define response procedures, monitoring, scheduled maintenance, routine improvements, backup reviews, and the process for changing the system as the business evolves.",
               ].map((paragraph, index) => (
                 <div key={index} className="border-t border-border pt-5">
                   <p className="text-xs font-semibold text-brand">Consideration 0{index + 1}</p>

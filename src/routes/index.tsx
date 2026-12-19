@@ -288,6 +288,11 @@ function ContactSection() {
     email: "",
     company: "",
     message: "",
+    servicesNeeded: [] as string[],
+    modulesNeeded: [] as string[],
+    numberOfUsers: "",
+    preferredStart: "",
+    budgetRange: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [emailNotification, setEmailNotification] = useState<EnquiryEmailNotificationStatus | null>(
@@ -312,7 +317,17 @@ function ContactSection() {
       const result = await submitEnquiry(formData, turnstileToken);
       setEmailNotification(result.emailNotification);
       setStatus("sent");
-      setFormData({ name: "", email: "", company: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        message: "",
+        servicesNeeded: [],
+        modulesNeeded: [],
+        numberOfUsers: "",
+        preferredStart: "",
+        budgetRange: "",
+      });
     } catch (error) {
       setStatus("error");
       setErrorMessage(

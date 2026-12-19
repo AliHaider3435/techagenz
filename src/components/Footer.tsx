@@ -35,11 +35,29 @@ function Footer() {
             Remote-first software team serving clients worldwide.
           </p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/company/145607539/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               LinkedIn
             </a>
-            <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/techagenz" target="_blank" rel="noopener noreferrer">
               GitHub
+            </a>
+            <a
+              href="https://www.instagram.com/tech_agenz/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61592484467412"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
             </a>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               WhatsApp

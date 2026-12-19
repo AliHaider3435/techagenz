@@ -52,7 +52,6 @@ export const Route = createFileRoute("/blogs/")({
         name: "twitter:image:alt",
         content: "Tech Agenz Blog — AI Engineering & Custom Software Development Insights",
       },
-      { name: "twitter:site", content: "@techagenz" },
     ],
     links: [{ rel: "canonical", href: "https://techagenz.com/blogs" }],
   }),

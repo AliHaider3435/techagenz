@@ -24,6 +24,24 @@ const contactPageSchema = {
   },
 };
 
+const estimateServices = [
+  "ERPNext Implementation",
+  "WhatsApp Business Automation",
+  "Custom CRM Development",
+  "AI Automation and Chatbots",
+  "Custom Software and SaaS",
+  "Web Development",
+];
+
+const estimateModules: Record<string, string[]> = {
+  "ERPNext Implementation": ["Accounting", "Sales and purchasing", "Inventory", "Approvals and roles", "Migration and integrations"],
+  "WhatsApp Business Automation": ["Appointment booking", "Template messages", "Lead routing", "Reminders", "Human handoff"],
+  "Custom CRM Development": ["Customer records", "Sales pipeline", "Tasks and follow-ups", "Reporting", "Third-party integrations"],
+  "AI Automation and Chatbots": ["Knowledge ingestion", "RAG retrieval", "Role-based access", "Human escalation", "Answer evaluation"],
+  "Custom Software and SaaS": ["User and role management", "Core records", "Dashboards", "Workflow automation", "APIs"],
+  "Web Development": ["Portal or dashboard", "Responsive pages", "Forms and approvals", "Search", "Analytics and integrations"],
+};
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
@@ -78,6 +96,11 @@ function ContactPage() {
     email: "",
     company: "",
     message: "",
+    servicesNeeded: [] as string[],
+    modulesNeeded: [] as string[],
+    numberOfUsers: "",
+    preferredStart: "",
+    budgetRange: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [emailNotification, setEmailNotification] = useState<EnquiryEmailNotificationStatus | null>(
@@ -92,6 +115,18 @@ function ContactPage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const toggleEstimateValue = (
+    field: "servicesNeeded" | "modulesNeeded",
+    value: string,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: prev[field].includes(value)
+        ? prev[field].filter((item) => item !== value)
+        : [...prev[field], value],
+    }));
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
@@ -102,12 +137,30 @@ function ContactPage() {
       const result = await submitEnquiry(formData, turnstileToken);
       setEmailNotification(result.emailNotification);
       setStatus("sent");
-      setFormData({ name: "", email: "", company: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        message: "",
+        servicesNeeded: [],
+        modulesNeeded: [],
+        numberOfUsers: "",
+        preferredStart: "",
+        budgetRange: "",
+      });
       if (typeof window !== "undefined" && "gtag" in window) {
         (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
           "event",
           "contact_form_submit",
           { form_location: "contact_page" },
+        );
+        (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+          "event",
+          "estimate_request",
+          {
+            services_needed: formData.servicesNeeded.join(", "),
+            modules_needed: formData.modulesNeeded.join(", "),
+          },
         );
       }
     } catch (error) {
@@ -279,6 +332,103 @@ function ContactPage() {
                       placeholder="e.g. Acme Corp"
                     />
                   </label>
+
+                  <fieldset className="text-sm text-muted-foreground">
+                    <legend className="mb-2 block font-medium">Services needed (optional)</legend>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {estimateServices.map((service) => (
+                        <label key={service} className="flex items-start gap-2">
+                          <input
+                            type="checkbox"
+                            checked={formData.servicesNeeded.includes(service)}
+                            onChange={() => toggleEstimateValue("servicesNeeded", service)}
+                            className="mt-0.5"
+                          />
+                          <span>{service}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <fieldset className="text-sm text-muted-foreground">
+                    <legend className="mb-2 block font-medium">Modules needed (optional)</legend>
+                    <div className="space-y-3">
+                      {estimateServices
+                        .filter((service) => formData.servicesNeeded.includes(service))
+                        .map((service) => (
+                          <div key={service} className="rounded-md border border-border p-3">
+                            <p className="mb-2 font-medium text-foreground">{service}</p>
+                            <div className="grid gap-2 sm:grid-cols-2">
+                              {estimateModules[service].map((module) => (
+                                <label key={module} className="flex items-start gap-2">
+                                  <input
+                                    type="checkbox"
+                                    checked={formData.modulesNeeded.includes(module)}
+                                    onChange={() => toggleEstimateValue("modulesNeeded", module)}
+                                    className="mt-0.5"
+                                  />
+                                  <span>{module}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </fieldset>
+
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <label className="text-sm text-muted-foreground">
+                      <span className="mb-1 block font-medium">Number of users</span>
+                      <input
+                        type="number"
+                        name="numberOfUsers"
+                        value={formData.numberOfUsers}
+                        onChange={handleChange}
+                        min="1"
+                        max="100000"
+                        className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        placeholder="Optional"
+                      />
+                    </label>
+                    <label className="text-sm text-muted-foreground">
+                      <span className="mb-1 block font-medium">Preferred start</span>
+                      <select
+                        name="preferredStart"
+                        value={formData.preferredStart}
+                        onChange={(event) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            preferredStart: event.target.value,
+                          }))
+                        }
+                        className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <option value="">Optional</option>
+                        <option>Immediately</option>
+                        <option>Within 1 month</option>
+                        <option>Within 3 months</option>
+                        <option>Within 6 months</option>
+                        <option>Flexible</option>
+                      </select>
+                    </label>
+                    <label className="text-sm text-muted-foreground">
+                      <span className="mb-1 block font-medium">Budget range</span>
+                      <select
+                        name="budgetRange"
+                        value={formData.budgetRange}
+                        onChange={(event) =>
+                          setFormData((prev) => ({ ...prev, budgetRange: event.target.value }))
+                        }
+                        className="w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <option value="">Optional</option>
+                        <option>Small scope</option>
+                        <option>Medium scope</option>
+                        <option>Large scope</option>
+                        <option>Not sure yet</option>
+                      </select>
+                    </label>
+                  </div>
 
                   <label className="block text-sm text-muted-foreground">
                     <span className="mb-1 block font-medium">Project details & goals *</span>

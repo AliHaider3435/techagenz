@@ -88,7 +88,7 @@ const localBusinessSchema = JSON.stringify({
   logo: "https://techagenz.com/logo.webp",
   image: "https://techagenz.com/og-image.jpg",
   description:
-    "Tech Agenz is a software development and automation company based in Pakistan, working on custom software, WhatsApp workflows, and business automation.",
+    "Tech Agenz is a software development and automation company serving clients worldwide with custom software, WhatsApp workflows, and business automation.",
   telephone: "+923394555004",
   email: "info@techagenz.com",
   address: {
@@ -108,7 +108,12 @@ const localBusinessSchema = JSON.stringify({
     "API Integration",
     "Digital Transformation Consulting",
   ],
-  sameAs: ["https://www.linkedin.com/in/haider5617/", "https://github.com/AliHaider3435"],
+  sameAs: [
+    "https://www.linkedin.com/company/145607539/",
+    "https://github.com/techagenz",
+    "https://www.instagram.com/tech_agenz/",
+    "https://www.facebook.com/profile.php?id=61592484467412",
+  ],
   founder: {
     "@type": "Person",
     name: "Ali Haider",
@@ -156,7 +161,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Tech Agenz — AI-Powered Software House and Business Automation Company",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@techagenz" },
       { name: "twitter:title", content: "Tech Agenz | Custom Software and Automation" },
       {
         name: "twitter:description",
