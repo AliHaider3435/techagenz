@@ -263,7 +263,7 @@ function ServiceDetailPage() {
                 Discuss this service <ArrowUpRight className="h-4 w-4" />
               </Link>
               <span className="inline-flex items-center rounded-md border border-border px-5 text-sm text-muted-foreground">
-                TODO_OWNER: Confirm commercial pricing range
+                Pricing scoped after discovery
               </span>
             </div>
           </div>
@@ -355,11 +355,11 @@ function ServiceDetailPage() {
           <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
             <div>
               <h2 className="text-3xl font-bold">Typical investment</h2>
-              <p className="mt-4 text-2xl font-semibold text-brand">TODO_OWNER: Confirm commercial pricing</p>
+              <p className="mt-4 text-2xl font-semibold text-brand">Commercial terms confirmed during proposal</p>
               <p className="mt-4 leading-7 text-muted-foreground">
                 Pricing is based on process count, integrations, data quality, UX, testing, security,
-                hosting, migration, training, and support. <strong>TODO_OWNER:</strong> Provide the
-                owner's approved starting price and whether it is quoted per project or monthly.
+                hosting, migration, training, and support. The final proposal states the project
+                scope and the approved commercial structure.
               </p>
             </div>
             <div>
@@ -383,7 +383,7 @@ function ServiceDetailPage() {
               <p className="mt-4 leading-7 text-muted-foreground">
                 External approvals, access to subject-matter experts, API availability, data
                 readiness, review capacity, and launch dependencies can change delivery dates.
-                <strong> TODO_OWNER:</strong> Add approved typical timeline ranges for this service.
+                The proposal includes an agreed delivery schedule before work begins.
               </p>
             </div>
             <div>
@@ -422,7 +422,7 @@ function ServiceDetailPage() {
                 "Accessibility, mobile behavior, browser support, localization, and device constraints should be included in the product requirements. These choices affect both implementation effort and who can use the system successfully.",
                 "After launch, owners should review operational incidents and usage patterns. Improvements should be prioritized through the same process used for the original scope, with data showing whether a change resolved a real problem.",
                 "Vendor lock-in and maintainability require conscious decisions. Document dependencies, configuration, source ownership, environments, secrets, export options, and the work needed to move or rebuild selected components.",
-                "The proposal should distinguish platform costs, implementation work, third-party fees, hosting, support, training, and future customization. <strong>TODO_OWNER:</strong> Add approved commercial terms and any inclusions or exclusions for this service.",
+                "The proposal should distinguish platform costs, implementation work, third-party fees, hosting, support, training, and future customization. Commercial terms, inclusions, and exclusions are confirmed and stated in the written proposal.",
                 "A complete handoff should identify owners for content, integrations, credentials, renewals, backups, monitoring, and incident response. Support is more reliable when responsibilities and response expectations are written before the launch period begins.",
                 "The implementation record should include architecture decisions, configuration, test evidence, known limitations, and maintenance routines. This helps future owners understand why a choice was made instead of depending on the memory of one team member.",
               ].map((paragraph, index) => (
