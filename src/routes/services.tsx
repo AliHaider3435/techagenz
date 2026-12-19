@@ -108,7 +108,7 @@ const servicesFaqSchema = {
 };
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { title: "Software & AI Services | Tech Agenz" },
       {
@@ -150,7 +150,9 @@ export const Route = createFileRoute("/services")({
         content: "Tech Agenz — AI Automation & Custom Software Development",
       },
     ],
-    links: [{ rel: "canonical", href: "https://techagenz.com/services" }],
+    links: matches.some((match) => match.routeId === "/services/$slug")
+      ? []
+      : [{ rel: "canonical", href: "https://techagenz.com/services" }],
     scripts: [
       {
         type: "application/ld+json",

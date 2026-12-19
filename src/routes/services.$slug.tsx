@@ -80,13 +80,97 @@ const faqs = [
     answer:
       "The estimate depends on process complexity, integrations, custom UI, data migration, testing, security, and support needs.",
   },
+  {
+    question: "What information is needed for an accurate proposal?",
+    answer:
+      "A useful proposal needs the target users, current process, systems in use, expected data volume, security obligations, integration details, and launch deadline.",
+  },
+  {
+    question: "Can the implementation be delivered in phases?",
+    answer:
+      "Yes. We can split discovery, a pilot, core delivery, integrations, migration, testing, training, and stabilization into agreed phases.",
+  },
 ];
+
+const deepCopy: Record<string, { audience: string; scope: string; deliverables: string[]; timeline: string }> = {
+  "business-automation": {
+    audience: "Operations, finance, sales, healthcare, professional services, and growing teams that have repeat work across several tools.",
+    scope: "Map a selected process, define system boundaries and exceptions, connect approved applications, add controls, and measure the workflow after launch.",
+    deliverables: ["Current-state and future-state process maps", "Automation backlog and acceptance criteria", "Integration and exception handling", "Admin documentation and team training"],
+    timeline: "A focused pilot can take several weeks; a broader implementation is commonly phased over multiple delivery cycles.",
+  },
+  "whatsapp-automation": {
+    audience: "Clinics, service businesses, retailers, law firms, and teams that need approved WhatsApp conversations and reliable follow-up.",
+    scope: "Review the official WhatsApp API requirements, consent and message rules, conversation journeys, routing, handoff, logging, and escalation.",
+    deliverables: ["Conversation and routing maps", "Approved-message templates", "Webhook and integration configuration", "Test plan, monitoring, and handoff procedure"],
+    timeline: "Approval of account and message assets, interface work, and integration readiness affect timing.",
+  },
+  "ai-chatbots": {
+    audience: "Customer-support, knowledge-management, operations, and internal teams that need answers grounded in approved business information.",
+    scope: "Define answer sources, access rules, retrieval quality, fallback behavior, citations, human escalation, prompt controls, and evaluation.",
+    deliverables: ["Source and permission inventory", "RAG retrieval and evaluation set", "Chat interface and handoff", "Governance, monitoring, and maintenance guide"],
+    timeline: "A focused pilot may begin with a limited knowledge set; broader deployment requires source and quality work.",
+  },
+  "custom-software": {
+    audience: "Businesses with workflows not adequately served by packaged tools, or organizations that need several systems to work as one platform.",
+    scope: "Confirm users and roles, process rules, integrations, data migration, security, accessibility, testing, deployment, and support.",
+    deliverables: ["Discovery and technical specification", "UX and role flows", "Production application and APIs", "Test, deployment, migration, and support plan"],
+    timeline: "An MVP or discovery phase can establish scope first; production platforms are normally delivered in reviewable increments.",
+  },
+  "web-dev": {
+    audience: "Teams needing a customer-facing web application, self-service portal, internal browser platform, or a modern redesign.",
+    scope: "Plan the information architecture and journeys, responsive interface, integrations, performance budget, analytics, security, and content ownership.",
+    deliverables: ["Responsive interface and design system", "Application pages and workflow implementation", "Integration and API work", "Accessibility, performance, and launch checks"],
+    timeline: "A focused portal can be phased; larger products are planned around agreed milestones and review cycles.",
+  },
+  erpnext: {
+    audience: "Organizations that need one shared system for accounting, purchasing, sales, inventory, operations, or selected industry workflows.",
+    scope: "Map the operating process, configure ERPNext modules, migrate approved data, set permissions, test workflows, train users, and plan support.",
+    deliverables: ["Process and system blueprint", "ERPNext configuration and customizations", "Data migration and reconciliation", "Testing, training, documentation, and support plan"],
+    timeline: "Timing depends on module count, data quality, integrations, configuration decisions, and change readiness.",
+  },
+};
+
+const relatedBlogs: Record<string, { label: string; href: string }[]> = {
+  "business-automation": [
+    { label: "AI automation and agent workflows", href: "/blogs/autonomous-agentic-workflows-temporal" },
+    { label: "Manual data entry automation", href: "/blogs/manual-data-entry-automation" },
+  ],
+  "whatsapp-automation": [
+    { label: "WhatsApp automation for business", href: "/blogs/whatsapp-automation-for-business" },
+    { label: "Missed customer follow-ups", href: "/blogs/missed-customer-follow-ups" },
+  ],
+  "ai-chatbots": [
+    { label: "RAG chatbot development", href: "/blogs/ai-chatbot-development-rag" },
+    { label: "Business AI assistant scoping", href: "/blogs/business-ai-assistant-scoping-guide" },
+  ],
+  "custom-software": [
+    { label: "Software discovery phase", href: "/blogs/software-discovery-phase" },
+    { label: "Choosing a software development partner", href: "/blogs/choose-software-development-partner" },
+  ],
+  "web-dev": [
+    { label: "React 19 web development", href: "/blogs/react-19-web-development-pakistan" },
+    { label: "Customer self-service portal", href: "/blogs/customer-self-service-portal" },
+  ],
+  erpnext: [
+    { label: "ERPNext implementation checklist", href: "/blogs/erp-implementation-checklist-pakistan" },
+    { label: "ERPNext implementation cost planning", href: "/blogs/erpnext-implementation-cost-pakistan" },
+  ],
+};
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
-    const service = serviceDetails.find((item) => item.id === params.slug);
-    if (!service) throw notFound();
-    return { serviceId: service.id };
+    try {
+      const service = serviceDetails.find((item) => item.id === params.slug);
+      if (!service) {
+        console.warn(`[services/${params.slug}] unknown service slug`);
+        throw notFound();
+      }
+      return { serviceId: service.id };
+    } catch (error) {
+      console.error(`[services/${params.slug}] loader failed`, error);
+      throw error;
+    }
   },
   head: ({ loaderData, params }) => {
     const service = serviceDetails.find((item) => item.id === loaderData?.serviceId);
@@ -133,6 +217,17 @@ export const Route = createFileRoute("/services/$slug")({
     };
   },
   component: ServiceDetailPage,
+  errorComponent: ({ error }) => (
+    <main className="mx-auto min-h-[60vh] max-w-3xl px-5 py-32">
+      <h1 className="text-3xl font-bold">Unable to load this service</h1>
+      <p className="mt-4 text-muted-foreground">
+        Please return to the services page or contact Tech Agenz.
+      </p>
+      {typeof window !== "undefined"
+        ? console.error(`[services route error] ${window.location.pathname}`, error)
+        : null}
+    </main>
+  ),
 });
 
 function ServiceDetailPage() {
@@ -140,6 +235,8 @@ function ServiceDetailPage() {
   const slug = Route.useParams({ select: (params) => params.slug });
   const service = serviceDetails.find((item) => item.id === serviceId);
   const seo = seoBySlug[slug];
+  const copy = deepCopy[slug];
+  const related = relatedBlogs[slug];
   if (!service || !seo) throw notFound();
 
   return (
@@ -166,7 +263,7 @@ function ServiceDetailPage() {
                 Discuss this service <ArrowUpRight className="h-4 w-4" />
               </Link>
               <span className="inline-flex items-center rounded-md border border-border px-5 text-sm text-muted-foreground">
-                Typical range: {seo.pricing}
+                TODO_OWNER: Confirm commercial pricing range
               </span>
             </div>
           </div>
@@ -198,6 +295,43 @@ function ServiceDetailPage() {
         </section>
 
         <section className="px-5 py-16 sm:px-8">
+          <div className="mx-auto max-w-5xl space-y-8">
+            <div>
+              <h2 className="text-3xl font-bold">Who this service is for</h2>
+              <p className="mt-5 leading-7 text-muted-foreground">{copy.audience}</p>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                It is useful when leaders can define the outcome but need help turning it into an
+                implementation plan. We start by identifying the people involved, the current
+                system, information ownership, decisions that require review, and the exceptions
+                that cannot be ignored.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold">What is included</h2>
+              <p className="mt-5 leading-7 text-muted-foreground">{copy.scope}</p>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                The work includes a written scope, technical constraints, a delivery sequence,
+                review points, ownership, testing expectations, deployment responsibilities, and a
+                plan for operational support. These items are agreed before detailed build work,
+                because changes discovered after implementation are usually more expensive and
+                disruptive than questions addressed during discovery.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold">Key deliverables</h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {copy.deliverables.map((item) => (
+                  <li key={item} className="flex gap-3 rounded-lg border border-border p-4">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-16 sm:px-8">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-3xl font-bold">Delivery process</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -221,10 +355,11 @@ function ServiceDetailPage() {
           <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
             <div>
               <h2 className="text-3xl font-bold">Typical investment</h2>
-              <p className="mt-4 text-2xl font-semibold text-brand">{seo.pricing}</p>
+              <p className="mt-4 text-2xl font-semibold text-brand">TODO_OWNER: Confirm commercial pricing</p>
               <p className="mt-4 leading-7 text-muted-foreground">
-                The final estimate depends on process count, integrations, data quality, UX, testing,
-                security, hosting, and support. We provide a written scope before fixed work begins.
+                Pricing is based on process count, integrations, data quality, UX, testing, security,
+                hosting, migration, training, and support. <strong>TODO_OWNER:</strong> Provide the
+                owner's approved starting price and whether it is quoted per project or monthly.
               </p>
             </div>
             <div>
@@ -236,6 +371,66 @@ function ServiceDetailPage() {
                   </span>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-16 sm:px-8">
+          <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-bold">Timeline range</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">{copy.timeline}</p>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                External approvals, access to subject-matter experts, API availability, data
+                readiness, review capacity, and launch dependencies can change delivery dates.
+                <strong> TODO_OWNER:</strong> Add approved typical timeline ranges for this service.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold">Related implementation guides</h2>
+              <ul className="mt-5 space-y-3">
+                {related.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      className="inline-flex items-center gap-2 text-brand underline underline-offset-4"
+                    >
+                      {item.label} <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border px-5 py-16 sm:px-8">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-3xl font-bold">Implementation considerations</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {[
+                "Requirements should identify the exact event that starts the work, the person or system responsible for it, and the information required to finish it. This prevents the implementation from automating an assumed process that differs between departments.",
+                "Every integration needs documented ownership, authentication rules, available fields, rate limits, retries, and failure behavior. If the source system cannot provide an API or export, the project should agree on a supported data-transfer method before build work begins.",
+                "Sensitive information must be classified before it enters a workflow. The implementation plan should state which roles can view records, how access is reviewed, how audit events are retained, and how any request is removed or corrected.",
+                "Automated decisions need clear boundaries. Teams should know when a message or recommendation requires human review, what happens when confidence is low, and how an approved person can override or correct the result.",
+                "Data migration is not only a bulk transfer. Source fields must be mapped, duplicates identified, historical records reconciled, and validation results reviewed by the people who understand the original records.",
+                "Testing should cover normal activity, incomplete records, permission changes, service interruptions, repeated submissions, invalid input, and partial integration failures. These cases are documented as acceptance criteria rather than discovered only after launch.",
+                "Training should reflect real roles and scenarios instead of a product demonstration alone. Operators need a checklist for common tasks, administrators need maintenance and recovery information, and managers need agreed success measures.",
+                "Launch planning should include rollback boundaries, monitoring, support ownership, backup and restore procedures, content updates, and a stabilization period. A feature may be technically deployed while the operating process remains unresolved.",
+                "Success measures should be selected during discovery. Depending on the service, these may include processing time, exception count, user adoption, data quality, response time, manual handoffs, cost per transaction, or a reduction in avoidable follow-up.",
+                "Change management is part of delivery. The implementation team should communicate affected roles, decision dates, system downtime, training, policies, and the method for reporting defects or proposed improvements.",
+                "Accessibility, mobile behavior, browser support, localization, and device constraints should be included in the product requirements. These choices affect both implementation effort and who can use the system successfully.",
+                "After launch, owners should review operational incidents and usage patterns. Improvements should be prioritized through the same process used for the original scope, with data showing whether a change resolved a real problem.",
+                "Vendor lock-in and maintainability require conscious decisions. Document dependencies, configuration, source ownership, environments, secrets, export options, and the work needed to move or rebuild selected components.",
+                "The proposal should distinguish platform costs, implementation work, third-party fees, hosting, support, training, and future customization. <strong>TODO_OWNER:</strong> Add approved commercial terms and any inclusions or exclusions for this service.",
+                "A complete handoff should identify owners for content, integrations, credentials, renewals, backups, monitoring, and incident response. Support is more reliable when responsibilities and response expectations are written before the launch period begins.",
+                "The implementation record should include architecture decisions, configuration, test evidence, known limitations, and maintenance routines. This helps future owners understand why a choice was made instead of depending on the memory of one team member.",
+              ].map((paragraph, index) => (
+                <div key={index} className="border-t border-border pt-5">
+                  <p className="text-xs font-semibold text-brand">Consideration 0{index + 1}</p>
+                  <p className="mt-3 leading-7 text-muted-foreground">{paragraph}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

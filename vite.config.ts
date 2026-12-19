@@ -14,7 +14,7 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "./src/server.ts" }, // your existing SSR error wrapper
     }),
-    nitro(), // Vercel auto-detects this — no explicit preset needed
+    nitro({ preset: "vercel" }),
     viteReact(),
   ],
 });

@@ -31,7 +31,9 @@ function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
             Custom software, automation, and AI applications for business workflows.
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">Remote-first software team.</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Remote-first software team serving clients worldwide.
+          </p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
