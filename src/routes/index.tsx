@@ -25,11 +25,14 @@ export const Route = createFileRoute("/")({
         content:
           "Tech Agenz builds custom business software, SaaS products, ERPNext systems, and AI workflow automation for businesses worldwide.",
       },
-      { property: "og:title", content: "Custom Software Development & AI Automation | Tech Agenz" },
+      {
+        property: "og:title",
+        content: "ERPNext, Custom Software & AI Automation Company | Tech Agenz",
+      },
       {
         property: "og:description",
         content:
-          "Custom business software, SaaS products, system integrations, and workflow automation from Pakistan.",
+          "Tech Agenz builds custom business software, SaaS products, ERPNext systems, and AI workflow automation for businesses worldwide.",
       },
       { property: "og:url", content: "https://techagenz.com/" },
       { property: "og:type", content: "website" },
@@ -43,12 +46,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Custom Software Development & AI Automation | Tech Agenz",
+        content: "ERPNext, Custom Software & AI Automation Company | Tech Agenz",
       },
       {
         name: "twitter:description",
         content:
-          "Custom business software, SaaS products, system integrations, and workflow automation from Pakistan.",
+          "Tech Agenz builds custom business software, SaaS products, ERPNext systems, and AI workflow automation for businesses worldwide.",
       },
       { name: "twitter:image", content: "https://techagenz.com/og-image.jpg" },
       {
@@ -87,11 +90,11 @@ function Hero() {
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-muted-foreground">Tech Agenz Software</p>
           <h1 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[1.04]">
-            Software built around business needs
+            ERPNext, WhatsApp & AI automation for business
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Tech Agenz builds custom software, AI automation, WhatsApp solutions, and digital
-            platforms around the way businesses work.
+            Tech Agenz implements ERPNext, builds WhatsApp business automation, and creates AI
+            automation and custom software around the way your team works.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link

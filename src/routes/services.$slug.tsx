@@ -86,10 +86,10 @@ export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
     const service = serviceDetails.find((item) => item.id === params.slug);
     if (!service) throw notFound();
-    return { service };
+    return { serviceId: service.id };
   },
   head: ({ loaderData, params }) => {
-    const service = loaderData?.service;
+    const service = serviceDetails.find((item) => item.id === loaderData?.serviceId);
     if (!service) return { meta: [{ title: "Service Not Found | Tech Agenz" }] };
     const seo = seoBySlug[params.slug];
     const url = `https://techagenz.com/services/${params.slug}`;
@@ -136,9 +136,11 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetailPage() {
-  const { service } = Route.useLoaderData();
+  const { serviceId } = Route.useLoaderData();
   const slug = Route.useParams({ select: (params) => params.slug });
+  const service = serviceDetails.find((item) => item.id === serviceId);
   const seo = seoBySlug[slug];
+  if (!service || !seo) throw notFound();
 
   return (
     <div className="min-h-screen bg-background text-foreground">

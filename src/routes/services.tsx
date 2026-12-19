@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
@@ -37,7 +37,7 @@ const servicesFaqSchema = {
     },
     {
       "@type": "Service",
-      name: "Custom Software Development in Pakistan",
+      name: "Custom Software Development",
       provider: {
         "@type": "LocalBusiness",
         name: "Tech Agenz",
@@ -205,6 +205,11 @@ const faqs = [
 
 function ServicesPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  if (pathname !== "/services") {
+    return <Outlet />;
+  }
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -276,6 +281,13 @@ function ServicesPage() {
                           className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                         >
                           Discuss {service.tag} <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                        <Link
+                          to="/services/$slug"
+                          params={{ slug: service.id }}
+                          className="ml-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
+                        >
+                          Learn more <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </div>

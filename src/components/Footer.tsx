@@ -31,7 +31,7 @@ function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
             Custom software, automation, and AI applications for business workflows.
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">Based in Pakistan.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Remote-first software team.</p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
@@ -51,28 +51,33 @@ function Footer() {
           </p>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
-              <Link to="/services" hash="business-automation">
+              <Link to="/services/$slug" params={{ slug: "business-automation" }}>
                 Business automation
               </Link>
             </li>
             <li>
-              <Link to="/services" hash="whatsapp-automation">
+              <Link to="/services/$slug" params={{ slug: "whatsapp-automation" }}>
                 WhatsApp automation
               </Link>
             </li>
             <li>
-              <Link to="/services" hash="ai-chatbots">
+              <Link to="/services/$slug" params={{ slug: "ai-chatbots" }}>
                 AI chatbots
               </Link>
             </li>
             <li>
-              <Link to="/services" hash="custom-software">
+              <Link to="/services/$slug" params={{ slug: "custom-software" }}>
                 Custom software
               </Link>
             </li>
             <li>
-              <Link to="/services" hash="erpnext">
+              <Link to="/services/$slug" params={{ slug: "erpnext" }}>
                 ERPNext
+              </Link>
+            </li>
+            <li>
+              <Link to="/services/$slug" params={{ slug: "web-dev" }}>
+                Web applications
               </Link>
             </li>
           </ul>
