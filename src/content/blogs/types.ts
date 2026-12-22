@@ -19,6 +19,7 @@ export interface BlogPost {
   keywords: string[];
   hashtags?: string[];
   keyTakeaways: string[];
+  relatedLinks?: Array<{ label: string; href: string }>;
   content: string[];
   featured?: boolean;
   seo?: BlogSeo;

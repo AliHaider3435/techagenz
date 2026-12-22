@@ -5,6 +5,7 @@
   "readTime": "3 min read",
   "date": "December 12, 2026",
   "publishDateIso": "2026-12-12T11:15:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz ERP Team",
   "excerpt": "A Sage-to-ERPNext migration should start with a record inventory, agreed opening balances, field mapping, test imports, and a reconciled cutover.",
   "image": "/blog-images/business-data-migration-plan.webp",
@@ -19,6 +20,12 @@
     "Decide which Sage records and history the business actually needs in ERPNext.",
     "Map fields and reconcile accounting and stock data in repeated test runs.",
     "Agree on a cutover window, sign-off owners, and a fallback before going live."
+  ],
+  "relatedLinks": [
+    { "label": "ERPNext implementation services", "href": "/services/erpnext" },
+    { "label": "ERPNext implementation checklist", "href": "/blogs/erp-implementation-checklist-pakistan" },
+    { "label": "QuickBooks to ERPNext migration", "href": "/blogs/quickbooks-to-erpnext-migration" },
+    { "label": "Tally to ERPNext migration", "href": "/blogs/tally-to-erpnext-migration" }
   ],
   "content": [
     "A safe Sage-to-ERPNext migration is a controlled business project, not just a file import. Start by deciding which records must move, how their meaning maps to ERPNext, and how the team will prove that key balances and relationships are correct before users switch systems.",

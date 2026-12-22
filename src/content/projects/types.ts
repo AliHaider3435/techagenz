@@ -44,5 +44,9 @@ export interface CaseStudy {
     description: string;
     tag: string | null;
   }>;
+  evidence?: {
+    status: string;
+    details: string[];
+  };
   seo?: CaseStudySeo;
 }

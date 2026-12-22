@@ -38,6 +38,14 @@
     "PostgreSQL",
     "REST API"
   ],
+  "evidence": {
+    "status": "Implementation scope is documented. Client-approved performance results and anonymised outcomes have not been published.",
+    "details": [
+      "The project provides practice-area information and a consultation or case inquiry workflow.",
+      "The case study should use only a business-approved screenshot and a measured result.",
+      "No conversion, inquiry, or scheduling result is claimed until it is verified and approved."
+    ]
+  },
   "architecture": {
     "overview": "The website uses React, TypeScript, and PostgreSQL. It records client inquiries and helps the chamber manage meeting requests.",
     "flowSteps": [

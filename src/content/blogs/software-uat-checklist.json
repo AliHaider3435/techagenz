@@ -5,6 +5,7 @@
   "readTime": "8 min read",
   "date": "December 8, 2026",
   "publishDateIso": "2026-12-08T10:25:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz Engineering Team",
   "excerpt": "User acceptance testing checks whether real users can complete agreed tasks safely before a software release is approved for production.",
   "image": "/blog-images/software-uat-checklist.webp",
@@ -19,6 +20,13 @@
     "Test complete user tasks against criteria agreed before the release review.",
     "Include permissions, realistic data, integrations, and failure cases.",
     "Record defects and obtain an explicit release decision from an accountable owner."
+  ],
+  "relatedLinks": [
+    { "label": "Software discovery service", "href": "/services/software-discovery" },
+    { "label": "Software discovery phase guide", "href": "/blogs/software-discovery-phase" },
+    { "label": "User acceptance test sheet", "href": "/downloads/software-uat-test-sheet.csv" },
+    { "label": "UAT sign-off form", "href": "/downloads/software-uat-sign-off.html" },
+    { "label": "Custom software development", "href": "/services/custom-software" }
   ],
   "content": [
     "User acceptance testing (UAT) is a business review of whether software supports the agreed work. It is different from a developer's technical tests: the people who understand the process try realistic tasks and decide whether the release meets its acceptance criteria.",

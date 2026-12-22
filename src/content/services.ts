@@ -11,6 +11,17 @@ import workSaasMedium from "@/assets/work-saas-720.webp";
 
 export const homeServices = [
   {
+    id: "software-discovery",
+    icon: Brain,
+    tag: "Before Build",
+    title: "Software product discovery services",
+    desc: "Map workflows, requirements, risks, scope, and the next delivery decision before development.",
+    img: workData,
+    imgMedium: workDataMedium,
+    imgWidth: 900,
+    cardImg: workDataCard,
+  },
+  {
     id: "business-automation",
     icon: Cpu,
     tag: "Process Automation",
@@ -79,6 +90,23 @@ export const homeServices = [
 ];
 
 export const serviceDetails = [
+  {
+    id: "software-discovery",
+    icon: Brain,
+    tag: "Software Discovery",
+    title: "Software Product Discovery",
+    lead: "We turn an unclear software idea into a written, testable plan for users, workflows, requirements, risks, scope, and delivery.",
+    img: workData,
+    imgWidth: 900,
+    cardImg: workDataCard,
+    capabilities: [
+      "Clarify users and the operating workflow",
+      "Document requirements, assumptions, and exceptions",
+      "Identify integrations, data, security, and delivery risks",
+      "Produce a prioritized scope and realistic next-step plan",
+    ],
+    techStack: ["Discovery workshops", "Workflow mapping", "Requirements", "Prototypes", "Risk analysis"],
+  },
   {
     id: "business-automation",
     icon: Cpu,

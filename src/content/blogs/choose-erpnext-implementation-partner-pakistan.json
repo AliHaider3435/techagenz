@@ -5,6 +5,7 @@
   "readTime": "3 min read",
   "date": "December 12, 2026",
   "publishDateIso": "2026-12-12T11:00:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz ERP Team",
   "excerpt": "Choose an ERPNext partner by checking relevant delivery experience, discovery, migration controls, documentation, support, and a clear statement of scope.",
   "image": "/blog-images/software-rfp-checklist.webp",
@@ -19,6 +20,12 @@
     "Ask for evidence of similar workflows and a structured discovery process.",
     "Get deliverables, exclusions, change control, and support terms in writing.",
     "Check how the partner handles data ownership, security, upgrades, and handover."
+  ],
+  "relatedLinks": [
+    { "label": "ERPNext implementation services", "href": "/services/erpnext" },
+    { "label": "ERPNext implementation cost in Pakistan", "href": "/blogs/erpnext-implementation-cost-pakistan" },
+    { "label": "ERP implementation checklist", "href": "/blogs/erp-implementation-checklist-pakistan" },
+    { "label": "Software RFP checklist", "href": "/blogs/software-rfp-checklist" }
   ],
   "content": [
     "The right ERPNext implementation partner in Pakistan should understand your workflows, communicate project risks clearly, and leave your team able to operate the system. A polished demo alone is not enough; evaluate the people, delivery method, support terms, and evidence behind the proposal.",

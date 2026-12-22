@@ -5,6 +5,7 @@
   "readTime": "3 min read",
   "date": "December 12, 2026",
   "publishDateIso": "2026-12-12T10:00:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz ERP Team",
   "excerpt": "ERPNext has no software licence fee, but implementation costs depend on scope, data migration, configuration, training, hosting, and ongoing support.",
   "image": "/blog-images/software-development-cost-pakistan.webp",
@@ -19,6 +20,12 @@
     "ERPNext licensing is only one part of the total cost; implementation and operations need their own budget.",
     "The number of workflows, data sources, integrations, and locations drives project effort.",
     "Request a scoped estimate with assumptions, exclusions, milestones, and post-launch support."
+  ],
+  "relatedLinks": [
+    { "label": "ERPNext implementation services", "href": "/services/erpnext" },
+    { "label": "Choose an ERPNext implementation partner", "href": "/blogs/choose-erpnext-implementation-partner-pakistan" },
+    { "label": "ERPNext implementation checklist", "href": "/blogs/erp-implementation-checklist-pakistan" },
+    { "label": "QuickBooks to ERPNext migration", "href": "/blogs/quickbooks-to-erpnext-migration" }
   ],
   "content": [
     "ERPNext implementation cost in Pakistan is not one fixed price. ERPNext is open-source, so a business may avoid a per-user software licence, but it still needs to budget for discovery, configuration, data migration, training, hosting, custom development, and support. The right estimate starts with the workflows and outcomes in scope.",

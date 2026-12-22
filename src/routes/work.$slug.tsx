@@ -200,6 +200,25 @@ function CaseStudyDetailPage() {
           </div>
         </section>
 
+        {project.evidence ? (
+          <section className="border-t border-border px-5 py-16 sm:px-8">
+            <div className="mx-auto max-w-7xl">
+              <p className="text-sm font-medium text-muted-foreground">Results and evidence</p>
+              <h2 className="mt-3 text-2xl leading-tight sm:text-3xl">What is verified</h2>
+              <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
+                {project.evidence.status}
+              </p>
+              <ul className="mt-5 grid gap-3 md:grid-cols-3">
+                {project.evidence.details.map((detail) => (
+                  <li key={detail} className="border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         {related.length > 0 && (
           <section className="border-t border-border px-5 py-16 sm:px-8 sm:py-20">
             <div className="mx-auto max-w-7xl">

@@ -1,0 +1,6 @@
+Test ID,User role,Scenario,Preconditions,Steps,Expected result,Actual result,Defect ID,Status,Tester,Test date
+UAT-001,Finance reviewer,"Review a normal approved invoice","Test account and representative supplier exist","Open invoice; verify supplier, amount, tax, and due date; approve","Record is complete and approval is shown in the audit trail","",,Not run,, 
+UAT-002,Finance reviewer,"Reject duplicate invoice number","An existing invoice number is in the test environment","Submit a second invoice with the same number","Duplicate is prevented and existing record is identified","",,Not run,, 
+UAT-003,Purchasing user,"Prevent an unauthorized approval","User has purchasing-only permissions","Open approval action","Action is unavailable or rejected","",,Not run,, 
+UAT-004,Finance reviewer,"Handle a missing required supplier","Supplier has not been created","Submit invoice details","Validation explains the missing required data","",,Not run,, 
+UAT-005,Operations reviewer,"Recover from an unavailable integration","Connected system is unavailable","Submit the workflow and check status","Failure is clear and no duplicate record is created","",,Not run,, 

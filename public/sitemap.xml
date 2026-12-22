@@ -66,6 +66,12 @@
        Service Detail Pages
   ══════════════════════════════════════════════════════════════════════ -->
   <url>
+    <loc>https://techagenz.com/services/software-discovery</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://techagenz.com/services/erpnext</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -137,7 +143,7 @@
     <loc>https://techagenz.com/blogs/software-rfp-checklist</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/choose-software-development-partner</loc>
@@ -149,13 +155,13 @@
     <loc>https://techagenz.com/blogs/software-discovery-phase</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/fixed-price-vs-time-materials</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/offshore-team-communication</loc>
@@ -167,7 +173,7 @@
     <loc>https://techagenz.com/blogs/software-uat-checklist</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/saas-mvp-launch-checklist</loc>
@@ -429,9 +435,9 @@
   </url>
   <url>
     <loc>https://techagenz.com/blogs/field-service-scheduling-software</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/supplier-portal-software</loc>
@@ -443,7 +449,7 @@
     <loc>https://techagenz.com/blogs/multi-location-business-software</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/order-management-software</loc>
@@ -545,7 +551,7 @@
     <loc>https://techagenz.com/blogs/choose-erpnext-implementation-partner-pakistan</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://techagenz.com/blogs/migrate-sage-to-erpnext</loc>

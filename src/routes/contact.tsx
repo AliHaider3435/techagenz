@@ -213,6 +213,15 @@ function ContactPage() {
                 <div className="space-y-4">
                   <a
                     href="mailto:info@techagenz.com"
+                    onClick={() => {
+                      if (typeof window !== "undefined" && "gtag" in window) {
+                        (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+                          "event",
+                          "email_click",
+                          { link_location: "contact_page" },
+                        );
+                      }
+                    }}
                     className="flex items-center gap-4 border-t border-border py-4 transition-colors hover:text-brand"
                   >
                     <Mail className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -223,9 +232,38 @@ function ContactPage() {
                   </a>
 
                   <a
+                    href="tel:+923394555004"
+                    onClick={() => {
+                      if (typeof window !== "undefined" && "gtag" in window) {
+                        (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+                          "event",
+                          "phone_click",
+                          { link_location: "contact_page" },
+                        );
+                      }
+                    }}
+                    className="flex items-center gap-4 border-t border-border py-4 transition-colors hover:text-brand"
+                  >
+                    <Phone className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs text-muted-foreground">Direct Phone</div>
+                      <div className="font-medium text-foreground">+92 339 4555004</div>
+                    </div>
+                  </a>
+
+                  <a
                     href="https://wa.me/923394555004?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Tech%20Agenz."
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      if (typeof window !== "undefined" && "gtag" in window) {
+                        (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+                          "event",
+                          "whatsapp_click",
+                          { method: "contact_page" },
+                        );
+                      }
+                    }}
                     className="flex items-center gap-4 border-t border-border py-4 transition-colors hover:text-brand"
                   >
                     <Phone className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />

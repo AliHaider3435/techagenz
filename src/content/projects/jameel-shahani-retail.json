@@ -45,6 +45,14 @@
     ]
   },
   "stack": ["Frappe", "ERPNext"],
+  "evidence": {
+    "status": "Implementation scope and project screen are documented. Client-approved numeric outcomes have not been published.",
+    "details": [
+      "Retail staff can bill sales and review invoices, stock, ledgers, expenses, and reports in ERPNext-backed screens.",
+      "The project includes POS receipts and Code 128 barcode labels.",
+      "Before publication of an outcome claim, the business owner should approve the result and the measurement period."
+    ]
+  },
   "architecture": {
     "overview": "The Frappe retail app uses ERPNext as the record of truth for stock, invoices, payments, and accounts. Staff work in store pages for billing, purchases, ledgers, expenses, and reports, while ERPNext keeps the underlying business records.",
     "flowSteps": [

@@ -5,6 +5,7 @@
   "readTime": "3 min read",
   "date": "December 12, 2026",
   "publishDateIso": "2026-12-12T11:30:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz ERP Team",
   "excerpt": "Plan a Tally-to-ERPNext move by agreeing on company scope, masters, opening balances, open transactions, tax settings, and reconciliation evidence.",
   "image": "/blog-images/cloud-migration-services-software-house.webp",
@@ -19,6 +20,12 @@
     "Inventory each company and data source before deciding what will move.",
     "Validate accounting masters, opening balances, inventory, and open items with owners.",
     "Test reports and daily workflows before choosing the final cutover date."
+  ],
+  "relatedLinks": [
+    { "label": "ERPNext implementation services", "href": "/services/erpnext" },
+    { "label": "ERPNext implementation cost", "href": "/blogs/erpnext-implementation-cost-pakistan" },
+    { "label": "QuickBooks to ERPNext migration", "href": "/blogs/quickbooks-to-erpnext-migration" },
+    { "label": "Sage to ERPNext migration", "href": "/blogs/migrate-sage-to-erpnext" }
   ],
   "content": [
     "Moving from Tally to ERPNext works best when finance and operations agree on the target process before data is exported. A migration must preserve the information people rely on, while also correcting inconsistent records that would otherwise carry into the new system.",

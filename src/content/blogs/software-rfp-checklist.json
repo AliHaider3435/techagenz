@@ -5,6 +5,7 @@
   "readTime": "8 min read",
   "date": "December 8, 2026",
   "publishDateIso": "2026-12-08T10:00:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz Editorial Team",
   "excerpt": "A useful software request for proposal explains the business outcome, users, constraints, integrations, and how vendors should present scope and cost.",
   "image": "/blog-images/software-rfp-checklist.webp",
@@ -20,6 +21,13 @@
     "Describe the business problem and users before listing screens or features.",
     "Ask every vendor to state assumptions, exclusions, risks, and acceptance criteria.",
     "Compare delivery plans and ownership terms alongside the price."
+  ],
+  "relatedLinks": [
+    { "label": "Software discovery service", "href": "/services/software-discovery" },
+    { "label": "Software discovery phase guide", "href": "/blogs/software-discovery-phase" },
+    { "label": "Choose a software development partner", "href": "/blogs/choose-software-development-partner" },
+    { "label": "Download the RFP template", "href": "/downloads/software-rfp-template.csv" },
+    { "label": "Custom software development", "href": "/services/custom-software" }
   ],
   "content": [
     "A request for proposal (RFP) helps a business compare software partners against the same problem. It does not need to be a long legal document. A concise brief is more useful when it explains what needs to change, what is already known, and which questions a supplier must answer.",

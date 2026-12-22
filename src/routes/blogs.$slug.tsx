@@ -358,6 +358,24 @@ function BlogPostDetail() {
               </div>
             </div>
 
+            {post.relatedLinks && post.relatedLinks.length > 0 ? (
+              <div className="mt-8 border-t border-border pt-6">
+                <h2 className="text-lg font-semibold">Related resources</h2>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {post.relatedLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        className="text-sm font-medium text-brand underline underline-offset-4"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
             {/* Search topics */}
             <div className="border-t border-border pt-6">
               <div className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">

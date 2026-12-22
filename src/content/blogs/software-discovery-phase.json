@@ -5,6 +5,7 @@
   "readTime": "8 min read",
   "date": "December 8, 2026",
   "publishDateIso": "2026-12-08T10:10:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz Engineering Team",
   "excerpt": "A useful software discovery phase turns an unclear request into a shared view of users, workflows, integrations, risks, and the next build decision.",
   "image": "/blog-images/software-discovery-phase.webp",
@@ -19,6 +20,13 @@
     "Discovery should resolve important decisions, not create documents for their own sake.",
     "Map current workflows, users, data, integrations, and exceptions.",
     "Finish with a prioritized next step and visible assumptions."
+  ],
+  "relatedLinks": [
+    { "label": "Software discovery service", "href": "/services/software-discovery" },
+    { "label": "Software RFP checklist", "href": "/blogs/software-rfp-checklist" },
+    { "label": "Choose a software development partner", "href": "/blogs/choose-software-development-partner" },
+    { "label": "User acceptance testing checklist", "href": "/blogs/software-uat-checklist" },
+    { "label": "Custom software development", "href": "/services/custom-software" }
   ],
   "content": [
     "A software discovery phase is a short, structured effort to understand what should be built and what could change the plan. It is most valuable when a business has a real problem to solve but the users, workflow, integrations, or scope are not yet clear enough for a dependable delivery estimate.",

@@ -10,6 +10,12 @@ const seoBySlug: Record<
   string,
   { title: string; description: string; keyword: string }
 > = {
+  "software-discovery": {
+    title: "Software Discovery Phase Services | Tech Agenz",
+    description:
+      "Plan your software before you build. Tech Agenz maps workflows, requirements, risks and scope in a focused discovery phase. Talk to our team.",
+    keyword: "software product discovery services",
+  },
   "business-automation": {
     title: "AI Automation Agency | Tech Agenz",
     description:
@@ -77,6 +83,11 @@ const faqs = [
 ];
 
 const deepCopy: Record<string, { audience: string; scope: string; deliverables: string[] }> = {
+  "software-discovery": {
+    audience: "Businesses that have a real software problem but need to align users, workflows, requirements, integrations, delivery risk, and scope before building.",
+    scope: "Map the current process and target outcome, define users and permissions, inspect data and integrations, test important assumptions, and produce an implementation plan.",
+    deliverables: ["Current-state and future-state workflow maps", "Sample requirements document and acceptance criteria", "Data, integration, security, and delivery risk log", "Prioritized scope, estimate assumptions, and next-step recommendation"],
+  },
   "business-automation": {
     audience: "Operations, finance, sales, healthcare, professional services, and growing teams that have repeat work across several tools.",
     scope: "Map a selected process, define system boundaries and exceptions, connect approved applications, add controls, and measure the workflow after launch.",
@@ -110,6 +121,10 @@ const deepCopy: Record<string, { audience: string; scope: string; deliverables: 
 };
 
 const relatedBlogs: Record<string, { label: string; href: string }[]> = {
+  "software-discovery": [
+    { label: "Software discovery phase guide", href: "/blogs/software-discovery-phase" },
+    { label: "Software RFP checklist", href: "/blogs/software-rfp-checklist" },
+  ],
   "business-automation": [
     { label: "AI automation and agent workflows", href: "/blogs/autonomous-agentic-workflows-temporal" },
     { label: "Manual data entry automation", href: "/blogs/manual-data-entry-automation" },
@@ -137,6 +152,13 @@ const relatedBlogs: Record<string, { label: string; href: string }[]> = {
 };
 
 const exampleModules: Record<string, string[]> = {
+  "software-discovery": [
+    "User and role analysis",
+    "Current and target workflow maps",
+    "Requirements and acceptance criteria",
+    "Integration and data review",
+    "Prototype and delivery recommendation",
+  ],
   "business-automation": [
     "Workflow mapping",
     "Approval and routing",
@@ -286,6 +308,35 @@ function ServiceDetailPage() {
             </div>
           </div>
         </section>
+
+        {slug === "software-discovery" ? (
+          <section className="border-y border-border px-5 py-16 sm:px-8">
+            <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
+              <div>
+                <h2 className="text-3xl font-bold">How long discovery takes</h2>
+                <p className="mt-5 leading-7 text-muted-foreground">
+                  A focused discovery phase is usually time-boxed to the decisions that affect scope,
+                  cost, risk, or delivery sequence. The exact duration depends on access to users,
+                  systems, existing documentation, data, and approval owners.
+                </p>
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold">Sample requirements document</h2>
+                <p className="mt-5 leading-7 text-muted-foreground">
+                  The output is a written scope with confirmed needs, exclusions, assumptions,
+                  acceptance criteria, integrations, data rules, risks, and a recommended next step.
+                </p>
+                <a
+                  href="/downloads/software-discovery-scope-template.csv"
+                  download
+                  className="mt-6 inline-flex min-h-11 items-center rounded-md border border-border px-5 text-sm font-medium"
+                >
+                  Download scope template
+                </a>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="border-y border-border px-5 py-16 sm:px-8">
           <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">

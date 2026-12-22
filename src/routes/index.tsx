@@ -351,6 +351,15 @@ function ContactSection() {
           />
           <a
             href="mailto:info@techagenz.com"
+            onClick={() => {
+              if (typeof window !== "undefined" && "gtag" in window) {
+                (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag(
+                  "event",
+                  "email_click",
+                  { link_location: "homepage" },
+                );
+              }
+            }}
             className="mt-7 inline-block text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand"
           >
             info@techagenz.com

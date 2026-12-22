@@ -5,6 +5,7 @@
   "readTime": "3 min read",
   "date": "December 12, 2026",
   "publishDateIso": "2026-12-12T11:45:00+05:00",
+  "dateModified": "2026-12-22",
   "author": "Tech Agenz ERP Team",
   "excerpt": "Before moving from QuickBooks to ERPNext, decide how to handle ledgers, open invoices, contacts, inventory, history, and reconciliation.",
   "image": "/blog-images/business-data-migration-plan.webp",
@@ -19,6 +20,13 @@
     "Choose a migration scope that supports real reporting and operational needs.",
     "Map accounts, customers, suppliers, items, and open transactions before importing.",
     "Reconcile finance and inventory with business owners before switching."
+  ],
+  "relatedLinks": [
+    { "label": "ERPNext implementation services", "href": "/services/erpnext" },
+    { "label": "ERPNext implementation cost", "href": "/blogs/erpnext-implementation-cost-pakistan" },
+    { "label": "ERPNext implementation checklist", "href": "/blogs/erp-implementation-checklist-pakistan" },
+    { "label": "Sage to ERPNext migration", "href": "/blogs/migrate-sage-to-erpnext" },
+    { "label": "Tally to ERPNext migration", "href": "/blogs/tally-to-erpnext-migration" }
   ],
   "content": [
     "A QuickBooks-to-ERPNext migration needs a clear answer to one question first: what must the business be able to do on day one? That answer determines whether to move only opening balances and open items, selected transaction history, or a wider dataset.",
